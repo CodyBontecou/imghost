@@ -12,6 +12,8 @@ concurrency:
 permissions:
   contents: read
 
+# The iOS app build runs in isobot's runner checks on the Mac before any merge, so it
+# isn't repeated here on a GitHub-hosted macOS runner.
 jobs:
   backend:
     name: Backend tests and typecheck
@@ -40,18 +42,3 @@ jobs:
       - name: Run tests
         run: npm test
 
-  ios:
-    name: iOS app build
-    runs-on: macos-latest
-    timeout-minutes: 30
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v5
-
-      - name: Build for the iOS Simulator
-        run: >
-          xcodebuild build
-          -project frontend/imghost/imghost.xcodeproj
-          -scheme imghost
-          -destination 'generic/platform=iOS Simulator'
-          -quiet CODE_SIGNING_ALLOWED=NO
