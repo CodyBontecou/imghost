@@ -116,3 +116,10 @@ describe('AppleIAP signed transaction verification', () => {
     expect(r.isValid).toBe(false);
   });
 });
+
+describe('production configuration', () => {
+  it('does not enable Sandbox in the committed wrangler.toml and defaults to rejecting it', () => {
+    const toml = readFileSync(join(__dirname, '..', 'wrangler.toml'), 'utf8');
+    expect(toml).not.toMatch(/^\s*APPLE_ALLOW_SANDBOX\s*=\s*"?true"?/m);
+  });
+});

@@ -23,5 +23,6 @@ crons = ["0 2 * * *"]
 [vars]
 APPLE_CLIENT_ID = "com.codybontecou.imghost"
 APPLE_BUNDLE_ID = "com.codybontecou.imghost"
-# Sandbox transactions (App Review, TestFlight) are accepted only while this is "true".
-APPLE_ALLOW_SANDBOX = "true"
+# Production accepts only Production-environment App Store transactions.
+# Do NOT set APPLE_ALLOW_SANDBOX = "true" here; enable it only in a dev/staging
+# environment (or temporarily with `wrangler secret`/dashboard) for Sandbox testing.

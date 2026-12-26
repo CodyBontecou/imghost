@@ -83,7 +83,7 @@ function parseTime(buf: Uint8Array, node: DerNode): number {
   return fail('Malformed certificate time');
 }
 
-interface ParsedCert {
+export interface ParsedCert {
   der: Uint8Array;
   tbs: Uint8Array;
   sigAlgOid: string;
@@ -96,7 +96,7 @@ interface ParsedCert {
   isCA: boolean;
 }
 
-function parseCertificate(der: Uint8Array): ParsedCert {
+export function parseCertificate(der: Uint8Array): ParsedCert {
   const cert = readNode(der, 0);
   if (cert.tag !== 0x30 || cert.end !== der.length) fail('Malformed certificate');
   const [tbsNode, sigAlg, sigBits] = children(der, cert);
@@ -163,7 +163,7 @@ function derSignatureToRaw(sig: Uint8Array, size: number): Uint8Array {
   return out;
 }
 
-async function verifyCertSignature(cert: ParsedCert, issuer: ParsedCert): Promise<boolean> {
+export async function verifyCertSignature(cert: ParsedCert, issuer: ParsedCert): Promise<boolean> {
   const hash =
     cert.sigAlgOid === '1.2.840.10045.4.3.2' ? 'SHA-256' : cert.sigAlgOid === '1.2.840.10045.4.3.3' ? 'SHA-384' : null;
   if (!hash) return false;
@@ -185,7 +185,7 @@ function bytesEqual(a: Uint8Array, b: Uint8Array): boolean {
   return true;
 }
 
-async function verifyChain(x5c: unknown, atTime: number, rootDer: Uint8Array): Promise<ParsedCert> {
+export async function verifyChain(x5c: unknown, atTime: number, rootDer: Uint8Array): Promise<ParsedCert> {
   if (!Array.isArray(x5c) || x5c.length < 2 || x5c.length > 4 || !x5c.every((c) => typeof c === 'string')) {
     fail('Missing or invalid x5c certificate chain');
   }
@@ -210,6 +210,7 @@ async function verifyChain(x5c: unknown, atTime: number, rootDer: Uint8Array): P
     }
   }
 
+  if (certs[0].isCA) fail('Leaf certificate must not be a CA');
   if (!certs[0].extensionOids.has(OID_RECEIPT_SIGNING_LEAF)) fail('Leaf is not an Apple receipt signing certificate');
   if (!certs[1].extensionOids.has(OID_WWDR_INTERMEDIATE)) fail('Intermediate is not the Apple WWDR certificate');
   return certs[0];
@@ -224,7 +225,7 @@ export interface VerifiedJws {
  * Throws JwsVerificationError if the signature or chain is not valid.
  * `now` is used to bound payload.signedDate; certificate validity is checked at signedDate.
  */
-export async function verifyAppleJws(
+async function verifyAppleJwsInner(
   jws: string,
   now: number,
   rootDer: Uint8Array = base64ToBytes(APPLE_ROOT_CA_G3_BASE64),
@@ -255,4 +256,22 @@ export async function verifyAppleJws(
   const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, sig, new TextEncoder().encode(parts[0] + '.' + parts[1]));
   if (!ok) fail('JWS signature verification failed');
   return { payload };
+}
+
+/**
+ * Verify an Apple-signed JWS and return its payload.
+ * Any failure, including malformed input, surfaces as a JwsVerificationError.
+ * `now` bounds payload.signedDate; certificate validity is checked at signedDate.
+ */
+export async function verifyAppleJws(
+  jws: string,
+  now: number,
+  rootDer: Uint8Array = base64ToBytes(APPLE_ROOT_CA_G3_BASE64),
+): Promise<VerifiedJws> {
+  try {
+    return await verifyAppleJwsInner(jws, now, rootDer);
+  } catch (error) {
+    if (error instanceof JwsVerificationError) throw error;
+    throw new JwsVerificationError('JWS verification failed');
+  }
 }
