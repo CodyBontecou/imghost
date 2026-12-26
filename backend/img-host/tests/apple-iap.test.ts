@@ -7,7 +7,9 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { AppleIAP, PRODUCT_IDS } from '../src/apple-iap';
 
 const BUNDLE = 'com.codybontecou.imghost';
-const NOW = Date.now();
+// Certificates are generated at test time (validity starts at generation), so every timestamp
+// must be taken after generation: a module-load constant would predate the leaf's notBefore.
+const now = () => Date.now();
 
 function openssl(cwd: string, ...args: string[]) {
   execFileSync('openssl', args, { cwd, stdio: 'pipe' });
@@ -52,8 +54,8 @@ function sign(pki: Pki, payload: object, header: object = {}): string {
 
 const payload = (over: Record<string, unknown> = {}) => ({
   transactionId: '1000', originalTransactionId: '900', productId: PRODUCT_IDS.STARTER_MONTHLY,
-  purchaseDate: NOW - 1000, expiresDate: NOW + 30 * 86_400_000, type: 'Auto-Renewable Subscription',
-  inAppOwnershipType: 'PURCHASED', signedDate: NOW, environment: 'Production', bundleId: BUNDLE, ...over,
+  purchaseDate: now() - 1000, expiresDate: now() + 30 * 86_400_000, type: 'Auto-Renewable Subscription',
+  inAppOwnershipType: 'PURCHASED', signedDate: now(), environment: 'Production', bundleId: BUNDLE, ...over,
 });
 
 let pki: Pki;
@@ -101,8 +103,8 @@ describe('AppleIAP signed transaction verification', () => {
   });
 
   it('rejects insane dates', async () => {
-    expect((await iap().verifyTransaction(sign(pki, payload({ expiresDate: NOW + 50 * 365 * 86_400_000 })))).isValid).toBe(false);
-    expect((await iap().verifyTransaction(sign(pki, payload({ signedDate: NOW + 86_400_000 })))).isValid).toBe(false);
+    expect((await iap().verifyTransaction(sign(pki, payload({ expiresDate: now() + 50 * 365 * 86_400_000 })))).isValid).toBe(false);
+    expect((await iap().verifyTransaction(sign(pki, payload({ signedDate: now() + 86_400_000 })))).isValid).toBe(false);
   });
 
   it('accepts Sandbox only when explicitly allowed', async () => {

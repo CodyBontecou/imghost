@@ -12,7 +12,9 @@ import {
   verifyCertSignature,
 } from '../src/apple-jws';
 
-const NOW = Date.now();
+// Certificates are generated at test time (validity starts at generation), so every timestamp
+// must be taken after generation: a module-load constant would predate the leaf's notBefore.
+const now = () => Date.now();
 const WWDR_OID = '1.2.840.113635.100.6.2.1';
 const LEAF_OID = '1.2.840.113635.100.6.11.1';
 
@@ -58,15 +60,15 @@ function makePki(o: Opts = {}): Pki {
 }
 
 const b64u = (b: Buffer | string) => Buffer.from(b).toString('base64url');
-const payload = { transactionId: '1', signedDate: NOW };
+const payload = () => ({ transactionId: '1', signedDate: now() });
 
 function sign(pki: Pki, x5c: string[]): string {
   const h = b64u(JSON.stringify({ alg: 'ES256', x5c }));
-  const p = b64u(JSON.stringify(payload));
+  const p = b64u(JSON.stringify(payload()));
   const sig = createSign('SHA256').update(`${h}.${p}`).sign({ key: pki.leafKeyPem, dsaEncoding: 'ieee-p1363' });
   return `${h}.${p}.${b64u(sig)}`;
 }
-const ok = (pki: Pki, x5c = [pki.leaf, pki.int, pki.root]) => verifyAppleJws(sign(pki, x5c), NOW, pki.rootDer);
+const ok = (pki: Pki, x5c = [pki.leaf, pki.int, pki.root]) => verifyAppleJws(sign(pki, x5c), now(), pki.rootDer);
 const rejects = (p: Promise<unknown>) => expect(p).rejects.toBeInstanceOf(JwsVerificationError);
 
 describe('certificate shapes', () => {
@@ -144,7 +146,7 @@ describe('malformed input', () => {
     await rejects(ok(pki, ['!!!not base64!!!', pki.int]));
     await rejects(ok(pki, [123 as unknown as string, pki.int]));
     const h = b64u(JSON.stringify({ alg: 'ES256' }));
-    await rejects(verifyAppleJws(`${h}.${b64u(JSON.stringify(payload))}.${b64u('x'.repeat(64))}`, NOW, pki.rootDer));
+    await rejects(verifyAppleJws(`${h}.${b64u(JSON.stringify(payload()))}.${b64u('x'.repeat(64))}`, now(), pki.rootDer));
   });
 
   it('rejects chains that are too long, too short or in the wrong order', async () => {
