@@ -6,7 +6,7 @@
 # uses a sample signed-in account with an active subscription; no network or personal data.
 # Side effects: none beyond relaunching the app.
 version: 3
-requires: { platform: [ios] }
+requires: { platform: ios }
 steps:
   - launch: { ios: { app: com.codybontecou.imghost, args: ["-imghostSampleMode", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] } }
   - await: { visible: { text: Upload } }
