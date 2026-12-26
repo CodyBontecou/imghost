@@ -19,7 +19,6 @@
   "landing.privacy": "Privacy",
   "landing.terms": "Terms",
   "landing.2026_imghost_built_with_brutality": "© 2026 imghost. Built with brutality.",
-  "landing.0_download_on_app_store": "\u00000\u0000 Download on App Store",
   "landing.see_the_flow": "See the flow",
   "landing.web_login_is_secondary_use": "Web login is secondary: use it for an existing account, gallery, and link copying. New users should start with the App Store app.",
   "landing.pro_storage": "Pro Storage",
@@ -113,6 +112,5 @@
   "landing.the_app_store_app_targets": "The App Store app targets iPhone/iPad workflows. The codebase also contains macOS app and share-extension targets; availability depends on the current App Store release.",
   "landing.how_is_this_different_from": "How is this different from Imgur, iCloud, or Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur is a public media platform. iCloud and Dropbox are file sync/share suites. imghost is narrower: upload from a native share sheet and get a direct embed-ready link immediately.",
-  "landing.install_imghost_from_the_app": "Install imghost from the App Store. Start with the 7-day Pro trial, then keep monthly or annual billing only if it earns a place in your share sheet.",
-  "landing.1_download_on_app_store": "\u00001\u0000 Download on App Store"
+  "landing.install_imghost_from_the_app": "Install imghost from the App Store. Start with the 7-day Pro trial, then keep monthly or annual billing only if it earns a place in your share sheet."
 }
