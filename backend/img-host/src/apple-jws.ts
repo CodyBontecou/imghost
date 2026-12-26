@@ -100,13 +100,16 @@ export function parseCertificate(der: Uint8Array): ParsedCert {
   const cert = readNode(der, 0);
   if (cert.tag !== 0x30 || cert.end !== der.length) fail('Malformed certificate');
   const [tbsNode, sigAlg, sigBits] = children(der, cert);
-  if (!tbsNode || !sigAlg || !sigBits || tbsNode.tag !== 0x30 || sigBits.tag !== 0x03) fail('Malformed certificate');
+  if (!tbsNode || !sigAlg || !sigBits || tbsNode.tag !== 0x30 || sigAlg.tag !== 0x30 || sigBits.tag !== 0x03) fail('Malformed certificate');
   const sigAlgOid = oidToString(der, children(der, sigAlg)[0]);
+  if (der[sigBits.start] !== 0) fail('Malformed certificate signature'); // BIT STRING must have no unused bits
 
   const f = children(der, tbsNode);
   let i = 0;
   if (f[i]?.tag === 0xa0) i++; // version
-  i += 3; // serial, signature algorithm, issuer
+  i++; // serial
+  if (!f[i] || oidToString(der, children(der, f[i])[0]) !== sigAlgOid) fail('Certificate signature algorithm mismatch');
+  i += 2; // signature algorithm, issuer
   const validityNode = f[i++];
   i++; // subject
   const spkiNode = f[i++];
@@ -152,7 +155,7 @@ function derSignatureToRaw(sig: Uint8Array, size: number): Uint8Array {
   const seq = readNode(sig, 0);
   if (seq.tag !== 0x30 || seq.end !== sig.length) fail('Malformed signature');
   const [r, s] = children(sig, seq);
-  if (!r || !s) fail('Malformed signature');
+  if (!r || !s || r.tag !== 0x02 || s.tag !== 0x02 || s.end !== seq.end) fail('Malformed signature');
   const out = new Uint8Array(size * 2);
   for (const [node, off] of [[r, 0], [s, size]] as const) {
     let v = sig.subarray(node.start, node.end);

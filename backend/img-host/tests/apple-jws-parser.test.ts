@@ -135,7 +135,7 @@ describe('malformed input', () => {
       await rejects(ok(pki, [randomBytes(300).toString('base64'), pki.int, pki.root]));
     }
     const der = Buffer.from(pki.int, 'base64');
-    for (let i = 0; i < der.length; i += 7) {
+    for (let i = 0; i < der.length; i++) {
       const bad = Buffer.from(der);
       bad[i] ^= 0xff;
       await rejects(ok(pki, [pki.leaf, bad.toString('base64'), pki.root]));
