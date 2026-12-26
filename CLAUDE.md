@@ -74,6 +74,12 @@ The landing page (`landing/index.html`) is served by the Worker from R2 storage.
 wrangler r2 object put images/landing.html --file landing/index.html --remote
 ```
 
+The page's translations are served from R2 too (the Worker routes `/i18n.js` and `/locales/<lang>.json`, which needs a `wrangler deploy`):
+```bash
+wrangler r2 object put images/i18n.js --file landing/i18n.js --remote
+for f in landing/locales/*.json; do wrangler r2 object put "images/locales/$(basename "$f")" --file "$f" --remote; done
+```
+
 No Worker redeploy needed - changes are immediate.
 
 ## Project Structure
