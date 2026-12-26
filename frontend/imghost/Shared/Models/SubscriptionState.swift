@@ -1,15 +1,5 @@
 import Foundation
 
-/// Debug-only launch argument (`-imghostSampleMode`) that starts the app signed in with a
-/// sample account and active subscription, without any network calls. Used by e2e tests.
-enum SampleMode {
-    #if DEBUG
-    static let isEnabled = ProcessInfo.processInfo.arguments.contains("-imghostSampleMode")
-    #else
-    static let isEnabled = false
-    #endif
-}
-
 /// Manages subscription state across the app
 @MainActor
 final class SubscriptionState: ObservableObject {
