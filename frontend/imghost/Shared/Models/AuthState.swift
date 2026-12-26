@@ -20,6 +20,17 @@ final class AuthState: ObservableObject {
 
     /// Check authentication status on app launch
     func checkAuthStatus() async {
+        #if DEBUG
+        if SampleMode.isEnabled {
+            currentUser = User(id: "sample-user", email: "sample@example.com", emailVerified: true,
+                               storageUsedBytes: 0, storageLimitBytes: 10_000_000_000,
+                               imageCount: 0, isAnonymous: false)
+            isEmailVerified = true
+            isAuthenticated = true
+            isLoading = false
+            return
+        }
+        #endif
         isLoading = true
 
         // Check if we have tokens stored

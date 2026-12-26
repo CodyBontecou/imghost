@@ -1,0 +1,18 @@
+# Checks that the iOS app, with the simulator language set to German, shows the carried-over
+# German strings on the Upload and Settings screens instead of English or raw keys.
+# Prerequisites: a debug build of imghost installed (com.codybontecou.imghost). The app is
+# started with the debug-only `-imghostSampleMode` launch argument, which skips onboarding and
+# uses a sample signed-in account with an active subscription; no network or personal data.
+# Side effects: none beyond relaunching the app.
+version: 3
+requires: { platform: [ios] }
+steps:
+  - launch: { ios: { app: com.codybontecou.imghost, args: ["-imghostSampleMode", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"] } }
+  - await: { visible: { text: Upload } }
+  - tap: { text: Upload }
+  - await: { visible: { text: HOCHLADEN } }
+  - assert: { hidden: { text: upload.title } }
+  - tap: { text: Settings }
+  - await: { visible: { text: ABONNEMENT } }
+  - assert: { visible: { text: STANDARDAUFLÖSUNG } }
+  - assert: { hidden: { text: settings.upload.label.resolution } }

@@ -6,9 +6,11 @@ struct ContentView: View {
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var selectedTab = 0
 
+    private var onboardingDone: Bool { hasCompletedOnboarding || SampleMode.isEnabled }
+
     var body: some View {
         Group {
-            if !hasCompletedOnboarding {
+            if !onboardingDone {
                 // First time user - show onboarding
                 OnboardingView()
             } else if authState.isLoading || subscriptionState.isLoading || (authState.isAuthenticated && subscriptionState.status == .loading) {
