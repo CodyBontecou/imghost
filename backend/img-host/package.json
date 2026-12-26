@@ -32,9 +32,9 @@
     "@vitest/coverage-v8": "^4.0.18",
     "typescript": "^5.3.3",
     "vitest": "^4.0.18",
-    "wrangler": "^3.24.0"
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
-    "fflate": "^0.8.2"
+    "fflate": "^0.8.4"
   }
 }
