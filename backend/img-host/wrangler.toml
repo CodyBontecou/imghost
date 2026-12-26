@@ -23,3 +23,5 @@ crons = ["0 2 * * *"]
 [vars]
 APPLE_CLIENT_ID = "com.codybontecou.imghost"
 APPLE_BUNDLE_ID = "com.codybontecou.imghost"
+# Sandbox transactions (App Review, TestFlight) are accepted only while this is "true".
+APPLE_ALLOW_SANDBOX = "true"

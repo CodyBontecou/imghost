@@ -7,6 +7,7 @@ interface Env {
   DB: D1Database;
   JWT_SECRET: string;
   APPLE_BUNDLE_ID?: string;
+  APPLE_ALLOW_SANDBOX?: string;
 }
 
 function json(data: unknown, status = 200): Response {
@@ -45,9 +46,9 @@ export async function handleVerifyPurchase(request: Request, env: Env): Promise<
       return json({ error: 'signedTransaction is required' }, 400);
     }
 
-    // Initialize Apple IAP verifier (accepts both Production and Sandbox)
+    // Initialize Apple IAP verifier (Production only unless APPLE_ALLOW_SANDBOX=true)
     const bundleId = env.APPLE_BUNDLE_ID || 'com.codybontecou.imghost';
-    const appleIAP = new AppleIAP(bundleId);
+    const appleIAP = new AppleIAP(bundleId, { allowSandbox: env.APPLE_ALLOW_SANDBOX === 'true' });
 
     // Verify the transaction
     const result = await appleIAP.verifyTransaction(signedTransaction);
@@ -223,9 +224,9 @@ export async function handleRestorePurchases(request: Request, env: Env): Promis
       return json({ error: 'signedTransactions array is required' }, 400);
     }
 
-    // Initialize Apple IAP verifier (accepts both Production and Sandbox)
+    // Initialize Apple IAP verifier (Production only unless APPLE_ALLOW_SANDBOX=true)
     const bundleId = env.APPLE_BUNDLE_ID || 'com.codybontecou.imghost';
-    const appleIAP = new AppleIAP(bundleId);
+    const appleIAP = new AppleIAP(bundleId, { allowSandbox: env.APPLE_ALLOW_SANDBOX === 'true' });
 
     // Find the most recent valid subscription
     let latestTransaction: {
