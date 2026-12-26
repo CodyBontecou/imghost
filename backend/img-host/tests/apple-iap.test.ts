@@ -75,15 +75,15 @@ describe('AppleIAP signed transaction verification', () => {
 
   it('rejects a tampered payload', async () => {
     const [h, , s] = sign(pki, payload()).split('.');
-    const forged = `${h}.${b64u(JSON.stringify(payload({ productId: PRODUCT_IDS.ULTIMATE_YEARLY })))}.${s}`;
-    expect((await iap().verifyTransaction(forged)).isValid).toBe(false);
+    const tampered = `${h}.${b64u(JSON.stringify(payload({ productId: PRODUCT_IDS.ULTIMATE_YEARLY })))}.${s}`;
+    expect((await iap().verifyTransaction(tampered)).isValid).toBe(false);
   });
 
   it('rejects an unsigned token', async () => {
     const h = b64u(JSON.stringify({ alg: 'none' }));
     expect((await iap().verifyTransaction(`${h}.${b64u(JSON.stringify(payload()))}.`)).isValid).toBe(false);
-    const forged = `${b64u(JSON.stringify({ alg: 'ES256' }))}.${b64u(JSON.stringify(payload()))}.${b64u('x'.repeat(64))}`;
-    expect((await iap().verifyTransaction(forged)).isValid).toBe(false);
+    const unsigned = `${b64u(JSON.stringify({ alg: 'ES256' }))}.${b64u(JSON.stringify(payload()))}.${b64u('x'.repeat(64))}`;
+    expect((await iap().verifyTransaction(unsigned)).isValid).toBe(false);
   });
 
   it('rejects a self-signed chain that does not lead to the pinned root', async () => {
