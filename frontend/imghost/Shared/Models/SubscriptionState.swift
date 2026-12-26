@@ -71,6 +71,15 @@ final class SubscriptionState: ObservableObject {
 
     /// Check subscription status from backend (with retry for transient errors)
     func checkStatus() async {
+        #if DEBUG
+        if SampleMode.isEnabled {
+            tier = "pro"
+            hasSubscriptionAccess = true
+            status = .subscribed
+            isLoading = false
+            return
+        }
+        #endif
         isLoading = true
         error = nil
 

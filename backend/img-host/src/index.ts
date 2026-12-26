@@ -1284,6 +1284,16 @@ export default {
         return await handleBlogRoute(env, path);
       }
 
+      // GET /i18n.js - Landing page language picker (stored in R2 as i18n.js)
+      if (method === 'GET' && path === '/i18n.js') {
+        return await handleStaticAsset(env, 'i18n.js', 'application/javascript; charset=utf-8', 'public, max-age=3600');
+      }
+
+      // GET /locales/<lang>.json - Landing page message files (stored in R2 as locales/<lang>.json)
+      if (method === 'GET' && /^\/locales\/[A-Za-z-]{2,10}\.json$/.test(path)) {
+        return await handleStaticAsset(env, path.slice(1), 'application/json; charset=utf-8', 'public, max-age=3600');
+      }
+
       // GET /favicon.png - Serve favicon
       if (method === 'GET' && path === '/favicon.png') {
         return await handleStaticAsset(env, 'favicon.png', 'image/png', 'public, max-age=86400');

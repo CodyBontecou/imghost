@@ -1,6 +1,16 @@
 import Foundation
 import SwiftUI
 
+/// Debug-only launch argument (`-imghostSampleMode`) that starts the app signed in with a
+/// sample account and active subscription, without any network calls. Used by e2e tests.
+enum SampleMode {
+    #if DEBUG
+    static let isEnabled = ProcessInfo.processInfo.arguments.contains("-imghostSampleMode")
+    #else
+    static let isEnabled = false
+    #endif
+}
+
 @MainActor
 final class AuthState: ObservableObject {
     static let shared = AuthState()
@@ -20,6 +30,17 @@ final class AuthState: ObservableObject {
 
     /// Check authentication status on app launch
     func checkAuthStatus() async {
+        #if DEBUG
+        if SampleMode.isEnabled {
+            currentUser = User(id: "sample-user", email: "sample@example.com", emailVerified: true,
+                               storageUsedBytes: 0, storageLimitBytes: 10_000_000_000,
+                               imageCount: 0, isAnonymous: false)
+            isEmailVerified = true
+            isAuthenticated = true
+            isLoading = false
+            return
+        }
+        #endif
         isLoading = true
 
         // Check if we have tokens stored
