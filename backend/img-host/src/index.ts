@@ -400,6 +400,40 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
   });
 }
 
+/**
+ * Content types that are safe to render inline from our origin.
+ * Anything else (HTML, XML, SVG, unknown) is served sandboxed as a download.
+ */
+function isSafeInlineContentType(contentType: string): boolean {
+  const base = contentType.split(';')[0].trim().toLowerCase();
+  if (base === 'image/svg+xml') return false;
+  return (
+    base.startsWith('image/') ||
+    base.startsWith('video/') ||
+    base.startsWith('audio/') ||
+    base === 'application/pdf' ||
+    base === 'text/plain'
+  );
+}
+
+function applyFileSafetyHeaders(headers: Headers, contentType: string): void {
+  headers.set('X-Content-Type-Options', 'nosniff');
+  if (!isSafeInlineContentType(contentType)) {
+    headers.set('Content-Security-Policy', "sandbox; default-src 'none'");
+    headers.set('Content-Disposition', 'attachment');
+  }
+}
+
+function buildFileHeaders(contentType: string, etag: string): Headers {
+  const headers = new Headers();
+  headers.set('Content-Type', contentType);
+  headers.set('Cache-Control', 'public, max-age=31536000');
+  headers.set('ETag', etag);
+  headers.set('Access-Control-Allow-Origin', '*');
+  applyFileSafetyHeaders(headers, contentType);
+  return headers;
+}
+
 async function handleGet(request: Request, env: Env, key: string): Promise<Response> {
   const url = new URL(request.url);
 
@@ -445,11 +479,7 @@ async function handleGet(request: Request, env: Env, key: string): Promise<Respo
 
   // If no transforms, serve original image directly
   if (!hasTransforms) {
-    const headers = new Headers();
-    headers.set('Content-Type', contentType);
-    headers.set('Cache-Control', 'public, max-age=31536000');
-    headers.set('ETag', object.httpEtag);
-    headers.set('Access-Control-Allow-Origin', '*');
+    const headers = buildFileHeaders(contentType, object.httpEtag);
 
     return new Response(object.body, { headers });
   }
@@ -483,11 +513,7 @@ async function handleGet(request: Request, env: Env, key: string): Promise<Respo
       // If CF Image Resizing fails, fall back to original
       console.error('Image transformation failed:', transformedResponse.status);
 
-      const headers = new Headers();
-      headers.set('Content-Type', contentType);
-      headers.set('Cache-Control', 'public, max-age=31536000');
-      headers.set('ETag', object.httpEtag);
-      headers.set('Access-Control-Allow-Origin', '*');
+      const headers = buildFileHeaders(contentType, object.httpEtag);
 
       return new Response(object.body, { headers });
     }
@@ -498,6 +524,7 @@ async function handleGet(request: Request, env: Env, key: string): Promise<Respo
     headers.set('Vary', 'Accept'); // Important for format=auto
     headers.set('X-Image-Optimized', 'true');
     headers.set('Access-Control-Allow-Origin', '*');
+    applyFileSafetyHeaders(headers, transformedResponse.headers.get('Content-Type') || contentType);
 
     return new Response(transformedResponse.body, {
       status: 200,
@@ -507,11 +534,7 @@ async function handleGet(request: Request, env: Env, key: string): Promise<Respo
     // If transformation fails, fall back to serving original
     console.error('Image transformation error:', error);
 
-    const headers = new Headers();
-    headers.set('Content-Type', contentType);
-    headers.set('Cache-Control', 'public, max-age=31536000');
-    headers.set('ETag', object.httpEtag);
-    headers.set('Access-Control-Allow-Origin', '*');
+    const headers = buildFileHeaders(contentType, object.httpEtag);
 
     return new Response(object.body, { headers });
   }
