@@ -727,13 +727,13 @@ export async function handleAppleSignIn(request: Request, env: Env): Promise<Res
       user = await db.getUserByEmail(email);
 
       if (user) {
-        // Link Apple ID to existing account
-        await db.linkAppleIdToUser(user.id, appleUserId);
-
-        // Mark email as verified (Apple verifies emails)
         if (user.email_verified !== 1) {
-          await db.markEmailAsVerified(user.id);
+          // Unverified account: reset all pre-existing credentials while linking
+          user.api_token = await db.linkAppleIdToUnverifiedUser(user.id, appleUserId);
+          user.password_hash = 'APPLE_SIGN_IN_ONLY';
           user.email_verified = 1;
+        } else {
+          await db.linkAppleIdToUser(user.id, appleUserId);
         }
       } else {
         // Create an Apple account without a hosting entitlement
