@@ -39,4 +39,16 @@ describe('landing i18n assets', () => {
     const sneaky = await worker.fetch(new Request('https://x.test/locales/..%2Fsecret.json'), env, ctx);
     expect(sneaky.status).not.toBe(200);
   });
+
+  it('404s for /i18n.js when the asset is missing from R2', async () => {
+    const res = await worker.fetch(new Request('https://x.test/i18n.js'), envWith({}), ctx);
+    expect(res.status).toBe(404);
+  });
+
+  it('does not serve malformed locale paths', async () => {
+    for (const p of ['/locales/de.txt', '/locales/d3.json', '/locales/de/x.json', '/locales/.json', '/locales/averyveryverylong.json']) {
+      const res = await worker.fetch(new Request('https://x.test' + p), env, ctx);
+      expect(res.status, p).not.toBe(200);
+    }
+  });
 });

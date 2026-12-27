@@ -7,7 +7,7 @@ import { runInNewContext } from 'node:vm';
 
 const src = readFileSync(new URL('../../../landing/i18n.js', import.meta.url), 'utf8');
 
-async function run(language: string, messages: Record<string, string>) {
+async function run(language: string, messages: Record<string, string>, fail = false) {
   const node = { textContent: 'English', getAttribute: () => 'k' } as any;
   const missing = { textContent: 'Other', getAttribute: () => 'other' } as any;
   const doc: any = { documentElement: { lang: 'en', dir: 'ltr' }, querySelectorAll: () => [node, missing] };
@@ -15,7 +15,10 @@ async function run(language: string, messages: Record<string, string>) {
     navigator: { languages: [language] },
     document: doc,
     window: { addEventListener() {} },
-    fetch: async () => ({ ok: true, json: async () => messages }),
+    fetch: async () => {
+      if (fail) throw new Error('network');
+      return { ok: true, json: async () => messages };
+    },
   });
   await new Promise((r) => setTimeout(r, 0));
   return { node, missing, doc };
@@ -33,5 +36,10 @@ describe('landing i18n.js', () => {
     expect(node.textContent).toBe('English');
     expect(doc.documentElement.dir).toBe('ltr');
     expect(doc.documentElement.lang).toBe('en');
+  });
+  it('stays English and LTR when the locale fetch fails', async () => {
+    const { node, doc } = await run('ar', {}, true);
+    expect(node.textContent).toBe('English');
+    expect(doc.documentElement.dir).toBe('ltr');
   });
 });
