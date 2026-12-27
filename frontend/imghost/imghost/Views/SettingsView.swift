@@ -639,6 +639,7 @@ struct SettingsView: View {
     }
 
     private func refreshUserInfo() {
+        if SampleMode.isEnabled { return }
         isLoadingUser = true
 
         Task {

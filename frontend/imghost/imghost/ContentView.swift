@@ -6,9 +6,11 @@ struct ContentView: View {
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var selectedTab = 0
 
+    private var onboardingDone: Bool { hasCompletedOnboarding || SampleMode.isEnabled }
+
     var body: some View {
         Group {
-            if !hasCompletedOnboarding {
+            if !onboardingDone {
                 // First time user - show onboarding
                 OnboardingView()
             } else if authState.isLoading || subscriptionState.isLoading || (authState.isAuthenticated && subscriptionState.status == .loading) {
@@ -121,6 +123,15 @@ struct ContentView: View {
                 }
             }
         }
+        #if DEBUG
+        .task {
+            // Debug-only (`-imghostSampleShare`): open the system share sheet with a generated
+            // sample image so the share extension can be exercised by e2e tests.
+            guard SampleMode.share else { return }
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            presentSampleShareSheet()
+        }
+        #endif
         .task {
             // Check subscription status when authenticated
             if authState.isAuthenticated && authState.isEmailVerified {
@@ -140,6 +151,23 @@ struct ContentView: View {
         }
     }
 }
+
+#if DEBUG
+private func presentSampleShareSheet() {
+    let size = CGSize(width: 64, height: 64)
+    let image = UIGraphicsImageRenderer(size: size).image { ctx in
+        UIColor.systemTeal.setFill()
+        ctx.fill(CGRect(origin: .zero, size: size))
+    }
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent("sample.png")
+    try? image.pngData()?.write(to: url)
+    guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+          let root = scene.windows.first?.rootViewController else { return }
+    var top = root
+    while let presented = top.presentedViewController { top = presented }
+    top.present(UIActivityViewController(activityItems: [url], applicationActivities: nil), animated: true)
+}
+#endif
 
 #Preview {
     ContentView()
