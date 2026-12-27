@@ -17,7 +17,7 @@ const req = () => new Request('https://x/auth/apple', {
 afterEach(() => vi.restoreAllMocks());
 
 function setup(user: User) {
-  vi.spyOn(AppleAuth, 'verifyIdentityToken').mockResolvedValue({ sub: 'apple1', email: user.email } as any);
+  vi.spyOn(AppleAuth, 'verifyIdentityToken').mockResolvedValue({ sub: 'apple1', email: user.email, email_verified: 'true' } as any);
   vi.spyOn(Database.prototype, 'getUserByAppleId').mockResolvedValue(null);
   vi.spyOn(Database.prototype, 'getUserByEmail').mockResolvedValue(user);
   vi.spyOn(Database.prototype, 'createRefreshToken').mockResolvedValue({} as any);
