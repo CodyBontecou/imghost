@@ -276,7 +276,7 @@ struct AutoUploadView: View {
                         .progressViewStyle(CircularProgressViewStyle(tint: .white))
                         .scaleEffect(1.4)
 
-                    Text("UPLOADING")
+                    Text("share.state.uploading")
                         .font(.system(size: 11, weight: .bold, design: .monospaced))
                         .foregroundStyle(.white.opacity(0.35))
                         .tracking(3)
@@ -308,7 +308,7 @@ struct AutoUploadView: View {
                         .foregroundStyle(Color(red: 1, green: 0.27, blue: 0.23))
 
                     VStack(spacing: 10) {
-                        Text("UPLOAD FAILED")
+                        Text("share.failed.title")
                             .font(.system(size: 13, weight: .bold, design: .monospaced))
                             .foregroundStyle(.white)
                             .tracking(2)
