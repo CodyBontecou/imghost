@@ -2,20 +2,27 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createSign } from 'node:crypto';
+import { createSign, X509Certificate } from 'node:crypto';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { AppleIAP, PRODUCT_IDS } from '../src/apple-iap';
 
 const BUNDLE = 'com.codybontecou.imghost';
-// Certificates are generated at test time (validity starts at generation), so every timestamp
-// must be taken after generation: a module-load constant would predate the leaf's notBefore.
-const now = () => Date.now();
+const DAY = 86_400_000;
+
+/**
+ * Fixed test time for a generated chain: the latest notBefore of its certificates plus one day,
+ * well inside the 30-day validity. Nothing in these tests depends on the wall clock.
+ */
+function fixedTime(chainBase64: string[]): number {
+  const latest = Math.max(...chainBase64.map((c) => Date.parse(new X509Certificate(Buffer.from(c, 'base64')).validFrom)));
+  return latest + DAY;
+}
 
 function openssl(cwd: string, ...args: string[]) {
   execFileSync('openssl', args, { cwd, stdio: 'pipe' });
 }
 
-interface Pki { rootDer: Uint8Array; chain: string[]; leafKeyPem: string }
+interface Pki { rootDer: Uint8Array; chain: string[]; leafKeyPem: string; t: number }
 
 /** Build root(P-384) -> intermediate(P-384, WWDR OID) -> leaf(P-256, receipt OID). */
 function makePki(dir: string, withOids = true): Pki {
@@ -36,10 +43,12 @@ function makePki(dir: string, withOids = true): Pki {
     openssl(dir, 'x509', '-in', f + '.pem', '-outform', 'der', '-out', f + '.der');
     return readFileSync(join(dir, f + '.der'));
   };
+  const chain = [der('leaf').toString('base64'), der('int').toString('base64'), der('root').toString('base64')];
   return {
     rootDer: new Uint8Array(der('root')),
-    chain: [der('leaf').toString('base64'), der('int').toString('base64'), der('root').toString('base64')],
+    chain,
     leafKeyPem: readFileSync(join(dir, 'leaf.key'), 'utf8'),
+    t: fixedTime(chain),
   };
 }
 
@@ -52,10 +61,10 @@ function sign(pki: Pki, payload: object, header: object = {}): string {
   return `${h}.${p}.${b64u(sig)}`;
 }
 
-const payload = (over: Record<string, unknown> = {}) => ({
+const payload = (over: Record<string, unknown> = {}, t = pki.t) => ({
   transactionId: '1000', originalTransactionId: '900', productId: PRODUCT_IDS.STARTER_MONTHLY,
-  purchaseDate: now() - 1000, expiresDate: now() + 30 * 86_400_000, type: 'Auto-Renewable Subscription',
-  inAppOwnershipType: 'PURCHASED', signedDate: now(), environment: 'Production', bundleId: BUNDLE, ...over,
+  purchaseDate: t - 1000, expiresDate: t + 30 * DAY, type: 'Auto-Renewable Subscription',
+  inAppOwnershipType: 'PURCHASED', signedDate: t, environment: 'Production', bundleId: BUNDLE, ...over,
 });
 
 let pki: Pki;
@@ -64,7 +73,7 @@ beforeAll(() => {
   pki = makePki(mkdtempSync(join(tmpdir(), 'pki-')));
   other = makePki(mkdtempSync(join(tmpdir(), 'pki-')));
 });
-const iap = (opts: object = {}) => new AppleIAP(BUNDLE, { rootCertDer: pki.rootDer, ...opts });
+const iap = (opts: object = {}) => new AppleIAP(BUNDLE, { rootCertDer: pki.rootDer, now: () => pki.t, ...opts });
 
 describe('AppleIAP signed transaction verification', () => {
   it('accepts a correctly signed transaction', async () => {
@@ -87,12 +96,12 @@ describe('AppleIAP signed transaction verification', () => {
   });
 
   it('rejects a self-signed chain that does not lead to the pinned root', async () => {
-    expect((await iap().verifyTransaction(sign(other, payload()))).isValid).toBe(false);
+    expect((await iap().verifyTransaction(sign(other, payload({}, other.t)))).isValid).toBe(false);
   });
 
   it('rejects a chain without the Apple certificate extensions', async () => {
     const bare = makePki(mkdtempSync(join(tmpdir(), 'pki-')), false);
-    const r = await new AppleIAP(BUNDLE, { rootCertDer: bare.rootDer }).verifyTransaction(sign(bare, payload()));
+    const r = await new AppleIAP(BUNDLE, { rootCertDer: bare.rootDer, now: () => bare.t }).verifyTransaction(sign(bare, payload({}, bare.t)));
     expect(r.isValid).toBe(false);
   });
 
@@ -103,8 +112,8 @@ describe('AppleIAP signed transaction verification', () => {
   });
 
   it('rejects insane dates', async () => {
-    expect((await iap().verifyTransaction(sign(pki, payload({ expiresDate: now() + 50 * 365 * 86_400_000 })))).isValid).toBe(false);
-    expect((await iap().verifyTransaction(sign(pki, payload({ signedDate: now() + 86_400_000 })))).isValid).toBe(false);
+    expect((await iap().verifyTransaction(sign(pki, payload({ expiresDate: pki.t + 50 * 365 * DAY })))).isValid).toBe(false);
+    expect((await iap().verifyTransaction(sign(pki, payload({ signedDate: pki.t + DAY })))).isValid).toBe(false);
   });
 
   it('accepts Sandbox only when explicitly allowed', async () => {
@@ -114,7 +123,7 @@ describe('AppleIAP signed transaction verification', () => {
   });
 
   it('rejects the real Apple root when the token is signed by a different chain', async () => {
-    const r = await new AppleIAP(BUNDLE).verifyTransaction(sign(pki, payload()));
+    const r = await new AppleIAP(BUNDLE, { now: () => pki.t }).verifyTransaction(sign(pki, payload()));
     expect(r.isValid).toBe(false);
   });
 });

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { createSign, randomBytes } from 'node:crypto';
+import { createSign, randomBytes, X509Certificate } from 'node:crypto';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -12,9 +12,16 @@ import {
   verifyCertSignature,
 } from '../src/apple-jws';
 
-// Certificates are generated at test time (validity starts at generation), so every timestamp
-// must be taken after generation: a module-load constant would predate the leaf's notBefore.
-const now = () => Date.now();
+const DAY = 86_400_000;
+
+/**
+ * Fixed test time for a generated chain: the latest notBefore of its certificates plus one day,
+ * well inside the 30-day validity. Nothing in these tests depends on the wall clock.
+ */
+function fixedTime(chainBase64: string[]): number {
+  const latest = Math.max(...chainBase64.map((c) => Date.parse(new X509Certificate(Buffer.from(c, 'base64')).validFrom)));
+  return latest + DAY;
+}
 const WWDR_OID = '1.2.840.113635.100.6.2.1';
 const LEAF_OID = '1.2.840.113635.100.6.11.1';
 
@@ -28,7 +35,7 @@ interface Opts {
   leafExt?: string[]; // extension lines for the leaf
   intExt?: string[];
 }
-interface Pki { rootDer: Uint8Array; leaf: string; int: string; root: string; leafKeyPem: string }
+interface Pki { rootDer: Uint8Array; leaf: string; int: string; root: string; leafKeyPem: string; t: number }
 
 function makePki(o: Opts = {}): Pki {
   const d = mkdtempSync(join(tmpdir(), 'pki-'));
@@ -52,23 +59,26 @@ function makePki(o: Opts = {}): Pki {
     return readFileSync(join(d, f + '.der'));
   };
   const root = der('root');
+  const rootB64 = root.toString('base64');
+  const intB64 = der('int').toString('base64');
+  const leafB64 = der('leaf').toString('base64');
   return {
-    rootDer: new Uint8Array(root), root: root.toString('base64'),
-    int: der('int').toString('base64'), leaf: der('leaf').toString('base64'),
+    rootDer: new Uint8Array(root), root: rootB64, int: intB64, leaf: leafB64,
     leafKeyPem: readFileSync(join(d, 'leaf.key'), 'utf8'),
+    t: fixedTime([leafB64, intB64, rootB64]),
   };
 }
 
 const b64u = (b: Buffer | string) => Buffer.from(b).toString('base64url');
-const payload = () => ({ transactionId: '1', signedDate: now() });
+const payload = (t: number) => ({ transactionId: '1', signedDate: t });
 
 function sign(pki: Pki, x5c: string[]): string {
   const h = b64u(JSON.stringify({ alg: 'ES256', x5c }));
-  const p = b64u(JSON.stringify(payload()));
+  const p = b64u(JSON.stringify(payload(pki.t)));
   const sig = createSign('SHA256').update(`${h}.${p}`).sign({ key: pki.leafKeyPem, dsaEncoding: 'ieee-p1363' });
   return `${h}.${p}.${b64u(sig)}`;
 }
-const ok = (pki: Pki, x5c = [pki.leaf, pki.int, pki.root]) => verifyAppleJws(sign(pki, x5c), now(), pki.rootDer);
+const ok = (pki: Pki, x5c = [pki.leaf, pki.int, pki.root]) => verifyAppleJws(sign(pki, x5c), pki.t, pki.rootDer);
 const rejects = (p: Promise<unknown>) => expect(p).rejects.toBeInstanceOf(JwsVerificationError);
 
 describe('certificate shapes', () => {
@@ -146,7 +156,7 @@ describe('malformed input', () => {
     await rejects(ok(pki, ['!!!not base64!!!', pki.int]));
     await rejects(ok(pki, [123 as unknown as string, pki.int]));
     const h = b64u(JSON.stringify({ alg: 'ES256' }));
-    await rejects(verifyAppleJws(`${h}.${b64u(JSON.stringify(payload()))}.${b64u('x'.repeat(64))}`, now(), pki.rootDer));
+    await rejects(verifyAppleJws(`${h}.${b64u(JSON.stringify(payload(pki.t)))}.${b64u('x'.repeat(64))}`, pki.t, pki.rootDer));
   });
 
   it('rejects chains that are too long, too short or in the wrong order', async () => {
