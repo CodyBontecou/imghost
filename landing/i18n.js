@@ -38,7 +38,8 @@
   fetch('/locales/' + lang + '.json')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (messages) {
-      if (!messages) return;
+      // An untranslated (empty) locale keeps the English text, so don't switch lang/dir either.
+      if (!messages || !Object.keys(messages).some(function (k) { return typeof messages[k] === 'string' && messages[k]; })) return;
       document.documentElement.lang = lang;
       document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
       apply(messages);
