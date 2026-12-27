@@ -691,7 +691,7 @@ export async function handleAppleSignIn(request: Request, env: Env): Promise<Res
       };
     };
 
-    const { identity_token, user_identifier, email: providedEmail } = body;
+    const { identity_token, user_identifier } = body;
 
     if (!identity_token || !user_identifier) {
       return json({ error: 'identity_token and user_identifier are required' }, 400);
@@ -713,24 +713,28 @@ export async function handleAppleSignIn(request: Request, env: Env): Promise<Res
     }
 
     const appleUserId = tokenPayload.sub;
-    const email = tokenPayload.email || providedEmail;
-
-    if (!email) {
-      return json({ error: 'Email is required for sign-in' }, 400);
-    }
-
-    // Try to find existing user by Apple ID
+    // Returning users are matched by the verified Apple subject; no email needed
     let user = await db.getUserByAppleId(appleUserId);
 
     if (!user) {
-      // Check if user exists with this email (account linking)
-      user = await db.getUserByEmail(email);
+      // Only a verified email claim from the signed token may link or create an account
+      const claimedVerified = (tokenPayload.email_verified as unknown) === true ||
+        (tokenPayload.email_verified as unknown) === 'true';
+      const email = tokenPayload.email && claimedVerified ? tokenPayload.email : undefined;
 
-      if (user) {
-        // Link Apple ID to existing account
+      if (!email) {
+        return json({ error: 'A verified email is required for sign-in' }, 400);
+      }
+
+      const existing = await db.getUserByEmail(email);
+
+      if (existing) {
+        if (existing.apple_user_id && existing.apple_user_id !== appleUserId) {
+          return json({ error: 'Account is already linked to a different Apple ID' }, 409);
+        }
+        user = existing;
         await db.linkAppleIdToUser(user.id, appleUserId);
 
-        // Mark email as verified (Apple verifies emails)
         if (user.email_verified !== 1) {
           await db.markEmailAsVerified(user.id);
           user.email_verified = 1;
