@@ -447,6 +447,12 @@
             "state" : "translated",
             "value" : "上传"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "UPLOAD"
+          }
         }
       }
     },
@@ -2018,6 +2024,60 @@
             "state" : "translated",
             "value" : "IMGHOST"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "IMGHOST"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "IMGHOST"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "IMGHOST"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "IMGHOST"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "IMGHOST"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "IMGHOST"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "IMGHOST"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "IMGHOST"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "IMGHOST"
+          }
         }
       }
     },
@@ -2354,6 +2414,60 @@
             "state" : "translated",
             "value" : "Daily upload limit reached. Upgrade for unlimited uploads."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Daily upload limit reached. Upgrade for unlimited uploads."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Daily upload limit reached. Upgrade for unlimited uploads."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Daily upload limit reached. Upgrade for unlimited uploads."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Daily upload limit reached. Upgrade for unlimited uploads."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Daily upload limit reached. Upgrade for unlimited uploads."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Daily upload limit reached. Upgrade for unlimited uploads."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Daily upload limit reached. Upgrade for unlimited uploads."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Daily upload limit reached. Upgrade for unlimited uploads."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Daily upload limit reached. Upgrade for unlimited uploads."
+          }
         }
       }
     },
@@ -2365,6 +2479,60 @@
             "state" : "translated",
             "value" : "File exceeds the free tier size limit."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "File exceeds the free tier size limit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "File exceeds the free tier size limit."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "File exceeds the free tier size limit."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "File exceeds the free tier size limit."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "File exceeds the free tier size limit."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "File exceeds the free tier size limit."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "File exceeds the free tier size limit."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "File exceeds the free tier size limit."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "File exceeds the free tier size limit."
+          }
         }
       }
     },
@@ -2374,6 +2542,60 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
+            "value" : "Free tier storage is full. Upgrade to continue uploading."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Free tier storage is full. Upgrade to continue uploading."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Free tier storage is full. Upgrade to continue uploading."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Free tier storage is full. Upgrade to continue uploading."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Free tier storage is full. Upgrade to continue uploading."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Free tier storage is full. Upgrade to continue uploading."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Free tier storage is full. Upgrade to continue uploading."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Free tier storage is full. Upgrade to continue uploading."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Free tier storage is full. Upgrade to continue uploading."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
             "value" : "Free tier storage is full. Upgrade to continue uploading."
           }
         }
@@ -3214,6 +3436,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "错误"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ERROR"
           }
         }
       }
@@ -4119,6 +4347,12 @@
             "state" : "translated",
             "value" : "上传"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "UPLOAD"
+          }
         }
       }
     },
@@ -4242,6 +4476,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%d 个文件"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%d file"
           }
         }
       }
@@ -4707,6 +4947,60 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
+            "value" : "%d%%"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%d%%"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%d%%"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%d%%"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%d%%"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%d%%"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%d%%"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%d%%"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%d%%"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "new",
             "value" : "%d%%"
           }
         }

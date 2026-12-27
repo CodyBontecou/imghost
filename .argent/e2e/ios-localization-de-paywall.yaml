@@ -10,5 +10,6 @@ steps:
   - launch: { ios: { app: com.codybontecou.imghost, args: ["-imghostSamplePaywall", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"] } }
   - await: { visible: { text: "WÄHLE DEINEN PLAN" } }
   - assert: { hidden: { text: paywall.section.plans } }
-  - assert: { visible: { text: "Käufe wiederherstellen" } }
-  - assert: { hidden: { text: paywall.button.restore } }
+  - assert: { visible: { text: "ABMELDEN" } }
+  - assert: { hidden: { text: settings.account.button.sign_out } }
+  - assert: { visible: { text: "FREISCHALTEN" } }

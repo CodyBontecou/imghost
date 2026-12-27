@@ -8,8 +8,11 @@ version: 3
 requires: { platform: ios }
 steps:
   - launch: { ios: { app: com.codybontecou.imghost, args: ["-imghostSampleMode", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"] } }
+  - await: { visible: { text: MEDIEN } }
+  - assert: { hidden: { text: discord.banner.title } }
+  - tap: { text: Upload }
   - await: { visible: { text: HOCHLADEN } }
   - assert: { hidden: { text: upload.title } }
-  - tap: { text: Einstellungen }
+  - tap: { text: Settings }
   - await: { visible: { text: STANDARDAUFLÖSUNG } }
   - assert: { hidden: { text: settings.upload.label.resolution } }
