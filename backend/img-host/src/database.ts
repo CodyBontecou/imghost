@@ -176,6 +176,27 @@ export class Database {
       .run();
   }
 
+  /**
+   * Link Apple to an account whose email was never verified: drop every credential
+   * that existed before the link (password, API token, refresh/verification/reset
+   * tokens) and mark the email verified, atomically. Returns the new API token.
+   */
+  async linkAppleIdToUnverifiedUser(userId: string, appleUserId: string): Promise<string> {
+    const newApiToken = crypto.randomUUID();
+    await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE users SET apple_user_id = ?, password_hash = 'APPLE_SIGN_IN_ONLY', api_token = ?,
+             email_verified = 1, email_verification_token = NULL, email_verification_token_expires = NULL,
+             password_reset_token = NULL, password_reset_token_expires = NULL
+           WHERE id = ?`
+        )
+        .bind(appleUserId, newApiToken, userId),
+      this.db.prepare('UPDATE refresh_tokens SET revoked = 1 WHERE user_id = ?').bind(userId),
+    ]);
+    return newApiToken;
+  }
+
   async createAnonymousUser(
     tier: 'free' | 'trial' | 'pro' | 'enterprise' | 'ultimate' = 'free'
   ): Promise<User> {
