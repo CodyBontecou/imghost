@@ -94,3 +94,31 @@ describe('DMCA enforcement on image GET', () => {
     expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
   });
 });
+
+describe('Response headers for served files', () => {
+  async function get(contentType: string) {
+    const env = createEnv(0);
+    env.IMAGES.get.mockResolvedValue(createMockR2Object(contentType));
+    return worker.fetch(new Request('https://imghost.isolated.tech/abc123.png'), env, {
+      waitUntil: vi.fn(),
+      passThroughOnException: vi.fn(),
+    } as any);
+  }
+
+  it.each(['text/html', 'text/html; charset=utf-8', 'application/xml', 'image/svg+xml'])(
+    'sandboxes and downloads %s',
+    async (type) => {
+      const res = await get(type);
+      expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
+      expect(res.headers.get('Content-Security-Policy')).toBe("sandbox; default-src 'none'");
+      expect(res.headers.get('Content-Disposition')).toBe('attachment');
+    }
+  );
+
+  it('keeps image/png inline with nosniff', async () => {
+    const res = await get('image/png');
+    expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(res.headers.get('Content-Security-Policy')).toBeNull();
+    expect(res.headers.get('Content-Disposition')).toBeNull();
+  });
+});
