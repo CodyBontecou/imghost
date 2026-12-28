@@ -293,7 +293,7 @@ function refreshRows(fixture = ownedFixture()) {
 function preservedData(fixture = ownedFixture()) {
   checkReadableFixture(fixture);
   const sql = fixture.sqlite!.sql;
-  const { email, password_hash, email_verified, email_verification_token, email_verification_token_expires,
+  const { email, password_hash, api_token, email_verified, email_verification_token, email_verification_token_expires,
     password_reset_token, password_reset_token_expires, ...account } = currentUser(fixture);
   return {
     account,
@@ -332,7 +332,7 @@ async function login(email: string, password: string) {
   const response = await api('/auth/login', { email, password });
   expect(response.status).toBe(200);
   const receipt = await response.json() as { user_id: string; refresh_token: string; api_token: string };
-  expect(receipt).toMatchObject({ user_id: userId, email, api_token: baseline.account.api_token });
+  expect(receipt).toMatchObject({ user_id: userId, email, api_token: (currentUser() as { api_token: string }).api_token });
   expect(await db.getRefreshToken(receipt.refresh_token)).not.toBeNull();
   return receipt.refresh_token;
 }

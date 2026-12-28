@@ -75,7 +75,7 @@ function reset(token: unknown, new_password: unknown = newPassword) {
 }
 
 function unchangedAccount(id: string) {
-  const { password_hash, password_reset_token, password_reset_token_expires, ...account } =
+  const { password_hash, api_token, password_reset_token, password_reset_token_expires, ...account } =
     sqlite.prepare('SELECT * FROM users WHERE id = ?').get(id)!;
   return account;
 }
@@ -142,14 +142,16 @@ describe('emailed password reset through worker routes', () => {
     expect(updated.password_reset_token).toBeNull();
     expect(updated.password_reset_token_expires).toBeNull();
     expect(await Auth.verifyPassword(newPassword, updated.password_hash)).toBe(true);
-    expect(await db.getUserByApiToken(user.api_token)).toMatchObject({ id: user.id });
+    expect(await db.getUserByApiToken(user.api_token)).toBeNull();
+    expect(updated.api_token).not.toBe(user.api_token);
+    expect((await worker.fetch(new Request('https://imghost.example/images', { headers: { Authorization: `Bearer ${user.api_token}` } }), env, {} as ExecutionContext)).status).toBe(401);
     expect(await db.getRefreshToken(`refresh-${user.id}`)).toBeNull();
     expect(await db.getRefreshToken(`refresh-${otherBefore!.id}`)).not.toBeNull();
     if (user.apple_user_id) expect(await db.getUserByAppleId(user.apple_user_id)).toMatchObject({ id: user.id });
     const login = await api('/auth/login', { email, password: newPassword });
     expect(login.status).toBe(200);
     const loginReceipt = await login.json() as { refresh_token: string };
-    expect(loginReceipt).toMatchObject({ user_id: user.id, api_token: user.api_token, subscription_tier: 'pro' });
+    expect(loginReceipt).toMatchObject({ user_id: user.id, api_token: updated.api_token, subscription_tier: 'pro' });
     expect((await api('/auth/login', { email, password: oldPassword })).status).toBe(401);
     expect((await reset(code)).status).toBe(400);
     expect(await db.getRefreshToken(loginReceipt.refresh_token)).not.toBeNull();

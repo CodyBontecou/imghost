@@ -638,9 +638,10 @@ export class Database {
          )`
       ).bind(userId, userId, token, now),
       this.db.prepare(
-        `UPDATE users SET password_hash = ?, password_reset_token = NULL, password_reset_token_expires = NULL
+        `UPDATE users SET password_hash = ?, api_token = ?, password_reset_token = NULL, password_reset_token_expires = NULL,
+           email_verification_token = NULL, email_verification_token_expires = NULL
          WHERE id = ? AND password_reset_token = ? AND password_reset_token_expires > ?`
-      ).bind(passwordHash, userId, token, now),
+      ).bind(passwordHash, crypto.randomUUID(), userId, token, now),
     ]);
     return results[1].meta.changes === 1;
   }
