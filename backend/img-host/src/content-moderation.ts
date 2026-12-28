@@ -196,6 +196,17 @@ export class ContentModerator {
       'application/octet-stream', 'text/plain', 'text/html', 'text/css'
     ]
   ): Promise<{ valid: boolean; detectedType: string | null; reason?: string }> {
+    // Reject anything that is not a single bare type/subtype token
+    // (e.g. comma-joined values), ignoring parameters.
+    const bareType = file.type.split(';')[0].trim().toLowerCase();
+    if (!/^[a-z0-9.+-]+\/[a-z0-9.+-]+$/.test(bareType)) {
+      return {
+        valid: false,
+        detectedType: file.type,
+        reason: `MIME type ${file.type} not allowed`,
+      };
+    }
+
     // For non-image types, skip magic byte validation (just check MIME)
     if (!file.type.startsWith('image/')) {
       const allowedPrefixes = ['video/', 'audio/', 'application/', 'text/'];
