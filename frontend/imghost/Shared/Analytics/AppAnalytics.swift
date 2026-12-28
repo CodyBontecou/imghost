@@ -523,6 +523,7 @@ nonisolated enum AppAnalyticsUploadSource: String, Sendable {
     case paste
     case shareExtension = "share_extension"
     case macShareExtension = "mac_share_extension"
+    case shortcut
     case unknown
 }
 

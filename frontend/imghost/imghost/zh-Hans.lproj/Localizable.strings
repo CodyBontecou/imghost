@@ -337,3 +337,21 @@
 "tab.media" = "媒体";
 "tab.upload" = "上传";
 "tab.settings" = "设置";
+
+/* API key */
+"settings.api_key.title" = "API 密钥";
+"settings.api_key.subtitle" = "用于 Obsidian 插件和脚本";
+"settings.api_key.explanation" = "将此密钥粘贴到 Obsidian 的 imghost 插件中,或在自己的脚本中使用。任何拥有它的人都可以上传到你的账户、查看并删除你的图片。";
+"settings.api_key.copy" = "拷贝密钥";
+"settings.api_key.copied" = "已拷贝";
+"settings.api_key.close" = "关闭";
+"settings.api_key.reset" = "重置密钥";
+"settings.api_key.reset.title" = "要重置 API 密钥吗?";
+"settings.api_key.reset.message" = "当前密钥会立即失效。你需要在所有使用它的地方粘贴新密钥。";
+
+/* Shortcuts */
+"intent.upload.title" = "上传到 imghost";
+"intent.upload.description" = "上传图片或视频,并按 imghost 设置中选择的链接格式返回链接。";
+"intent.upload.files" = "文件";
+"intent.upload.summary ${files}" = "将${files}上传到 imghost";
+"intent.upload.error.signed_out" = "请先打开 imghost 并登录。";

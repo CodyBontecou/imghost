@@ -1,6 +1,6 @@
 import { Database } from './database';
 import { Auth } from './auth';
-import { resolveAuthenticatedUser } from './request-auth';
+import { extractAuthCredential, resolveAuthenticatedUser } from './request-auth';
 import { ExportService } from './export';
 import { Analytics } from './analytics';
 import { RateLimiter, getIpRateLimitConfig } from './rate-limiter';
@@ -883,6 +883,22 @@ async function handleGetUser(request: Request, env: Env): Promise<Response> {
   });
 }
 
+/**
+ * Read (GET) or replace (POST) the account's API key.
+ * Only a signed-in app session may do this, so a leaked key can't be used to lock its owner out.
+ */
+async function handleApiKey(request: Request, env: Env): Promise<Response> {
+  const db = new Database(env.DB);
+  const usesAppSession = !request.headers.get('X-API-Key')
+    && extractAuthCredential(request)?.split('.').length === 3;
+  const user = usesAppSession ? await resolveAuthenticatedUser(request, env, db) : null;
+  if (!user) {
+    return json({ error: 'Unauthorized' }, 401);
+  }
+  const apiKey = request.method === 'POST' ? await db.rotateApiToken(user.id) : user.api_token;
+  return json({ api_key: apiKey }, 200, { 'Cache-Control': 'no-store' });
+}
+
 async function handleGetImages(request: Request, env: Env): Promise<Response> {
   const db = new Database(env.DB);
 
@@ -1544,6 +1560,10 @@ const worker = {
       }
 
       // GET /images
+      if ((method === 'GET' || method === 'POST') && path === '/user/api-key') {
+        return withCors(await handleApiKey(request, env));
+      }
+
       if (method === 'GET' && path === '/images') {
         return withCors(await handleGetImages(request, env));
       }

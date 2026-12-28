@@ -310,3 +310,14 @@
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7 days free, then %@, billed %@. Cancel at least 24 hours before the trial ends to avoid being charged.";
 "paywall.legal.subscription_notice" = "Subscriptions renew automatically unless cancelled at least 24 hours before the current period ends. Manage or cancel in your App Store account settings.";
+
+/* API key */
+"settings.api_key.title" = "API key";
+"settings.api_key.subtitle" = "For the Obsidian plugin and scripts";
+"settings.api_key.explanation" = "Paste this key into the imghost plugin for Obsidian, or use it in your own scripts. Anyone who has it can upload to your account, see your images, and delete them.";
+"settings.api_key.copy" = "Copy key";
+"settings.api_key.copied" = "Copied";
+"settings.api_key.close" = "Close";
+"settings.api_key.reset" = "Reset key";
+"settings.api_key.reset.title" = "Reset API key?";
+"settings.api_key.reset.message" = "The current key stops working right away. You'll need to paste the new one wherever you use it.";

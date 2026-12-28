@@ -181,6 +181,18 @@ struct UploadView: View {
                             .stroke(Color.white.opacity(0.3), lineWidth: 1)
                     )
                 }
+
+                // The system button reads the clipboard without the "Allow Paste" prompt and stays
+                // disabled while there is no image to paste.
+                PasteButton(supportedContentTypes: [.image]) { providers in
+                    guard let provider = providers.first else { return }
+                    currentUploadSource = .paste
+                    AppAnalytics.shared.trackUploadSourceSelected(.paste)
+                    processPastedImage(provider)
+                }
+                .buttonBorderShape(.roundedRectangle(radius: 12))
+                .tint(Color.white.opacity(0.15))
+                .accessibilityIdentifier("paste-image")
             }
             .fileImporter(
                 isPresented: $showFilePicker,
@@ -411,6 +423,36 @@ struct UploadView: View {
                     errorMessage = error.localizedDescription
                     uploadState = .error
                 }
+            }
+        }
+    }
+
+    private func processPastedImage(_ provider: NSItemProvider) {
+        // The first image type is the one the source app put there, so the original bytes are kept.
+        guard let type = provider.registeredTypeIdentifiers.first(where: { UTType($0)?.conforms(to: .image) == true }) else {
+            return
+        }
+        uploadState = .loading
+
+        Task {
+            do {
+                let data = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
+                    _ = provider.loadDataRepresentation(forTypeIdentifier: type) { data, error in
+                        if let data {
+                            continuation.resume(returning: data)
+                        } else {
+                            continuation.resume(throwing: error ?? ImghostError.imageProcessingFailed)
+                        }
+                    }
+                }
+                let (processedData, filename) = UploadQualityService.shared.processForUpload(
+                    data: data,
+                    filename: generateFilenameFromData(data)
+                )
+                await performUpload(data: processedData, filename: filename)
+            } catch {
+                errorMessage = error.localizedDescription
+                uploadState = .error
             }
         }
     }

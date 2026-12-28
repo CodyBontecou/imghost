@@ -211,6 +211,37 @@ final class AuthService {
         }
     }
 
+    // MARK: - API Key
+
+    /// The account's API key, used by the Obsidian plugin and scripts.
+    func getAPIKey() async throws -> String {
+        try await requestAPIKey(method: "GET")
+    }
+
+    /// Replace the API key. Anything using the old one stops working.
+    func resetAPIKey() async throws -> String {
+        try await requestAPIKey(method: "POST")
+    }
+
+    private func requestAPIKey(method: String) async throws -> String {
+        try await ensureValidToken()
+        guard let accessToken = keychainService.loadAccessToken() else {
+            throw AuthError.notAuthenticated
+        }
+
+        var request = URLRequest(url: URL(string: "\(baseURL)/user/api-key")!)
+        request.httpMethod = method
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let (data, response) = try await session.data(for: request)
+
+        struct APIKeyResponse: Decodable { let api_key: String }
+        guard (response as? HTTPURLResponse)?.statusCode == 200,
+              let result = try? JSONDecoder().decode(APIKeyResponse.self, from: data) else {
+            throw ImghostError.invalidResponse
+        }
+        return result.api_key
+    }
+
     // MARK: - Token Management
 
     /// Check if token is expired or about to expire (within 5 minutes)
