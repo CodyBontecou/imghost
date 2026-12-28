@@ -273,9 +273,9 @@
 "error.subscription_required.recovery" = "imghost Pro에 구독하여 업로드와 저장소를 잠금 해제하세요.";
 
 // Feedback
-"settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.button.send.subtitle" = "Report a bug or suggest a feature";
+"settings.section.feedback" = "피드백";
+"settings.feedback.button.send" = "피드백 보내기";
+"settings.feedback.button.send.subtitle" = "버그 신고 또는 기능 제안";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7일 무료 체험 후 %@, 결제: %@. 요금이 청구되지 않으려면 체험 종료 최소 24시간 전에 취소하세요.";
@@ -324,3 +324,8 @@
 "discord.banner.accessibility_label" = "Discord 커뮤니티에 참여하세요.";
 "discord.banner.button.join.accessibility_label" = "Discord 커뮤니티에 참여하세요.";
 "discord.banner.button.dismiss.accessibility_label" = "Discord 배너 닫기.";
+
+// MARK: - Tabs
+"tab.media" = "미디어";
+"tab.upload" = "업로드";
+"tab.settings" = "설정";

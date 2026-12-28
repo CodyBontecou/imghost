@@ -281,9 +281,9 @@
 "error.subscription_required.recovery" = "订阅 imghost Pro 以解锁上传和存储功能。";
 
 
-"settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.button.send.subtitle" = "Report a bug or suggest a feature";
+"settings.section.feedback" = "反馈";
+"settings.feedback.button.send" = "发送反馈";
+"settings.feedback.button.send.subtitle" = "报告问题或提出功能建议";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "免费试用7天，之后%@，计费方式：%@。请至少在试用结束前24小时取消，以免扣费。";
@@ -332,3 +332,8 @@
 "discord.banner.accessibility_label" = "加入 Discord 社区。";
 "discord.banner.button.join.accessibility_label" = "加入 Discord 社区。";
 "discord.banner.button.dismiss.accessibility_label" = "关闭 Discord 横幅。";
+
+// MARK: - Tabs
+"tab.media" = "媒体";
+"tab.upload" = "上传";
+"tab.settings" = "设置";

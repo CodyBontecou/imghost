@@ -675,6 +675,11 @@ nonisolated enum AppAnalyticsErrorCategory: String, Sendable {
 
 /// Why an upload failed. A fixed list shared with the backend (`ERROR_REASONS`), which rejects
 /// anything else. Never put server messages or file details here.
+/// An error that knows which reason it should be reported as.
+nonisolated protocol AppAnalyticsReasonProviding: Error {
+    var analyticsReason: AppAnalyticsErrorReason { get }
+}
+
 nonisolated enum AppAnalyticsErrorReason: String, Sendable {
     case unauthorized
     case emailNotVerified = "email_not_verified"
@@ -702,6 +707,11 @@ nonisolated enum AppAnalyticsErrorReason: String, Sendable {
     case other
 
     init(_ error: Error) {
+        if let error = error as? AppAnalyticsReasonProviding {
+            self = error.analyticsReason
+            return
+        }
+
         if let urlError = error as? URLError {
             switch urlError.code {
             case .notConnectedToInternet, .dataNotAllowed, .internationalRoamingOff: self = .offline

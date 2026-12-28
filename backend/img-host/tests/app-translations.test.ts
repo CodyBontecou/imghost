@@ -7,6 +7,13 @@ import { describe, expect, it } from 'vitest';
 const APPS = resolve(__dirname, '../../../frontend/imghost');
 const TARGETS = ['imghost', 'imghostMac', 'ShareExtension', 'MacShareExtension'];
 
+// Spelled the same in at least one other language.
+const SAME_AS_ENGLISH = new Set([
+  'paywall.comparison.row.export',
+  'menubar.not_signed_in.button.open',
+  'share.not_logged_in.button.open_app',
+]);
+
 function strings(target: string, language: string): Map<string, string> {
   const file = join(APPS, target, `${language}.lproj`, 'Localizable.strings');
   const entries = readFileSync(file, 'utf8').matchAll(/^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;/gm);
@@ -44,6 +51,15 @@ describe.each(TARGETS)('%s translations', (target) => {
     expect(used.filter((key) => !translated.has(key))).toEqual([]);
     expect(
       used.filter((key) => String(placeholders(translated.get(key)!)) !== String(placeholders(english.get(key)!))),
+    ).toEqual([]);
+    // Two or more words in a row, unchanged from English, were pasted in and never translated.
+    expect(
+      used.filter(
+        (key) =>
+          !SAME_AS_ENGLISH.has(key) &&
+          /[A-Za-z]{2,} [A-Za-z]{2,}/.test(english.get(key)!) &&
+          translated.get(key) === english.get(key),
+      ),
     ).toEqual([]);
   });
 });

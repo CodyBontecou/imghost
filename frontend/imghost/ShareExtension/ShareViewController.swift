@@ -61,11 +61,22 @@ class ShareViewController: UIViewController {
         }
 
         var items: [SharedItem] = []
-        
+        let providers = extensionItems.flatMap { $0.attachments ?? [] }
+
+        // Safari shares a picture as its web address. Web pages arrive the same way, along with
+        // their title as text, so a shared link is only ever used to fetch an image or video.
+        if let linkProvider = providers.first(where: \.isWebLink),
+           !providers.contains(where: \.hasMedia) {
+            return [try await SharedLinkLoader.load(try await linkProvider.webLink())]
+        }
+
         for item in extensionItems {
             guard let attachments = item.attachments else { continue }
 
             for provider in attachments {
+                // The page a picture came from, next to the picture itself
+                if provider.isWebLink && !provider.hasMedia { continue }
+
                 // Try to load as file URL first (preserves original filename)
                 if provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
                     if let result = try? await loadFileURLOnly(from: provider) {
@@ -246,6 +257,109 @@ class ShareViewController: UIViewController {
         
         // Default
         return "file_\(timestamp).bin"
+    }
+}
+
+// MARK: - Shared Links
+
+private extension NSItemProvider {
+    var hasMedia: Bool {
+        hasItemConformingToTypeIdentifier(UTType.image.identifier)
+            || hasItemConformingToTypeIdentifier(UTType.audiovisualContent.identifier)
+    }
+
+    var isWebLink: Bool {
+        hasItemConformingToTypeIdentifier(UTType.url.identifier)
+            && !hasItemConformingToTypeIdentifier(UTType.fileURL.identifier)
+    }
+
+    func webLink() async throws -> URL {
+        try await withCheckedThrowingContinuation { continuation in
+            _ = loadObject(ofClass: URL.self) { url, error in
+                if let url {
+                    continuation.resume(returning: url)
+                } else {
+                    continuation.resume(throwing: error ?? SharedLinkError.notMedia)
+                }
+            }
+        }
+    }
+}
+
+enum SharedLinkError: LocalizedError, AppAnalyticsReasonProviding {
+    case notMedia
+    case unavailable
+
+    var errorDescription: String? {
+        switch self {
+        case .notMedia: String(localized: "share.error.link_not_media")
+        case .unavailable: String(localized: "share.error.link_unavailable")
+        }
+    }
+
+    var analyticsReason: AppAnalyticsErrorReason {
+        switch self {
+        case .notMedia: .unsupportedType
+        case .unavailable: .invalidResponse
+        }
+    }
+}
+
+/// Fetches the image or video behind a shared web address.
+enum SharedLinkLoader {
+    static func load(_ url: URL) async throws -> SharedItem {
+        guard ["https", "http"].contains(url.scheme?.lowercased()) else { throw SharedLinkError.notMedia }
+
+        // Look at the headers first, so a web page or a large unrelated file isn't downloaded.
+        let (bytes, headers) = try await URLSession.shared.bytes(from: url)
+        bytes.task.cancel()
+        _ = try mediaType(of: headers)
+
+        let (downloaded, response) = try await URLSession.shared.download(from: url)
+        let type: UTType
+        do {
+            type = try mediaType(of: response)
+        } catch {
+            try? FileManager.default.removeItem(at: downloaded)
+            throw error
+        }
+
+        let filename = filename(for: response, type: type)
+        let fileURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString + "_" + filename)
+        try FileManager.default.moveItem(at: downloaded, to: fileURL)
+        let attributes = try FileManager.default.attributesOfItem(atPath: fileURL.path)
+
+        return SharedItem(
+            fileURL: fileURL,
+            filename: filename,
+            fileSize: (attributes[.size] as? Int64) ?? 0,
+            thumbnail: nil,
+            isVideo: type.conforms(to: .movie),
+            videoDuration: nil,
+            dimensions: nil
+        )
+    }
+
+    private static func mediaType(of response: URLResponse) throws -> UTType {
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            throw SharedLinkError.unavailable
+        }
+        guard let mimeType = response.mimeType, let type = UTType(mimeType: mimeType),
+              type.conforms(to: .image) || type.conforms(to: .movie) else {
+            throw SharedLinkError.notMedia
+        }
+        return type
+    }
+
+    /// The server's name for the file, with an extension that matches what was sent.
+    private static func filename(for response: URLResponse, type: UTType) -> String {
+        let suggested = (response.suggestedFilename ?? "image") as NSString
+        if let current = UTType(filenameExtension: suggested.pathExtension), current == type {
+            return suggested as String
+        }
+        guard let ext = type.preferredFilenameExtension else { return suggested as String }
+        return "\(suggested.deletingPathExtension).\(ext)"
     }
 }
 

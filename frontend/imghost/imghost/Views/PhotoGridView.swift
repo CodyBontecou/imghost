@@ -102,9 +102,7 @@ struct PhotoGridView: View {
         } else if calendar.isDateInYesterday(date) {
             return String(localized: "photogrid.date.yesterday")
         } else {
-            let formatter = DateFormatter()
-            formatter.dateFormat = "MMMM d, yyyy"
-            return formatter.string(from: date)
+            return date.formatted(date: .long, time: .omitted)
         }
     }
 

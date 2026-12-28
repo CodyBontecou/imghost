@@ -76,3 +76,7 @@
 "error.delete_failed.recovery" = "图片可能已被删除，或你的令牌没有删除权限。";
 "error.email_not_verified.recovery" = "打开 imghost 应用验证你的邮箱地址以启用上传。";
 "error.subscription_required.recovery" = "订阅 imghost Pro 以解锁上传和存储功能。";
+
+// MARK: - Shared links
+"share.error.link_not_media" = "此链接不是图片或视频。请在 Safari 中长按图片，然后轻点“共享”。";
+"share.error.link_unavailable" = "imghost 无法打开此链接。如果查看图片需要登录，请先将其存储到“照片”，再从那里共享。";

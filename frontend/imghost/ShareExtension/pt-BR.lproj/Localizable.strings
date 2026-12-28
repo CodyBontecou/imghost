@@ -76,3 +76,7 @@
 "error.delete_failed.recovery" = "A imagem pode já ter sido excluída.";
 "error.email_not_verified.recovery" = "Abra o app imghost e verifique seu e-mail.";
 "error.subscription_required.recovery" = "Assine o imghost Pro para enviar arquivos.";
+
+// MARK: - Shared links
+"share.error.link_not_media" = "Este link não é uma imagem nem um vídeo. No Safari, toque e segure a imagem e depois toque em Compartilhar.";
+"share.error.link_unavailable" = "O imghost não conseguiu abrir este link. Se a imagem exigir login, salve-a no Fotos e compartilhe de lá.";

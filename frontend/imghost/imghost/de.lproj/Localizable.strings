@@ -274,8 +274,8 @@
 
 // Feedback
 "settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.button.send.subtitle" = "Report a bug or suggest a feature";
+"settings.feedback.button.send" = "Feedback senden";
+"settings.feedback.button.send.subtitle" = "Fehler melden oder Funktion vorschlagen";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7 Tage kostenlos, danach %@, Abrechnung: %@. Mindestens 24 Stunden vor Ende des Tests kündigen, um eine Abbuchung zu vermeiden.";
@@ -324,3 +324,8 @@
 "discord.banner.accessibility_label" = "Tritt der Discord-Community bei.";
 "discord.banner.button.join.accessibility_label" = "Tritt der Discord-Community bei.";
 "discord.banner.button.dismiss.accessibility_label" = "Discord-Banner ausblenden.";
+
+// MARK: - Tabs
+"tab.media" = "Medien";
+"tab.upload" = "Hochladen";
+"tab.settings" = "Einstellungen";

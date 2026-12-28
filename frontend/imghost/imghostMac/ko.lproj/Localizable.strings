@@ -412,11 +412,11 @@
 "menubar.recent_item.filename_fallback" = "이미지";
 
 // Feedback
-"settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.mac.description" = "Opens your default email client with device diagnostics pre-filled.";
-"settings.feedback.diagnostics.title" = "Diagnostics";
-"settings.feedback.diagnostics.description" = "The following info will be included automatically:";
+"settings.section.feedback" = "피드백";
+"settings.feedback.button.send" = "피드백 보내기";
+"settings.feedback.mac.description" = "기기 진단 정보가 미리 입력된 상태로 기본 이메일 앱을 엽니다.";
+"settings.feedback.diagnostics.title" = "진단 정보";
+"settings.feedback.diagnostics.description" = "다음 정보가 자동으로 포함됩니다:";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7일 무료 체험 후 %@, 결제: %@. 요금이 청구되지 않으려면 체험 종료 최소 24시간 전에 취소하세요.";

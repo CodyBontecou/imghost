@@ -413,10 +413,10 @@
 
 // Feedback
 "settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.mac.description" = "Opens your default email client with device diagnostics pre-filled.";
-"settings.feedback.diagnostics.title" = "Diagnostics";
-"settings.feedback.diagnostics.description" = "The following info will be included automatically:";
+"settings.feedback.button.send" = "Invia feedback";
+"settings.feedback.mac.description" = "Apre l’app email predefinita con i dati diagnostici già inseriti.";
+"settings.feedback.diagnostics.title" = "Diagnostica";
+"settings.feedback.diagnostics.description" = "Le seguenti informazioni verranno incluse automaticamente:";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7 giorni gratis, poi %@, fatturazione: %@. Annulla almeno 24 ore prima della fine della prova per evitare addebiti.";

@@ -76,3 +76,7 @@
 "error.delete_failed.recovery" = "이미지가 이미 삭제되었거나 토큰에 삭제 권한이 없을 수 있습니다.";
 "error.email_not_verified.recovery" = "imghost 앱을 열고 이메일 주소를 인증하여 업로드를 활성화해 주세요.";
 "error.subscription_required.recovery" = "imghost Pro에 구독하여 업로드와 저장소를 잠금 해제하세요.";
+
+// MARK: - Shared links
+"share.error.link_not_media" = "이 링크는 이미지나 동영상이 아닙니다. Safari에서 이미지를 길게 누른 다음 공유를 탭하세요.";
+"share.error.link_unavailable" = "이 링크를 열 수 없습니다. 로그인이 필요한 이미지라면 사진 앱에 저장한 다음 거기서 공유하세요.";

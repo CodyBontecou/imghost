@@ -97,3 +97,7 @@
 "error.delete_failed.recovery" = "The image may have already been deleted, or your token may not have delete permissions.";
 "error.email_not_verified.recovery" = "Open the imghost app and verify your email address to enable uploads.";
 "error.subscription_required.recovery" = "Subscribe to imghost Pro to unlock uploads and storage.";
+
+// MARK: - Shared links
+"share.error.link_not_media" = "This link isn’t an image or video. In Safari, touch and hold the picture itself, then tap Share.";
+"share.error.link_unavailable" = "imghost couldn’t open this link. If the picture needs a login, save it to Photos and share it from there.";

@@ -74,3 +74,7 @@
 "error.delete_failed.recovery" = "画像が既に削除されているか、トークンに削除権限がない可能性があります。";
 "error.email_not_verified.recovery" = "imghostアプリを開き、メールアドレスを確認してください。";
 "error.subscription_required.recovery" = "imghostProに登録してアップロードのロックを解除してください。";
+
+// MARK: - Shared links
+"share.error.link_not_media" = "このリンクは画像でも動画でもありません。Safariで画像を長押しして「共有」をタップしてください。";
+"share.error.link_unavailable" = "このリンクを開けませんでした。ログインが必要な画像の場合は、「写真」に保存してから共有してください。";

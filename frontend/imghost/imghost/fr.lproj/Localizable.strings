@@ -273,9 +273,9 @@
 "error.subscription_required.recovery" = "Abonnez-vous à imghost Pro pour débloquer les envois et le stockage.";
 
 // Feedback
-"settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.button.send.subtitle" = "Report a bug or suggest a feature";
+"settings.section.feedback" = "Commentaires";
+"settings.feedback.button.send" = "Envoyer un commentaire";
+"settings.feedback.button.send.subtitle" = "Signaler un bug ou suggérer une fonction";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7 jours gratuits, puis %@, facturation : %@. Annulez au moins 24 heures avant la fin de l’essai pour éviter la facturation.";
@@ -324,3 +324,8 @@
 "discord.banner.accessibility_label" = "Rejoignez la communauté Discord.";
 "discord.banner.button.join.accessibility_label" = "Rejoignez la communauté Discord.";
 "discord.banner.button.dismiss.accessibility_label" = "Masquer la bannière Discord.";
+
+// MARK: - Tabs
+"tab.media" = "Médias";
+"tab.upload" = "Envoyer";
+"tab.settings" = "Réglages";

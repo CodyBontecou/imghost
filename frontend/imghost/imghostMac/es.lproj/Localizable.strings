@@ -414,11 +414,11 @@
 // MARK: - Mac Auth Reset Password
 
 // Feedback
-"settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.mac.description" = "Opens your default email client with device diagnostics pre-filled.";
-"settings.feedback.diagnostics.title" = "Diagnostics";
-"settings.feedback.diagnostics.description" = "The following info will be included automatically:";
+"settings.section.feedback" = "Comentarios";
+"settings.feedback.button.send" = "Enviar comentarios";
+"settings.feedback.mac.description" = "Abre tu app de correo predeterminada con los datos de diagnóstico ya incluidos.";
+"settings.feedback.diagnostics.title" = "Diagnóstico";
+"settings.feedback.diagnostics.description" = "Se incluirá automáticamente la siguiente información:";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7 días gratis, luego %@, facturación: %@. Cancela al menos 24 horas antes de que termine la prueba para evitar el cobro.";

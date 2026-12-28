@@ -273,9 +273,9 @@
 "error.subscription_required.recovery" = "imghostProに登録してアップロードとストレージのロックを解除してください。";
 
 // Feedback
-"settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.button.send.subtitle" = "Report a bug or suggest a feature";
+"settings.section.feedback" = "フィードバック";
+"settings.feedback.button.send" = "フィードバックを送信";
+"settings.feedback.button.send.subtitle" = "不具合の報告や機能の提案";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7日間無料。その後は%@、請求：%@。課金を避けるには、無料体験終了の24時間前までに解約してください。";
@@ -324,3 +324,8 @@
 "discord.banner.accessibility_label" = "Discordコミュニティに参加。";
 "discord.banner.button.join.accessibility_label" = "Discordコミュニティに参加。";
 "discord.banner.button.dismiss.accessibility_label" = "Discordのバナーを閉じる。";
+
+// MARK: - Tabs
+"tab.media" = "メディア";
+"tab.upload" = "アップロード";
+"tab.settings" = "設定";

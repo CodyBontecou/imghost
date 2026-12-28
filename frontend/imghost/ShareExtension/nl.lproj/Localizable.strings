@@ -76,3 +76,7 @@
 "error.delete_failed.recovery" = "De afbeelding is mogelijk al verwijderd, of je token heeft geen verwijdermachtigingen.";
 "error.email_not_verified.recovery" = "Open de imghost-app en verifieer je e-mailadres om uploads in te schakelen.";
 "error.subscription_required.recovery" = "Abonneer je op imghost Pro om uploads en opslag te ontgrendelen.";
+
+// MARK: - Shared links
+"share.error.link_not_media" = "Deze link is geen afbeelding of video. Houd in Safari de afbeelding zelf ingedrukt en tik op Deel.";
+"share.error.link_unavailable" = "imghost kon deze link niet openen. Als je voor de afbeelding moet inloggen, bewaar die dan in Foto’s en deel hem daarvandaan.";

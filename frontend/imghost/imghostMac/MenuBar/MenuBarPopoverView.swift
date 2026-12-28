@@ -644,7 +644,7 @@ private extension Date {
             return String(format: String(localized: "menubar.time.days_ago"), days)
         } else {
             let formatter = DateFormatter()
-            formatter.dateFormat = "MMM d"
+            formatter.setLocalizedDateFormatFromTemplate("MMMd")
             return formatter.string(from: self)
         }
     }

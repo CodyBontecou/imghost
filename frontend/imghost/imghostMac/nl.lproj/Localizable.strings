@@ -413,10 +413,10 @@
 
 // Feedback
 "settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.mac.description" = "Opens your default email client with device diagnostics pre-filled.";
-"settings.feedback.diagnostics.title" = "Diagnostics";
-"settings.feedback.diagnostics.description" = "The following info will be included automatically:";
+"settings.feedback.button.send" = "Feedback sturen";
+"settings.feedback.mac.description" = "Opent je standaard e-mailapp met de diagnostische gegevens al ingevuld.";
+"settings.feedback.diagnostics.title" = "Diagnostische gegevens";
+"settings.feedback.diagnostics.description" = "De volgende gegevens worden automatisch meegestuurd:";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7 dagen gratis, daarna %@, facturering: %@. Annuleer minstens 24 uur voor het einde van de proefperiode om kosten te voorkomen.";

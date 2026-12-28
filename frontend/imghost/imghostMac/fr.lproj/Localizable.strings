@@ -412,11 +412,11 @@
 "menubar.recent_item.filename_fallback" = "image";
 
 // Feedback
-"settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.mac.description" = "Opens your default email client with device diagnostics pre-filled.";
-"settings.feedback.diagnostics.title" = "Diagnostics";
-"settings.feedback.diagnostics.description" = "The following info will be included automatically:";
+"settings.section.feedback" = "Commentaires";
+"settings.feedback.button.send" = "Envoyer un commentaire";
+"settings.feedback.mac.description" = "Ouvre votre app de messagerie par défaut avec les données de diagnostic préremplies.";
+"settings.feedback.diagnostics.title" = "Diagnostic";
+"settings.feedback.diagnostics.description" = "Les informations suivantes seront incluses automatiquement :";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7 jours gratuits, puis %@, facturation : %@. Annulez au moins 24 heures avant la fin de l’essai pour éviter la facturation.";
