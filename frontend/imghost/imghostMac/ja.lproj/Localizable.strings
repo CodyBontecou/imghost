@@ -4,9 +4,6 @@
    ========================================================= */
 
 // MARK: - Existing reset code entry
-"auth.forgot_password.button.existing_code" = "すでにリセットコードを持っています";
-"auth.forgot_password.request_accepted" = "このメールアドレスのアカウントが存在する場合、リセット手順が送信されます。";
-"auth.reset_password.button.back" = "戻る";
 
 // MARK: - Common Buttons
 "button.ok" = "OK";
@@ -35,76 +32,9 @@
 "label.copied" = "✓";
 
 // MARK: - Auth — Login
-"auth.login.title" = "サイン\nイン";
-"auth.login.subtitle" = "画像にアクセス";
-"auth.login.field.email" = "メールアドレス";
-"auth.login.field.password" = "パスワード";
-"auth.login.button.sign_in" = "サインイン";
-"auth.login.button.forgot_password" = "パスワードを忘れた場合";
-"auth.login.button.view_pro_plans" = "Proプランを見る";
-"auth.login.prompt.no_account" = "アカウントがない場合";
-"auth.login.button.create_account" = "作成する";
-"auth.login.divider" = "または";
 "auth.login.error.unexpected" = "予期しないエラーが発生しました。";
-"auth.login.error.invalid_apple_credential" = "Apple IDの認証情報が無効です。";
-"auth.login.error.no_identity_token" = "IDトークンを取得できませんでした。";
 "auth.login.error.apple_failed" = "Appleサインインに失敗しました: %@";
-"auth.login.error.apple_failed_generic" = "Appleサインインに失敗しました。もう一度お試しください。";
-"auth.login.error.apple_failed_simple" = "Appleサインインに失敗しました。";
-
-// MARK: - Auth — Register
-"auth.register.title" = "アカウント\n作成";
-"auth.register.subtitle" = "画像のアップロードを開始";
-"auth.register.field.email" = "メールアドレス";
-"auth.register.field.password" = "パスワード";
-"auth.register.field.confirm_password" = "パスワードの確認";
-"auth.register.requirement.min_chars" = "8文字以上";
-"auth.register.requirement.passwords_match" = "パスワードが一致している";
-"auth.register.button.create_account" = "アカウントを作成";
-"auth.register.prompt.have_account" = "アカウントをお持ちの場合";
-"auth.register.button.sign_in" = "サインイン";
-"auth.register.error.unexpected" = "予期しないエラーが発生しました。";
-
-// MARK: - Auth — Email Verification
-"auth.verify_email.title" = "メール\n確認";
-"auth.verify_email.subtitle" = "受信トレイを確認";
-"auth.verify_email.code_sent_to" = "コード送信先:";
-"auth.verify_email.warning_icon" = "!";
-"auth.verify_email.warning_message" = "画像をアップロードする前にメールを確認してください。";
-"auth.verify_email.field.code" = "確認コード";
-"auth.verify_email.button.verify" = "メールを確認";
-"auth.verify_email.button.resend" = "コードを再送信";
-"auth.verify_email.button.sign_out" = "サインアウト";
-"auth.verify_email.success.code_sent" = "確認コードを送信しました！";
-"auth.verify_email.error.unexpected" = "予期しないエラーが発生しました。";
-
-// MARK: - Auth — Forgot Password
-"auth.forgot_password.title" = "パスワード\nリセット";
-"auth.forgot_password.subtitle.check_email" = "メールを確認してください";
-"auth.forgot_password.subtitle.enter_email" = "メールアドレスを入力";
-"auth.forgot_password.field.email" = "メールアドレス";
-"auth.forgot_password.code_sent_to" = "リセットコード送信先:";
-"auth.forgot_password.spam_hint" = "見当たらない場合はスパムフォルダをご確認ください。";
-"auth.forgot_password.button.enter_code" = "リセットコードを入力";
-"auth.forgot_password.button.send_again" = "再送信";
-"auth.forgot_password.button.send_code" = "リセットコードを送信";
-"auth.forgot_password.error.unexpected" = "予期しないエラーが発生しました。";
-
-// MARK: - Auth — Reset Password
-"auth.reset_password.title" = "新しい\nパスワード";
-"auth.reset_password.title.done" = "完了";
-"auth.reset_password.subtitle.enter_code" = "リセットコードを入力";
-"auth.reset_password.subtitle.updated" = "パスワードを更新しました";
-"auth.reset_password.success.icon" = "✓";
-"auth.reset_password.success.message" = "パスワードが正常に更新されました。";
-"auth.reset_password.field.reset_code" = "リセットコード";
-"auth.reset_password.field.new_password" = "新しいパスワード";
-"auth.reset_password.field.confirm_password" = "パスワードの確認";
-"auth.reset_password.requirement.min_chars" = "8文字以上";
-"auth.reset_password.requirement.passwords_match" = "パスワードが一致している";
-"auth.reset_password.button.reset" = "パスワードをリセット";
-"auth.reset_password.button.back_to_sign_in" = "サインインに戻る";
-"auth.reset_password.error.unexpected" = "予期しないエラーが発生しました。";
+"auth.login.error.apple_failed_detailed" = "Appleサインインに失敗しました: %@";
 
 // MARK: - Onboarding
 "onboarding.page1.title" = "画像を\nホスト";
@@ -477,30 +407,11 @@
 "auth.login.app_name" = "IMG\nHOST";
 "auth.login.tagline" = "安全な画像ホスティング";
 "auth.login.section.sign_in" = "サインイン";
-"auth.login.section.hint" = "認証情報を入力してください";
-"auth.login.button.create_account" = "アカウントを作成";
-"auth.login.button.forgot_password" = "パスワードを忘れた";
 
 // MARK: - Mac Auth Register
-"auth.register.sheet.title" = "アカウントを作成";
-"auth.register.prompt.have_account" = "既にアカウントをお持ちですか？サインイン";
 "auth.login.error.no_apple_credential" = "Appleの認証情報を取得できませんでした";
 
-// MARK: - Mac Auth Email Verification
-"auth.verify_email.warning_message" = "画像をアップロードする前にメールを確認してください。";
-"auth.verify_email.button.verify" = "メールを確認";
-"auth.verify_email.button.resend" = "コードを再送信";
-"auth.verify_email.button.sign_out" = "サインアウト";
-
 // MARK: - Mac Auth Reset Password
-"auth.forgot_password.sheet.title" = "パスワードをリセット";
-"auth.reset_password.success.title" = "パスワードを更新しました";
-"auth.reset_password.success.message" = "新しいパスワードでサインインできます。";
-"auth.reset_password.success.button.sign_in" = "サインインに戻る";
-"auth.forgot_password.button.send_code" = "リセットコードを送信";
-"auth.forgot_password.button.enter_code" = "リセットコードを入力";
-"auth.forgot_password.button.send_again" = "再送信";
-"auth.reset_password.button.reset" = "パスワードをリセット";
 
 // Feedback
 "settings.section.feedback" = "Feedback";

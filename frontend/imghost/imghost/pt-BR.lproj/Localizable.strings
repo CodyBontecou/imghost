@@ -4,9 +4,6 @@
    ========================================================= */
 
 // MARK: - Existing reset code entry
-"auth.forgot_password.button.existing_code" = "Já tenho um código de redefinição";
-"auth.forgot_password.request_accepted" = "Se existir uma conta com este email, as instruções de redefinição serão enviadas.";
-"auth.reset_password.button.back" = "Voltar";
 
 // MARK: - Common Buttons
 "button.ok" = "OK";
@@ -37,74 +34,12 @@
 // MARK: - Auth — Login
 "auth.login.title" = "FAZER\nLOGIN";
 "auth.login.subtitle" = "ACESSE SUAS IMAGENS";
-"auth.login.field.email" = "E-mail";
-"auth.login.field.password" = "Senha";
-"auth.login.button.sign_in" = "Entrar";
-"auth.login.button.forgot_password" = "Esqueceu a senha?";
 "auth.login.button.view_pro_plans" = "Ver planos Pro";
-"auth.login.prompt.no_account" = "SEM CONTA?";
-"auth.login.button.create_account" = "Criar uma";
-"auth.login.divider" = "ou";
-"auth.login.error.unexpected" = "Ocorreu um erro inesperado.";
 "auth.login.error.invalid_apple_credential" = "Credencial do Apple ID inválida.";
 "auth.login.error.no_identity_token" = "Não foi possível obter o token de identidade.";
 "auth.login.error.apple_failed" = "Login com Apple falhou: %@";
 "auth.login.error.apple_failed_generic" = "Login com Apple falhou. Tente novamente.";
-"auth.login.error.apple_failed_simple" = "Login com Apple falhou.";
-
-// MARK: - Auth — Register
-"auth.register.title" = "CRIAR\nCONTA";
-"auth.register.subtitle" = "COMECE A ENVIAR IMAGENS";
-"auth.register.field.email" = "E-mail";
-"auth.register.field.password" = "Senha";
-"auth.register.field.confirm_password" = "Confirmar senha";
-"auth.register.requirement.min_chars" = "Pelo menos 8 caracteres";
-"auth.register.requirement.passwords_match" = "As senhas coincidem";
-"auth.register.button.create_account" = "Criar conta";
-"auth.register.prompt.have_account" = "JÁ TEM UMA CONTA?";
-"auth.register.button.sign_in" = "Entrar";
-"auth.register.error.unexpected" = "Ocorreu um erro inesperado.";
-
-// MARK: - Auth — Email Verification
-"auth.verify_email.title" = "VERIFICAR\nE-MAIL";
-"auth.verify_email.subtitle" = "VERIFIQUE SUA CAIXA DE ENTRADA";
-"auth.verify_email.code_sent_to" = "CÓDIGO ENVIADO PARA:";
-"auth.verify_email.warning_icon" = "!";
-"auth.verify_email.warning_message" = "Você precisa verificar seu e-mail antes de enviar imagens.";
-"auth.verify_email.field.code" = "Código de verificação";
-"auth.verify_email.button.verify" = "Verificar e-mail";
-"auth.verify_email.button.resend" = "Reenviar código";
-"auth.verify_email.button.sign_out" = "Sair";
-"auth.verify_email.success.code_sent" = "Código de verificação enviado!";
-"auth.verify_email.error.unexpected" = "Ocorreu um erro inesperado.";
-
-// MARK: - Auth — Forgot Password
-"auth.forgot_password.title" = "REDEFINIR\nSENHA";
-"auth.forgot_password.subtitle.check_email" = "VERIFIQUE SEU E-MAIL";
-"auth.forgot_password.subtitle.enter_email" = "INSIRA SEU E-MAIL";
-"auth.forgot_password.field.email" = "E-mail";
-"auth.forgot_password.code_sent_to" = "CÓDIGO DE REDEFINIÇÃO ENVIADO PARA:";
-"auth.forgot_password.spam_hint" = "Verifique a pasta de spam se não encontrar.";
-"auth.forgot_password.button.enter_code" = "Inserir código de redefinição";
-"auth.forgot_password.button.send_again" = "Enviar novamente";
-"auth.forgot_password.button.send_code" = "Enviar código de redefinição";
-"auth.forgot_password.error.unexpected" = "Ocorreu um erro inesperado.";
-
-// MARK: - Auth — Reset Password
-"auth.reset_password.title" = "NOVA\nSENHA";
-"auth.reset_password.title.done" = "PRONTO";
-"auth.reset_password.subtitle.enter_code" = "INSIRA O CÓDIGO DE REDEFINIÇÃO";
-"auth.reset_password.subtitle.updated" = "SENHA ATUALIZADA";
-"auth.reset_password.success.icon" = "✓";
-"auth.reset_password.success.message" = "Sua senha foi atualizada com sucesso.";
-"auth.reset_password.field.reset_code" = "Código de redefinição";
-"auth.reset_password.field.new_password" = "Nova senha";
-"auth.reset_password.field.confirm_password" = "Confirmar senha";
-"auth.reset_password.requirement.min_chars" = "Pelo menos 8 caracteres";
-"auth.reset_password.requirement.passwords_match" = "As senhas coincidem";
-"auth.reset_password.button.reset" = "Redefinir senha";
-"auth.reset_password.button.back_to_sign_in" = "Voltar ao login";
-"auth.reset_password.error.unexpected" = "Ocorreu um erro inesperado.";
+"settings.account.button.sign_out" = "Sair";
 
 // MARK: - Onboarding
 "onboarding.page1.title" = "HOSPEDE\nSUAS\nIMAGENS";

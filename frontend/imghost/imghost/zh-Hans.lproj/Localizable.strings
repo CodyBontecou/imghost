@@ -5,9 +5,6 @@
 
 
 // MARK: - Existing reset code entry
-"auth.forgot_password.button.existing_code" = "我已有重置码";
-"auth.forgot_password.request_accepted" = "如果此邮箱对应的账户存在，将发送重置说明。";
-"auth.reset_password.button.back" = "返回";
 
 "button.ok" = "好";
 "button.cancel" = "取消";
@@ -37,74 +34,20 @@
 
 "auth.login.title" = "登录";
 "auth.login.subtitle" = "访问你的图片";
-"auth.login.field.email" = "邮箱";
-"auth.login.field.password" = "密码";
-"auth.login.button.sign_in" = "登录";
-"auth.login.button.forgot_password" = "忘记密码？";
 "auth.login.button.view_pro_plans" = "查看 Pro 方案";
-"auth.login.prompt.no_account" = "没有账户？";
-"auth.login.button.create_account" = "创建账户";
-"auth.login.divider" = "或";
-"auth.login.error.unexpected" = "发生了意外错误。";
 "auth.login.error.invalid_apple_credential" = "Apple ID 凭证无效。";
 "auth.login.error.no_identity_token" = "无法获取身份令牌。";
 "auth.login.error.apple_failed" = "Apple 登录失败：%@";
 "auth.login.error.apple_failed_generic" = "Apple 登录失败，请重试。";
-"auth.login.error.apple_failed_simple" = "Apple 登录失败。";
+"settings.account.button.sign_out" = "退出登录";
 
 
-"auth.register.title" = "创建\n账户";
-"auth.register.subtitle" = "开始上传图片";
-"auth.register.field.email" = "邮箱";
-"auth.register.field.password" = "密码";
-"auth.register.field.confirm_password" = "确认密码";
-"auth.register.requirement.min_chars" = "至少 8 个字符";
-"auth.register.requirement.passwords_match" = "密码一致";
-"auth.register.button.create_account" = "创建账户";
-"auth.register.prompt.have_account" = "已有账户？";
-"auth.register.button.sign_in" = "登录";
-"auth.register.error.unexpected" = "发生了意外错误。";
 
 
-"auth.verify_email.title" = "验证\n邮箱";
-"auth.verify_email.subtitle" = "请查收邮件";
-"auth.verify_email.code_sent_to" = "验证码已发送至：";
-"auth.verify_email.warning_icon" = "!";
-"auth.verify_email.warning_message" = "上传图片前需要先验证邮箱。";
-"auth.verify_email.field.code" = "验证码";
-"auth.verify_email.button.verify" = "验证邮箱";
-"auth.verify_email.button.resend" = "重新发送验证码";
-"auth.verify_email.button.sign_out" = "退出登录";
-"auth.verify_email.success.code_sent" = "验证码已发送！";
-"auth.verify_email.error.unexpected" = "发生了意外错误。";
 
 
-"auth.forgot_password.title" = "重置\n密码";
-"auth.forgot_password.subtitle.check_email" = "请查收邮件";
-"auth.forgot_password.subtitle.enter_email" = "输入你的邮箱";
-"auth.forgot_password.field.email" = "邮箱";
-"auth.forgot_password.code_sent_to" = "重置码已发送至：";
-"auth.forgot_password.spam_hint" = "如未收到，请检查垃圾邮件文件夹。";
-"auth.forgot_password.button.enter_code" = "输入重置码";
-"auth.forgot_password.button.send_again" = "重新发送";
-"auth.forgot_password.button.send_code" = "发送重置码";
-"auth.forgot_password.error.unexpected" = "发生了意外错误。";
 
 
-"auth.reset_password.title" = "新\n密码";
-"auth.reset_password.title.done" = "完成";
-"auth.reset_password.subtitle.enter_code" = "输入重置码";
-"auth.reset_password.subtitle.updated" = "密码已更新";
-"auth.reset_password.success.icon" = "✓";
-"auth.reset_password.success.message" = "你的密码已成功更新。";
-"auth.reset_password.field.reset_code" = "重置码";
-"auth.reset_password.field.new_password" = "新密码";
-"auth.reset_password.field.confirm_password" = "确认密码";
-"auth.reset_password.requirement.min_chars" = "至少 8 个字符";
-"auth.reset_password.requirement.passwords_match" = "密码一致";
-"auth.reset_password.button.reset" = "重置密码";
-"auth.reset_password.button.back_to_sign_in" = "返回登录";
-"auth.reset_password.error.unexpected" = "发生了意外错误。";
 
 
 "onboarding.page1.title" = "托管\n你的\n图片";

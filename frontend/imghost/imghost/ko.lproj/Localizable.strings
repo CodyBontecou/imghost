@@ -4,9 +4,6 @@
    ========================================================= */
 
 // MARK: - Existing reset code entry
-"auth.forgot_password.button.existing_code" = "이미 재설정 코드가 있습니다";
-"auth.forgot_password.request_accepted" = "이 이메일로 등록된 계정이 있으면 재설정 안내가 전송됩니다.";
-"auth.reset_password.button.back" = "뒤로";
 
 // MARK: - Common Buttons
 "button.ok" = "OK";
@@ -37,74 +34,12 @@
 // MARK: - Auth — Login
 "auth.login.title" = "로그\n인";
 "auth.login.subtitle" = "이미지에 접근하기";
-"auth.login.field.email" = "이메일";
-"auth.login.field.password" = "비밀번호";
-"auth.login.button.sign_in" = "로그인";
-"auth.login.button.forgot_password" = "비밀번호를 잊으셨나요?";
 "auth.login.button.view_pro_plans" = "Pro 요금제 보기";
-"auth.login.prompt.no_account" = "계정이 없으신가요?";
-"auth.login.button.create_account" = "계정 만들기";
-"auth.login.divider" = "또는";
-"auth.login.error.unexpected" = "예상치 못한 오류가 발생했습니다.";
 "auth.login.error.invalid_apple_credential" = "Apple ID 인증 정보가 유효하지 않습니다.";
 "auth.login.error.no_identity_token" = "ID 토큰을 가져올 수 없습니다.";
 "auth.login.error.apple_failed" = "Apple 로그인 실패: %@";
 "auth.login.error.apple_failed_generic" = "Apple 로그인에 실패했습니다. 다시 시도해 주세요.";
-"auth.login.error.apple_failed_simple" = "Apple 로그인에 실패했습니다.";
-
-// MARK: - Auth — Register
-"auth.register.title" = "계정\n만들기";
-"auth.register.subtitle" = "이미지 업로드 시작하기";
-"auth.register.field.email" = "이메일";
-"auth.register.field.password" = "비밀번호";
-"auth.register.field.confirm_password" = "비밀번호 확인";
-"auth.register.requirement.min_chars" = "8자 이상";
-"auth.register.requirement.passwords_match" = "비밀번호 일치";
-"auth.register.button.create_account" = "계정 만들기";
-"auth.register.prompt.have_account" = "이미 계정이 있으신가요?";
-"auth.register.button.sign_in" = "로그인";
-"auth.register.error.unexpected" = "예상치 못한 오류가 발생했습니다.";
-
-// MARK: - Auth — Email Verification
-"auth.verify_email.title" = "이메일\n인증";
-"auth.verify_email.subtitle" = "받은편지함 확인";
-"auth.verify_email.code_sent_to" = "코드 전송 대상:";
-"auth.verify_email.warning_icon" = "!";
-"auth.verify_email.warning_message" = "이미지를 업로드하려면 먼저 이메일을 인증해야 합니다.";
-"auth.verify_email.field.code" = "인증 코드";
-"auth.verify_email.button.verify" = "이메일 인증";
-"auth.verify_email.button.resend" = "코드 재전송";
-"auth.verify_email.button.sign_out" = "로그아웃";
-"auth.verify_email.success.code_sent" = "인증 코드가 전송되었습니다!";
-"auth.verify_email.error.unexpected" = "예상치 못한 오류가 발생했습니다.";
-
-// MARK: - Auth — Forgot Password
-"auth.forgot_password.title" = "비밀번호\n재설정";
-"auth.forgot_password.subtitle.check_email" = "이메일을 확인해 주세요";
-"auth.forgot_password.subtitle.enter_email" = "이메일 주소 입력";
-"auth.forgot_password.field.email" = "이메일";
-"auth.forgot_password.code_sent_to" = "재설정 코드 전송 대상:";
-"auth.forgot_password.spam_hint" = "보이지 않으면 스팸 폴더를 확인해 주세요.";
-"auth.forgot_password.button.enter_code" = "재설정 코드 입력";
-"auth.forgot_password.button.send_again" = "다시 보내기";
-"auth.forgot_password.button.send_code" = "재설정 코드 보내기";
-"auth.forgot_password.error.unexpected" = "예상치 못한 오류가 발생했습니다.";
-
-// MARK: - Auth — Reset Password
-"auth.reset_password.title" = "새\n비밀번호";
-"auth.reset_password.title.done" = "완료";
-"auth.reset_password.subtitle.enter_code" = "재설정 코드 입력";
-"auth.reset_password.subtitle.updated" = "비밀번호 변경 완료";
-"auth.reset_password.success.icon" = "✓";
-"auth.reset_password.success.message" = "비밀번호가 성공적으로 변경되었습니다.";
-"auth.reset_password.field.reset_code" = "재설정 코드";
-"auth.reset_password.field.new_password" = "새 비밀번호";
-"auth.reset_password.field.confirm_password" = "비밀번호 확인";
-"auth.reset_password.requirement.min_chars" = "8자 이상";
-"auth.reset_password.requirement.passwords_match" = "비밀번호 일치";
-"auth.reset_password.button.reset" = "비밀번호 재설정";
-"auth.reset_password.button.back_to_sign_in" = "로그인으로 돌아가기";
-"auth.reset_password.error.unexpected" = "예상치 못한 오류가 발생했습니다.";
+"settings.account.button.sign_out" = "로그아웃";
 
 // MARK: - Onboarding
 "onboarding.page1.title" = "이미지를\n호스팅\n하세요";

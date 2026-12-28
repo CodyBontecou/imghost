@@ -4,9 +4,6 @@
    ========================================================= */
 
 // MARK: - Existing reset code entry
-"auth.forgot_password.button.existing_code" = "I already have a reset code";
-"auth.forgot_password.request_accepted" = "If an account exists for this email, reset instructions will be sent.";
-"auth.reset_password.button.back" = "Back";
 
 // MARK: - Common Buttons
 "button.ok" = "OK";
@@ -37,74 +34,12 @@
 // MARK: - Auth — Login
 "auth.login.title" = "SIGN\nIN";
 "auth.login.subtitle" = "ACCESS YOUR IMAGES";
-"auth.login.field.email" = "Email";
-"auth.login.field.password" = "Password";
-"auth.login.button.sign_in" = "Sign In";
-"auth.login.button.forgot_password" = "Forgot Password?";
 "auth.login.button.view_pro_plans" = "View Pro Plans";
-"auth.login.prompt.no_account" = "NO ACCOUNT?";
-"auth.login.button.create_account" = "Create One";
-"auth.login.divider" = "or";
-"auth.login.error.unexpected" = "An unexpected error occurred.";
 "auth.login.error.invalid_apple_credential" = "Invalid Apple ID credential.";
 "auth.login.error.no_identity_token" = "Could not retrieve identity token.";
 "auth.login.error.apple_failed" = "Apple Sign-In failed: %@";
 "auth.login.error.apple_failed_generic" = "Apple Sign-In failed. Please try again.";
-"auth.login.error.apple_failed_simple" = "Apple Sign-In failed.";
-
-// MARK: - Auth — Register
-"auth.register.title" = "CREATE\nACCOUNT";
-"auth.register.subtitle" = "START UPLOADING IMAGES";
-"auth.register.field.email" = "Email";
-"auth.register.field.password" = "Password";
-"auth.register.field.confirm_password" = "Confirm Password";
-"auth.register.requirement.min_chars" = "At least 8 characters";
-"auth.register.requirement.passwords_match" = "Passwords match";
-"auth.register.button.create_account" = "Create Account";
-"auth.register.prompt.have_account" = "HAVE AN ACCOUNT?";
-"auth.register.button.sign_in" = "Sign In";
-"auth.register.error.unexpected" = "An unexpected error occurred.";
-
-// MARK: - Auth — Email Verification
-"auth.verify_email.title" = "VERIFY\nEMAIL";
-"auth.verify_email.subtitle" = "CHECK YOUR INBOX";
-"auth.verify_email.code_sent_to" = "CODE SENT TO:";
-"auth.verify_email.warning_icon" = "!";
-"auth.verify_email.warning_message" = "You need to verify your email before you can upload images.";
-"auth.verify_email.field.code" = "Verification Code";
-"auth.verify_email.button.verify" = "Verify Email";
-"auth.verify_email.button.resend" = "Resend Code";
-"auth.verify_email.button.sign_out" = "Sign Out";
-"auth.verify_email.success.code_sent" = "Verification code sent!";
-"auth.verify_email.error.unexpected" = "An unexpected error occurred.";
-
-// MARK: - Auth — Forgot Password
-"auth.forgot_password.title" = "RESET\nPASS-\nWORD";
-"auth.forgot_password.subtitle.check_email" = "CHECK YOUR EMAIL";
-"auth.forgot_password.subtitle.enter_email" = "ENTER YOUR EMAIL";
-"auth.forgot_password.field.email" = "Email";
-"auth.forgot_password.code_sent_to" = "RESET CODE SENT TO:";
-"auth.forgot_password.spam_hint" = "Check your spam folder if you don't see it.";
-"auth.forgot_password.button.enter_code" = "Enter Reset Code";
-"auth.forgot_password.button.send_again" = "Send Again";
-"auth.forgot_password.button.send_code" = "Send Reset Code";
-"auth.forgot_password.error.unexpected" = "An unexpected error occurred.";
-
-// MARK: - Auth — Reset Password
-"auth.reset_password.title" = "NEW\nPASS-\nWORD";
-"auth.reset_password.subtitle.enter_code" = "ENTER RESET CODE";
-"auth.reset_password.subtitle.updated" = "PASSWORD UPDATED";
-"auth.reset_password.title.done" = "DONE";
-"auth.reset_password.success.icon" = "✓";
-"auth.reset_password.success.message" = "Your password has been updated successfully.";
-"auth.reset_password.field.reset_code" = "Reset Code";
-"auth.reset_password.field.new_password" = "New Password";
-"auth.reset_password.field.confirm_password" = "Confirm Password";
-"auth.reset_password.requirement.min_chars" = "At least 8 characters";
-"auth.reset_password.requirement.passwords_match" = "Passwords match";
-"auth.reset_password.button.reset" = "Reset Password";
-"auth.reset_password.button.back_to_sign_in" = "Back to Sign In";
-"auth.reset_password.error.unexpected" = "An unexpected error occurred.";
+"settings.account.button.sign_out" = "Sign Out";
 
 // MARK: - Onboarding
 "onboarding.page1.title" = "HOST\nYOUR\nIMAGES";

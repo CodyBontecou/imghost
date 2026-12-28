@@ -4,9 +4,6 @@
    ========================================================= */
 
 // MARK: - Existing reset code entry
-"auth.forgot_password.button.existing_code" = "J’ai déjà un code de réinitialisation";
-"auth.forgot_password.request_accepted" = "Si un compte existe pour cette adresse e-mail, des instructions de réinitialisation seront envoyées.";
-"auth.reset_password.button.back" = "Retour";
 
 // MARK: - Common Buttons
 "button.ok" = "OK";
@@ -37,74 +34,12 @@
 // MARK: - Auth — Login
 "auth.login.title" = "SE\nCONNECTER";
 "auth.login.subtitle" = "ACCÉDEZ À VOS IMAGES";
-"auth.login.field.email" = "Adresse e-mail";
-"auth.login.field.password" = "Mot de passe";
-"auth.login.button.sign_in" = "Se connecter";
-"auth.login.button.forgot_password" = "Mot de passe oublié ?";
 "auth.login.button.view_pro_plans" = "Voir les offres Pro";
-"auth.login.prompt.no_account" = "PAS DE COMPTE ?";
-"auth.login.button.create_account" = "En créer un";
-"auth.login.divider" = "ou";
-"auth.login.error.unexpected" = "Une erreur inattendue s'est produite.";
 "auth.login.error.invalid_apple_credential" = "Identifiant Apple invalide.";
 "auth.login.error.no_identity_token" = "Impossible de récupérer le jeton d'identité.";
 "auth.login.error.apple_failed" = "Connexion avec Apple échouée : %@";
 "auth.login.error.apple_failed_generic" = "Connexion avec Apple échouée. Veuillez réessayer.";
-"auth.login.error.apple_failed_simple" = "Connexion avec Apple échouée.";
-
-// MARK: - Auth — Register
-"auth.register.title" = "CRÉER\nUN COMPTE";
-"auth.register.subtitle" = "COMMENCEZ À ENVOYER DES IMAGES";
-"auth.register.field.email" = "Adresse e-mail";
-"auth.register.field.password" = "Mot de passe";
-"auth.register.field.confirm_password" = "Confirmer le mot de passe";
-"auth.register.requirement.min_chars" = "Au moins 8 caractères";
-"auth.register.requirement.passwords_match" = "Les mots de passe correspondent";
-"auth.register.button.create_account" = "Créer un compte";
-"auth.register.prompt.have_account" = "DÉJÀ UN COMPTE ?";
-"auth.register.button.sign_in" = "Se connecter";
-"auth.register.error.unexpected" = "Une erreur inattendue s'est produite.";
-
-// MARK: - Auth — Email Verification
-"auth.verify_email.title" = "VÉRIFIER\nL'E-MAIL";
-"auth.verify_email.subtitle" = "VÉRIFIEZ VOTRE BOÎTE DE RÉCEPTION";
-"auth.verify_email.code_sent_to" = "CODE ENVOYÉ À :";
-"auth.verify_email.warning_icon" = "!";
-"auth.verify_email.warning_message" = "Vous devez vérifier votre e-mail avant d'envoyer des images.";
-"auth.verify_email.field.code" = "Code de vérification";
-"auth.verify_email.button.verify" = "Vérifier l'e-mail";
-"auth.verify_email.button.resend" = "Renvoyer le code";
-"auth.verify_email.button.sign_out" = "Se déconnecter";
-"auth.verify_email.success.code_sent" = "Code de vérification envoyé !";
-"auth.verify_email.error.unexpected" = "Une erreur inattendue s'est produite.";
-
-// MARK: - Auth — Forgot Password
-"auth.forgot_password.title" = "RÉINITIALISER\nLE MOT\nDE PASSE";
-"auth.forgot_password.subtitle.check_email" = "VÉRIFIEZ VOTRE E-MAIL";
-"auth.forgot_password.subtitle.enter_email" = "ENTREZ VOTRE E-MAIL";
-"auth.forgot_password.field.email" = "Adresse e-mail";
-"auth.forgot_password.code_sent_to" = "CODE DE RÉINITIALISATION ENVOYÉ À :";
-"auth.forgot_password.spam_hint" = "Vérifiez votre dossier spam si vous ne le voyez pas.";
-"auth.forgot_password.button.enter_code" = "Entrer le code de réinitialisation";
-"auth.forgot_password.button.send_again" = "Renvoyer";
-"auth.forgot_password.button.send_code" = "Envoyer le code de réinitialisation";
-"auth.forgot_password.error.unexpected" = "Une erreur inattendue s'est produite.";
-
-// MARK: - Auth — Reset Password
-"auth.reset_password.title" = "NOUVEAU\nMOT DE\nPASSE";
-"auth.reset_password.title.done" = "TERMINÉ";
-"auth.reset_password.subtitle.enter_code" = "ENTREZ LE CODE DE RÉINITIALISATION";
-"auth.reset_password.subtitle.updated" = "MOT DE PASSE MIS À JOUR";
-"auth.reset_password.success.icon" = "✓";
-"auth.reset_password.success.message" = "Votre mot de passe a été mis à jour avec succès.";
-"auth.reset_password.field.reset_code" = "Code de réinitialisation";
-"auth.reset_password.field.new_password" = "Nouveau mot de passe";
-"auth.reset_password.field.confirm_password" = "Confirmer le mot de passe";
-"auth.reset_password.requirement.min_chars" = "Au moins 8 caractères";
-"auth.reset_password.requirement.passwords_match" = "Les mots de passe correspondent";
-"auth.reset_password.button.reset" = "Réinitialiser le mot de passe";
-"auth.reset_password.button.back_to_sign_in" = "Retour à la connexion";
-"auth.reset_password.error.unexpected" = "Une erreur inattendue s'est produite.";
+"settings.account.button.sign_out" = "Se déconnecter";
 
 // MARK: - Onboarding
 "onboarding.page1.title" = "HÉBERGEZ\nVOS\nIMAGES";
