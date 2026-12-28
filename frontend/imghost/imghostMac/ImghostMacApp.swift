@@ -47,6 +47,7 @@ struct ImghostMacApp: App {
                         AppAnalytics.shared.flush()
                     } else if phase == .active && authState.isAuthenticated {
                         Task { await subscriptionState.checkStatus() }
+                        Task { await authState.syncImagesFromBackend() }
                     }
                 }
         }

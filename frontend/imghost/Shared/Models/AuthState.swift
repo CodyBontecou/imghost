@@ -97,7 +97,7 @@ final class AuthState: ObservableObject {
     }
 
     /// Sync images from backend to local storage
-    private func syncImagesFromBackend() async {
+    func syncImagesFromBackend() async {
         #if !SHARE_EXTENSION
         do {
             try await ImageSyncService.shared.syncImages()

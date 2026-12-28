@@ -55,6 +55,8 @@ struct HistoryView: View {
                             }
                         )
                         .refreshable {
+                            // Uploads can also come from other devices, Shortcuts or the Obsidian plugin.
+                            await AuthState.shared.syncImagesFromBackend()
                             loadHistory()
                         }
                     }
