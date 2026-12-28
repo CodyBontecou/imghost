@@ -158,6 +158,10 @@ struct MacAutoUploadView: View {
 
     private func startUpload() {
         Task {
+            // The file being sent, so a failure can be reported with its type and size
+            var current: AutoShareFile?
+            var didFinish = false
+
             do {
                 let files = try await loadFiles()
 
@@ -172,6 +176,8 @@ struct MacAutoUploadView: View {
                 let quality = UploadQualityService.shared.currentQuality
 
                 for file in files {
+                    current = file
+                    AppAnalytics.shared.trackUploadStarted(source: .macShareExtension, filename: file.filename, byteCount: Int(file.fileSize))
                     let filename = file.filename
                     let lowercased = filename.lowercased()
                     let isCompressibleImage = !lowercased.hasSuffix(".gif") && (
@@ -193,6 +199,7 @@ struct MacAutoUploadView: View {
                     }
 
                     try? HistoryService.shared.save(record)
+                    AppAnalytics.shared.trackUploadFinished(source: .macShareExtension, filename: file.filename, byteCount: Int(file.fileSize))
                     let formatted = LinkFormatService.shared.format(url: record.url, filename: record.originalFilename)
                     uploadedURLs.append(formatted)
 
@@ -207,11 +214,21 @@ struct MacAutoUploadView: View {
                     phase = .success(urls: uploadedURLs)
                 }
 
+                didFinish = true
+
                 // Auto-dismiss after brief success flash
                 try await Task.sleep(nanoseconds: 1_400_000_000)
                 done()
 
             } catch {
+                if !didFinish {
+                    AppAnalytics.shared.trackUploadFailed(
+                        source: .macShareExtension,
+                        error: error,
+                        filename: current?.filename,
+                        byteCount: current.map { Int($0.fileSize) }
+                    )
+                }
                 await MainActor.run {
                     phase = .failed(error: error.localizedDescription)
                 }

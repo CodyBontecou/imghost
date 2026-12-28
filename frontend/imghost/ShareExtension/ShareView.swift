@@ -964,6 +964,7 @@ struct ShareView: View {
                     currentUploadIndex = index
                     item.status = .uploading(progress: 0)
                 }
+                AppAnalytics.shared.trackUploadStarted(source: .shareExtension, filename: item.filename, byteCount: Int(item.fileSize))
                 
                 do {
                     let record = try await uploadItem(item: item) { progress in
@@ -984,8 +985,10 @@ struct ShareView: View {
                     
                     // Save to history
                     try? HistoryService.shared.save(record)
+                    AppAnalytics.shared.trackUploadFinished(source: .shareExtension, filename: item.filename, byteCount: Int(item.fileSize))
                     
                 } catch {
+                    AppAnalytics.shared.trackUploadFailed(source: .shareExtension, error: error, filename: item.filename, byteCount: Int(item.fileSize))
                     await MainActor.run {
                         item.status = .failed(error: error.localizedDescription)
                     }

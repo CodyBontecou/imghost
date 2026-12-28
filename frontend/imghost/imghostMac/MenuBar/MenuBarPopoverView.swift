@@ -322,7 +322,7 @@ struct MenuBarPopoverView: View {
             }
 
             Task { @MainActor in
-                await self.performUpload(fileURL: url)
+                await self.performUpload(fileURL: url, source: .filePicker)
             }
         }
     }
@@ -354,17 +354,20 @@ struct MenuBarPopoverView: View {
                 guard alert.runModal() == .alertFirstButtonReturn else { return }
             }
             Task { @MainActor in
-                await performUpload(fileURL: fileURL)
+                await performUpload(fileURL: fileURL, source: .paste)
             }
         } else {
             showStatus(String(localized: "menubar.status.no_clipboard_image"))
         }
     }
 
-    private func performUpload(fileURL: URL) async {
+    private func performUpload(fileURL: URL, source: AppAnalyticsUploadSource) async {
         isUploading = true
         uploadProgress = 0
         uploadFileName = fileURL.lastPathComponent
+        let filename = fileURL.lastPathComponent
+        let byteCount = try? fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize
+        AppAnalytics.shared.trackUploadStarted(source: source, filename: filename, byteCount: byteCount)
 
         do {
             let record = try await MacUploadService.shared.uploadFromFile(
@@ -380,6 +383,7 @@ struct MenuBarPopoverView: View {
             // Copy link immediately
             let formatted = linkFormatService.format(url: record.url, filename: record.originalFilename)
             MacClipboard.copy(formatted)
+            AppAnalytics.shared.trackUploadFinished(source: source, filename: filename, byteCount: byteCount)
 
             isUploading = false
             uploadProgress = 0
@@ -395,6 +399,7 @@ struct MenuBarPopoverView: View {
                 }
             }
         } catch {
+            AppAnalytics.shared.trackUploadFailed(source: source, error: error, filename: filename, byteCount: byteCount)
             isUploading = false
             uploadProgress = 0
             uploadFileName = nil
@@ -407,6 +412,9 @@ struct MenuBarPopoverView: View {
         isUploading = true
         uploadProgress = 0
         uploadFileName = filename
+        let source = AppAnalyticsUploadSource.paste
+        let byteCount = data.count
+        AppAnalytics.shared.trackUploadStarted(source: source, filename: filename, byteCount: byteCount)
 
         do {
             let record = try await MacUploadService.shared.upload(
@@ -421,6 +429,7 @@ struct MenuBarPopoverView: View {
 
             let formatted = linkFormatService.format(url: record.url, filename: record.originalFilename)
             MacClipboard.copy(formatted)
+            AppAnalytics.shared.trackUploadFinished(source: source, filename: filename, byteCount: byteCount)
 
             isUploading = false
             uploadProgress = 0
@@ -435,6 +444,7 @@ struct MenuBarPopoverView: View {
                 }
             }
         } catch {
+            AppAnalytics.shared.trackUploadFailed(source: source, error: error, filename: filename, byteCount: byteCount)
             isUploading = false
             uploadProgress = 0
             uploadFileName = nil

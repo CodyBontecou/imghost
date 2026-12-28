@@ -5,7 +5,7 @@ import Foundation
 /// Privacy contract:
 /// - Allowed: anonymous install ID, app/build version, platform, coarse onboarding step,
 ///   paywall context, subscription/tier state, product ID, purchase outcome, coarse upload
-///   source/type/size buckets, and coarse error category.
+///   source/type/size buckets, coarse error category, a fixed error reason, and HTTP status.
 /// - Prohibited: email, filenames, image URLs, delete URLs, file paths, user-entered text,
 ///   raw dates, IP addresses, device names, and any media contents.
 nonisolated final class AppAnalytics: @unchecked Sendable {
@@ -261,6 +261,10 @@ extension AppAnalytics {
     func trackUploadFailed(source: AppAnalyticsUploadSource, error: Error, filename: String? = nil, byteCount: Int? = nil) {
         var properties = uploadProperties(source: source, outcome: .failed, filename: filename, byteCount: byteCount)
         properties["errorCategory"] = AppAnalyticsErrorCategory(error).rawValue
+        properties["errorReason"] = AppAnalyticsErrorReason(error).rawValue
+        if case .uploadFailed(let statusCode, _)? = error as? ImghostError, (100..<600).contains(statusCode) {
+            properties["httpStatus"] = String(statusCode)
+        }
         let event: AppAnalyticsEventName = AppAnalyticsErrorCategory(error).isUploadLimit ? .uploadLimitHit : .uploadFailed
         track(event, properties: properties)
     }
@@ -602,8 +606,16 @@ nonisolated enum AppAnalyticsErrorCategory: String, Sendable {
     case unknown
 
     init(_ error: Error) {
+        // Uploads wrap the system's error, so look inside before deciding.
+        if case .networkError(let underlying)? = error as? ImghostError {
+            self.init(underlying)
+            return
+        }
+
         if let urlError = error as? URLError {
             switch urlError.code {
+            case .cancelled:
+                self = .userCancelled
             case .notConnectedToInternet, .networkConnectionLost, .timedOut, .cannotFindHost, .cannotConnectToHost:
                 self = .network
             default:
@@ -658,6 +670,85 @@ nonisolated enum AppAnalyticsErrorCategory: String, Sendable {
         default:
             return false
         }
+    }
+}
+
+/// Why an upload failed. A fixed list shared with the backend (`ERROR_REASONS`), which rejects
+/// anything else. Never put server messages or file details here.
+nonisolated enum AppAnalyticsErrorReason: String, Sendable {
+    case unauthorized
+    case emailNotVerified = "email_not_verified"
+    case subscriptionRequired = "subscription_required"
+    case accountSuspended = "account_suspended"
+    case invalidForm = "invalid_form"
+    case missingFile = "missing_file"
+    case unsupportedType = "unsupported_type"
+    case securityCheck = "security_check"
+    case blockedContent = "blocked_content"
+    case fileTooLarge = "file_too_large"
+    case storageFull = "storage_full"
+    case dailyLimit = "daily_limit"
+    case offline
+    case timedOut = "timed_out"
+    case connectionLost = "connection_lost"
+    case hostUnreachable = "host_unreachable"
+    case secureConnectionFailed = "secure_connection_failed"
+    case cancelled
+    case otherNetwork = "other_network"
+    case notSignedIn = "not_signed_in"
+    case invalidResponse = "invalid_response"
+    case processingFailed = "processing_failed"
+    case fileAccess = "file_access"
+    case other
+
+    init(_ error: Error) {
+        if let urlError = error as? URLError {
+            switch urlError.code {
+            case .notConnectedToInternet, .dataNotAllowed, .internationalRoamingOff: self = .offline
+            case .timedOut: self = .timedOut
+            case .networkConnectionLost: self = .connectionLost
+            case .cannotFindHost, .cannotConnectToHost, .dnsLookupFailed: self = .hostUnreachable
+            case .secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
+                 .serverCertificateNotYetValid, .serverCertificateHasUnknownRoot: self = .secureConnectionFailed
+            case .cancelled: self = .cancelled
+            default: self = .otherNetwork
+            }
+            return
+        }
+
+        if let imghostError = error as? ImghostError {
+            switch imghostError {
+            case .networkError(let underlying): self.init(underlying)
+            case .uploadFailed(_, let message): self = Self.serverCode(in: message) ?? .other
+            case .notConfigured: self = .notSignedIn
+            case .invalidResponse: self = .invalidResponse
+            case .imageProcessingFailed: self = .processingFailed
+            case .fileSystemError: self = .fileAccess
+            case .emailVerificationRequired: self = .emailNotVerified
+            case .subscriptionRequired: self = .subscriptionRequired
+            case .freeTierFileSizeExceeded: self = .fileTooLarge
+            case .freeTierStorageFull: self = .storageFull
+            case .freeTierDailyLimitReached: self = .dailyLimit
+            default: self = .other
+            }
+            return
+        }
+
+        if error is AuthError {
+            self = .notSignedIn
+        } else if (error as NSError).domain == NSCocoaErrorDomain {
+            self = .fileAccess
+        } else {
+            self = .other
+        }
+    }
+
+    /// The `code` in the backend's JSON error body, when it's one we know.
+    private static func serverCode(in message: String?) -> Self? {
+        guard let data = message?.data(using: .utf8),
+              let body = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let code = body["code"] as? String else { return nil }
+        return Self(rawValue: code)
     }
 }
 
@@ -729,24 +820,35 @@ nonisolated private struct AppAnalyticsIngestEnvelope: Encodable {
 }
 
 nonisolated final class AppAnalyticsInstallIDStore: @unchecked Sendable {
-    private let defaults: UserDefaults
+    /// Where to look for the ID, most trusted first.
+    private let stores: [UserDefaults]
     private let key: String
     private let queue = DispatchQueue(label: "com.codybontecou.imghost.app-analytics-install-id")
 
-    init(defaults: UserDefaults = .standard, key: String = "app.analytics.install_id.v1") {
-        self.defaults = defaults
+    /// The app and its share extension have separate `.standard` defaults, so the ID is also kept
+    /// in the app group. Otherwise each install would be counted twice. The app's own ID wins, which
+    /// keeps the IDs of existing installs.
+    init(
+        defaults: UserDefaults = .standard,
+        sharedDefaults: UserDefaults? = Config.sharedDefaults,
+        isExtension: Bool = Bundle.main.bundleURL.pathExtension == "appex",
+        key: String = "app.analytics.install_id.v1"
+    ) {
+        let ordered = isExtension ? [sharedDefaults, defaults] : [defaults, sharedDefaults]
+        self.stores = ordered.compactMap { $0 }
         self.key = key
     }
 
     func installID() -> String {
         queue.sync {
-            if let existing = defaults.string(forKey: key), UUID(uuidString: existing) != nil {
-                return existing.lowercased()
+            let existing = stores.lazy
+                .compactMap { $0.string(forKey: self.key) }
+                .first { UUID(uuidString: $0) != nil }
+            let id = (existing ?? UUID().uuidString).lowercased()
+            for store in stores where store.string(forKey: key) != id {
+                store.set(id, forKey: key)
             }
-
-            let generated = UUID().uuidString.lowercased()
-            defaults.set(generated, forKey: key)
-            return generated
+            return id
         }
     }
 }

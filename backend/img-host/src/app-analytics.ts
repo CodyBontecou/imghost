@@ -72,6 +72,8 @@ const PROPERTY_KEYS = new Set([
   'fileTypeGroup',
   'fileSizeBucket',
   'errorCategory',
+  'errorReason',
+  'httpStatus',
   'cta',
   'tab',
 ]);
@@ -115,6 +117,35 @@ const ERROR_CATEGORIES = new Set([
   'server',
   'unknown',
 ]);
+// Why an upload failed: the /upload response's `code`, or a reason the app worked out itself.
+// Kept in payload_json only, so no column or migration is needed.
+const ERROR_REASONS = new Set([
+  'unauthorized',
+  'email_not_verified',
+  'subscription_required',
+  'account_suspended',
+  'invalid_form',
+  'missing_file',
+  'unsupported_type',
+  'security_check',
+  'blocked_content',
+  'file_too_large',
+  'storage_full',
+  'daily_limit',
+  'offline',
+  'timed_out',
+  'connection_lost',
+  'host_unreachable',
+  'secure_connection_failed',
+  'cancelled',
+  'other_network',
+  'not_signed_in',
+  'invalid_response',
+  'processing_failed',
+  'file_access',
+  'other',
+]);
+const HTTP_STATUS_RE = /^[1-5]\d{2}$/;
 const CTAS = new Set(['subscribe', 'restore', 'continue_free', 'upgrade', 'retry', 'unknown']);
 const TABS = new Set(['media', 'upload', 'settings']);
 
@@ -313,6 +344,11 @@ function validateProperty(key: string, value: unknown): string {
       return validateSetValue(key, value, FILE_SIZE_BUCKETS);
     case 'errorCategory':
       return validateSetValue(key, value, ERROR_CATEGORIES);
+    case 'errorReason':
+      return validateSetValue(key, value, ERROR_REASONS);
+    case 'httpStatus':
+      if (!HTTP_STATUS_RE.test(value)) throw new Error(`invalid_property:${key}`);
+      return value;
     case 'cta':
       return validateSetValue(key, value, CTAS);
     case 'tab':
