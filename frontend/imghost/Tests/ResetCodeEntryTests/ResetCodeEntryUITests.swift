@@ -164,7 +164,8 @@ final class ResetCodeEntryUITests: XCTestCase {
         #if os(iOS)
         if element.elementType == .secureTextField, !strongPasswordOfferHandled, let first = text.first {
             // iOS offers a strong password after the first character and drops what is typed
-            // behind that sheet, so close it the way a person would and type the rest.
+            // behind that sheet. Close it the way a person would, which can also clear the
+            // field, then type the whole password.
             strongPasswordOfferHandled = true
             element.typeText(String(first))
             if app.staticTexts["Use Strong Password?"].waitForExistence(timeout: 3) {
@@ -172,7 +173,7 @@ final class ResetCodeEntryUITests: XCTestCase {
                 try wait { !self.app.staticTexts["Use Strong Password?"].exists }
             }
             if !(element.value(forKey: "hasKeyboardFocus") as? Bool ?? false) { try activate(element) }
-            element.typeText(String(text.dropFirst()))
+            element.typeText(XCUIKeyboardKey.delete.rawValue + text)
             return
         }
         #endif
