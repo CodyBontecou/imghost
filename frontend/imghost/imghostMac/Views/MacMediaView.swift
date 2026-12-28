@@ -139,6 +139,9 @@ struct MacMediaView: View {
         .task {
             loadRecords()
         }
+        .onReceive(NotificationCenter.default.publisher(for: .uploadHistoryDidSync)) { _ in
+            loadRecords()
+        }
     }
 
     private var inspectorBinding: Binding<Bool> {

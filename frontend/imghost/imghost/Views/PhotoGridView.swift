@@ -16,7 +16,10 @@ struct PhotoGridView: View {
         let grouped = Dictionary(grouping: records) { record in
             dateGroupKey(for: record.createdAt)
         }
-        return grouped.sorted { $0.key > $1.key }
+        // Newest first, by date: the keys are display text ("Today", "December 1, 2026").
+        return grouped.sorted {
+            ($0.value.first?.createdAt ?? .distantPast) > ($1.value.first?.createdAt ?? .distantPast)
+        }
     }
 
     var body: some View {

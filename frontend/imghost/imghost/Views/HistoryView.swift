@@ -79,6 +79,9 @@ struct HistoryView: View {
             .onAppear {
                 loadHistory()
             }
+            .onReceive(NotificationCenter.default.publisher(for: .uploadHistoryDidSync)) { _ in
+                loadHistory()
+            }
             .preferredColorScheme(.dark)
 
         }

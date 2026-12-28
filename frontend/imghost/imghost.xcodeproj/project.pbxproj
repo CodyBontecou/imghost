@@ -21,7 +21,7 @@
 		222C32F312AF008A013636EE /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000019000 /* User.swift */; };
 		22BE19555A3C3B23E913A532 /* GoogleSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A09518DA218CA8C573BCEEF /* GoogleSpacing.swift */; };
 		26F3857E280DF0F41E5515B1 /* HistoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000014000 /* HistoryService.swift */; };
-		2E53321ACBC21BEB4FA98853 /* MacImageSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3275B71610368ABB7FD83EA5 /* MacImageSyncService.swift */; };
+		2E53321ACBC21BEB4FA98853 /* ImageSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = I1000001000 /* ImageSyncService.swift */; };
 		334D2D7504F6F4F21410DD19 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000017000 /* AuthService.swift */; };
 		406E6E115655E5FC5479E7CF /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBC9CF58171A40A2D5DF37C7 /* AuthenticationServices.framework */; };
 		41CEB3951ED178996B43AEED /* MenuBarManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DEC8567A4F703CD4976EAF6 /* MenuBarManager.swift */; };
@@ -34,7 +34,7 @@
 		4AC6FF9B1186BCD5050E4437 /* MacRegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AA81CA82C5642420DB9E90F /* MacRegisterView.swift */; };
 		52736C4BDA79EEC087286ED3 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4470F77C9598F7A661CB26D4 /* StoreKit.framework */; };
 		5C3E2FD3A80276A90348B0FC /* MacShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7959712CC568EEFA9B373EFD /* MacShareViewController.swift */; };
-		6452812DD9B8382E7925388B /* MacImageSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3275B71610368ABB7FD83EA5 /* MacImageSyncService.swift */; };
+		6452812DD9B8382E7925388B /* ImageSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = I1000001000 /* ImageSyncService.swift */; };
 		65AC11FEB6EE42751221BD54 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6DA26A184B9E34632D3938E8 /* Localizable.strings */; };
 		66239299ECF9E9145E0607CB /* AuthState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001A000 /* AuthState.swift */; };
 		667627C0313DE4C6E0C74C08 /* AuthResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000018000 /* AuthResponse.swift */; };
@@ -201,7 +201,6 @@
 		21F69404663FA510D93024E5 /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		2534387810A42069E576E6E9 /* ja */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		25A9C1A4DF27575C819739E2 /* ko */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
-		3275B71610368ABB7FD83EA5 /* MacImageSyncService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacImageSyncService.swift; sourceTree = "<group>"; };
 		33B2B177AAB3C2D4F56ED74B /* GoogleComponents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GoogleComponents.swift; sourceTree = "<group>"; };
 		33C12964A312DC16C820B724 /* MacShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MacShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		3446D362E0915C29DE752468 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -348,7 +347,6 @@
 		0CECC016CE9793A4A55E8D4D /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				3275B71610368ABB7FD83EA5 /* MacImageSyncService.swift */,
 				0CCAAE79EF4C084422BFA775 /* MacUploadService.swift */,
 				2176F70E7A81BD20B52041F1 /* MacUploadQualityService.swift */,
 			);
@@ -802,7 +800,7 @@
 				750710B4F36F86B6F3351CB8 /* MacBrutalComponents.swift in Sources */,
 				05595FAF81C8CA4BB650EBB6 /* ImghostMacApp.swift in Sources */,
 				B9584D08A4CF9EE53295496B /* MacContentView.swift in Sources */,
-				6452812DD9B8382E7925388B /* MacImageSyncService.swift in Sources */,
+				6452812DD9B8382E7925388B /* ImageSyncService.swift in Sources */,
 				EB28A416D0DD6725EA47970C /* MacUploadService.swift in Sources */,
 				13851E8CCDDE5D40F00C9117 /* MacForgotPasswordView.swift in Sources */,
 				7D04552B096C14B6D51B106E /* MacLoginView.swift in Sources */,
@@ -855,7 +853,7 @@
 				CD20E4812C666E373E9DF317 /* LinkFormatService.swift in Sources */,
 				092C1CC4817149B1121621E6 /* MacShareView.swift in Sources */,
 				5C3E2FD3A80276A90348B0FC /* MacShareViewController.swift in Sources */,
-				2E53321ACBC21BEB4FA98853 /* MacImageSyncService.swift in Sources */,
+				2E53321ACBC21BEB4FA98853 /* ImageSyncService.swift in Sources */,
 				F2B2F1F63BDE5845C4C19933 /* MacUploadService.swift in Sources */,
 				7542595887644DCC9FE8306E /* MacBrutalComponents.swift in Sources */,
 				9A4BD5872D6B0C494F747225 /* MacUploadQualityService.swift in Sources */,
@@ -1047,7 +1045,7 @@
 				CODE_SIGN_ENTITLEMENTS = imghostMac/imghostMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = 67KC823C9A;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -1195,7 +1193,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = imghost/imghost.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = imghost/Info.plist;
@@ -1225,7 +1223,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = imghost/imghost.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = imghost/Info.plist;
@@ -1253,7 +1251,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = imghost;
@@ -1280,7 +1278,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = imghost;
@@ -1307,7 +1305,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = MacShareExtension/MacShareExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = 67KC823C9A;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MacShareExtension/Info.plist;
@@ -1330,7 +1328,7 @@
 				CODE_SIGN_ENTITLEMENTS = imghostMac/imghostMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = 67KC823C9A;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -1355,7 +1353,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = MacShareExtension/MacShareExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = 67KC823C9A;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MacShareExtension/Info.plist;

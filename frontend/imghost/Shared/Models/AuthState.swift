@@ -32,8 +32,9 @@ final class AuthState: ObservableObject {
             let user = try await AuthService.shared.getCurrentUser()
             currentUser = user
             isAuthenticated = true
+            isLoading = false
 
-            // Sync images from backend after successful auth check
+            // Sync images from backend after successful auth check, without holding up launch
             await syncImagesFromBackend()
         } catch {
             // Token might be expired, try to refresh
@@ -42,6 +43,7 @@ final class AuthState: ObservableObject {
                 let user = try await AuthService.shared.getCurrentUser()
                 currentUser = user
                 isAuthenticated = true
+                isLoading = false
 
                 // Sync images from backend after successful token refresh
                 await syncImagesFromBackend()
