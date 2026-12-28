@@ -76,3 +76,7 @@
 "error.delete_failed.recovery" = "Das Bild wurde möglicherweise bereits gelöscht, oder dein Token hat keine Löschberechtigung.";
 "error.email_not_verified.recovery" = "Öffne die imghost-App und bestätige deine E-Mail-Adresse, um Uploads zu aktivieren.";
 "error.subscription_required.recovery" = "Abonniere imghost Pro, um Uploads und Speicher freizuschalten.";
+
+// MARK: - Shared links
+"share.error.link_not_media" = "Dieser Link ist kein Bild oder Video. Halte in Safari das Bild selbst gedrückt und tippe dann auf „Teilen“.";
+"share.error.link_unavailable" = "imghost konnte diesen Link nicht öffnen. Wenn das Bild eine Anmeldung erfordert, sichere es in „Fotos“ und teile es von dort.";

@@ -1,0 +1,27 @@
+# A signed-in account with an active plan reaches Media, Upload and Settings, and the tabs and
+# Settings are translated in German.
+# Needs: the app installed and signed in to an account with an active plan.
+# Side effects: none. The language only applies to these launches.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      ios:
+        app: com.codybontecou.imghost
+        args: ["-AppleLanguages", "(en)"]
+  - await: { visible: { text: { equals: Media }, role: Button }, timeout: 20000 }
+  - tap: { text: { equals: Upload }, role: Button }
+  - await: { visible: { text: Browse Files } }
+  - tap: { text: { equals: Settings }, role: Button }
+  - await: { visible: { text: { equals: ACTIVE } } }
+  - launch:
+      ios:
+        app: com.codybontecou.imghost
+        args: ["-AppleLanguages", "(de)"]
+  - await: { visible: { text: { equals: Medien }, role: Button }, timeout: 20000 }
+  - tap: { text: { equals: Einstellungen }, role: Button }
+  - await: { visible: { text: STANDARDAUFLÖSUNG } }
+  - scroll-to: { target: { text: STANDARDBREITE } }
+  - scroll-to: { target: { text: Feedback senden } }
+  - scroll-to: { target: { text: Unserem Discord beitreten } }

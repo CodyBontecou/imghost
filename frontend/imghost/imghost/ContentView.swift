@@ -86,13 +86,13 @@ struct ContentView: View {
                 TabView(selection: $selectedTab) {
                     HistoryView()
                         .tabItem {
-                            Label("Media", systemImage: "square.grid.2x2")
+                            Label(String(localized: "tab.media"), systemImage: "square.grid.2x2")
                         }
                         .tag(0)
 
                     uploadTab
                         .tabItem {
-                            Label("Upload", systemImage: "arrow.up.circle")
+                            Label(String(localized: "tab.upload"), systemImage: "arrow.up.circle")
                         }
                         .tag(1)
 
@@ -100,7 +100,7 @@ struct ContentView: View {
                         SettingsView()
                     }
                     .tabItem {
-                        Label("Settings", systemImage: "gearshape")
+                        Label(String(localized: "tab.settings"), systemImage: "gearshape")
                     }
                     .tag(2)
                 }

@@ -274,8 +274,8 @@
 
 // Feedback
 "settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.button.send.subtitle" = "Report a bug or suggest a feature";
+"settings.feedback.button.send" = "Feedback sturen";
+"settings.feedback.button.send.subtitle" = "Meld een fout of stel een functie voor";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7 dagen gratis, daarna %@, facturering: %@. Annuleer minstens 24 uur voor het einde van de proefperiode om kosten te voorkomen.";
@@ -324,3 +324,8 @@
 "discord.banner.accessibility_label" = "Word lid van de Discord-community.";
 "discord.banner.button.join.accessibility_label" = "Word lid van de Discord-community.";
 "discord.banner.button.dismiss.accessibility_label" = "Discord-banner sluiten.";
+
+// MARK: - Tabs
+"tab.media" = "Media";
+"tab.upload" = "Upload";
+"tab.settings" = "Instellingen";

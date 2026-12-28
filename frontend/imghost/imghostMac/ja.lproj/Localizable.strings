@@ -414,11 +414,11 @@
 // MARK: - Mac Auth Reset Password
 
 // Feedback
-"settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.mac.description" = "Opens your default email client with device diagnostics pre-filled.";
-"settings.feedback.diagnostics.title" = "Diagnostics";
-"settings.feedback.diagnostics.description" = "The following info will be included automatically:";
+"settings.section.feedback" = "フィードバック";
+"settings.feedback.button.send" = "フィードバックを送信";
+"settings.feedback.mac.description" = "デバイスの診断情報を入力した状態で、デフォルトのメールアプリを開きます。";
+"settings.feedback.diagnostics.title" = "診断情報";
+"settings.feedback.diagnostics.description" = "次の情報が自動的に含まれます：";
 
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7日間無料。その後は%@、請求：%@。課金を避けるには、無料体験終了の24時間前までに解約してください。";

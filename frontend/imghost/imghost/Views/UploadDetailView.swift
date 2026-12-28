@@ -1,3 +1,4 @@
+import AVKit
 import SwiftUI
 
 struct UploadDetailView: View {
@@ -20,63 +21,72 @@ struct UploadDetailView: View {
         return formatter
     }()
 
+    @ViewBuilder
+    private var preview: some View {
+        if LinkFormatService.isVideoURL(record.url), let url = URL(string: record.url) {
+            VideoPreview(url: url)
+        } else {
+            // Full resolution from the URL, with the thumbnail while it loads
+            AsyncImage(url: URL(string: record.url)) { phase in
+                switch phase {
+                case .empty:
+                    // Show thumbnail as placeholder while loading
+                    if let thumbnailData = record.thumbnailData,
+                       let uiImage = UIImage(data: thumbnailData) {
+                        Image(uiImage: uiImage)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(maxWidth: .infinity)
+                            .overlay {
+                                ProgressView()
+                                    .tint(.white)
+                            }
+                    } else {
+                        Rectangle()
+                            .fill(Color.brutalSurface)
+                            .aspectRatio(4/3, contentMode: .fit)
+                            .overlay {
+                                ProgressView()
+                                    .tint(.white)
+                            }
+                    }
+                case .success(let image):
+                    image
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(maxWidth: .infinity)
+                case .failure:
+                    // Fall back to thumbnail on error
+                    if let thumbnailData = record.thumbnailData,
+                       let uiImage = UIImage(data: thumbnailData) {
+                        Image(uiImage: uiImage)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(maxWidth: .infinity)
+                    } else {
+                        Rectangle()
+                            .fill(Color.brutalSurface)
+                            .aspectRatio(4/3, contentMode: .fit)
+                            .overlay {
+                                Text("□")
+                                    .font(.system(size: 48, weight: .bold))
+                                    .foregroundStyle(Color.brutalTextTertiary)
+                            }
+                    }
+                @unknown default:
+                    EmptyView()
+                }
+            }
+        }
+    }
+
     var body: some View {
         ZStack {
             Color.brutalBackground.ignoresSafeArea()
 
             ScrollView {
                 VStack(spacing: 0) {
-                    // Full-bleed image preview - load full resolution from URL
-                    AsyncImage(url: URL(string: record.url)) { phase in
-                        switch phase {
-                        case .empty:
-                            // Show thumbnail as placeholder while loading
-                            if let thumbnailData = record.thumbnailData,
-                               let uiImage = UIImage(data: thumbnailData) {
-                                Image(uiImage: uiImage)
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                                    .frame(maxWidth: .infinity)
-                                    .overlay {
-                                        ProgressView()
-                                            .tint(.white)
-                                    }
-                            } else {
-                                Rectangle()
-                                    .fill(Color.brutalSurface)
-                                    .aspectRatio(4/3, contentMode: .fit)
-                                    .overlay {
-                                        ProgressView()
-                                            .tint(.white)
-                                    }
-                            }
-                        case .success(let image):
-                            image
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(maxWidth: .infinity)
-                        case .failure:
-                            // Fall back to thumbnail on error
-                            if let thumbnailData = record.thumbnailData,
-                               let uiImage = UIImage(data: thumbnailData) {
-                                Image(uiImage: uiImage)
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                                    .frame(maxWidth: .infinity)
-                            } else {
-                                Rectangle()
-                                    .fill(Color.brutalSurface)
-                                    .aspectRatio(4/3, contentMode: .fit)
-                                    .overlay {
-                                        Text("□")
-                                            .font(.system(size: 48, weight: .bold))
-                                            .foregroundStyle(Color.brutalTextTertiary)
-                                    }
-                            }
-                        @unknown default:
-                            EmptyView()
-                        }
-                    }
+                    preview
 
                     // Action bar
                     BrutalActionBar(
@@ -351,5 +361,20 @@ struct BrutalInfoRow: View {
 #Preview {
     NavigationStack {
         UploadDetailView(record: .preview) {}
+    }
+}
+
+/// Streams the hosted video. It starts paused, and stops when the screen goes away.
+private struct VideoPreview: View {
+    @State private var player: AVPlayer
+
+    init(url: URL) {
+        _player = State(initialValue: AVPlayer(url: url))
+    }
+
+    var body: some View {
+        VideoPlayer(player: player)
+            .aspectRatio(4/3, contentMode: .fit)
+            .onDisappear { player.pause() }
     }
 }

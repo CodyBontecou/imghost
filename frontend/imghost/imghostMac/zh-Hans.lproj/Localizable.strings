@@ -409,11 +409,11 @@
 "menubar.recent_item.filename_fallback" = "图片";
 
 
-"settings.section.feedback" = "Feedback";
-"settings.feedback.button.send" = "Send Feedback";
-"settings.feedback.mac.description" = "Opens your default email client with device diagnostics pre-filled.";
-"settings.feedback.diagnostics.title" = "Diagnostics";
-"settings.feedback.diagnostics.description" = "The following info will be included automatically:";
+"settings.section.feedback" = "反馈";
+"settings.feedback.button.send" = "发送反馈";
+"settings.feedback.mac.description" = "打开默认邮件应用，并预先填入设备诊断信息。";
+"settings.feedback.diagnostics.title" = "诊断信息";
+"settings.feedback.diagnostics.description" = "将自动包含以下信息：";
 
 // MARK: - Paywall Purchase Options
 "paywall.section.comparison" = "免费 VS PRO";
