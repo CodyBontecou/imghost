@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "imghostは、iPhoneの写真やスクリーンショットをすっきりしたホストURLに変換します。Raw、Markdown、HTML、BBCode、Obsidian、カスタムのリンク形式でコピーできます。",
   "landing.download_on_app_store": "App Storeからダウンロード",
   "landing.support": "サポート",
-  "landing.static_fallback_loaded_javascript_adds": "静的な代替ページを表示しています。Webログインとダッシュボードは JavaScript で追加されますが、App Storeからのダウンロードと製品の詳細は JavaScript なしでも利用できます。",
-  "landing.static_product_facts": "製品の基本情報",
   "landing.share_sheet_uploads_direct_links": "共有シートからアップロード。直接リンク。一括書き出し。App Storeで課金。",
   "landing.formats": "形式",
   "landing.raw_url_markdown_html_bbcode": "Raw URL、Markdown、HTML、BBCode、Obsidian、またはカスタムテンプレート。",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "Webからアップロードできますか？",
   "landing.not_as_the_main_flow": "メインの方法ではありません。Webダッシュボードは、既存アカウント、ギャラリーと履歴、リンクのコピー用です。アップロードはiPhoneの共有シートとネイティブアプリ向けに設計されています。",
   "landing.what_platforms_are_supported": "対応プラットフォームは？",
-  "landing.the_app_store_app_targets": "App StoreのアプリはiPhone/iPadでの利用を想定しています。コードベースにはmacOSアプリと共有拡張のターゲットも含まれますが、利用できるかどうかは現在のApp Storeのリリースによります。",
   "landing.how_is_this_different_from": "Imgur、iCloud、Dropboxとの違いは？",
   "landing.imgur_is_a_public_media": "Imgurは公開型のメディアプラットフォームです。iCloudとDropboxはファイルの同期・共有サービスです。imghostは用途を絞り、ネイティブの共有シートからアップロードして、すぐに埋め込める直接リンクを取得できます。",
   "landing.install_imghost_from_the_app": "App Storeからimghostをインストールしてください。まずは7日間のProトライアルから。共有シートに置く価値があると感じたら、月額または年額プランを継続してください。"

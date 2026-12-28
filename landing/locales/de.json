@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "imghost macht aus einem Foto oder Screenshot auf deinem iPhone eine saubere, gehostete URL. Kopiere sie als reine URL, Markdown, HTML, BBCode, Obsidian oder im eigenen Linkformat.",
   "landing.download_on_app_store": "Laden im App Store",
   "landing.support": "Support",
-  "landing.static_fallback_loaded_javascript_adds": "Statische Ersatzansicht geladen. JavaScript ergänzt Web-Login und Dashboard, doch App Store-Download und Produktdetails funktionieren auch ohne.",
-  "landing.static_product_facts": "Produktfakten (statisch)",
   "landing.share_sheet_uploads_direct_links": "Uploads über das Teilen-Menü. Direktlinks. Massenexport. Abrechnung über den App Store.",
   "landing.formats": "Formate",
   "landing.raw_url_markdown_html_bbcode": "Reine URL, Markdown, HTML, BBCode, Obsidian oder eigene Vorlagen.",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "Gibt es einen Web-Uploader?",
   "landing.not_as_the_main_flow": "Nicht als Hauptweg. Das Web-Dashboard ist für bestehende Konten, Galerie/Verlauf und das Kopieren von Links da. Das Hochladen ist für das iPhone-Teilen-Menü und native Clients gedacht.",
   "landing.what_platforms_are_supported": "Welche Plattformen werden unterstützt?",
-  "landing.the_app_store_app_targets": "Die App aus dem App Store ist auf Abläufe mit iPhone und iPad ausgerichtet. Der Quellcode enthält auch Targets für eine macOS-App und eine Share Extension; die Verfügbarkeit hängt von der aktuellen App Store-Version ab.",
   "landing.how_is_this_different_from": "Was ist anders als bei Imgur, iCloud oder Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur ist eine öffentliche Medienplattform. iCloud und Dropbox sind Pakete zum Synchronisieren und Teilen von Dateien. imghost ist enger gefasst: über das native Teilen-Menü hochladen und sofort einen direkten, einbettbaren Link erhalten.",
   "landing.install_imghost_from_the_app": "Installiere imghost aus dem App Store. Starte mit der 7-tägigen Pro-Testphase und zahle danach monatlich oder jährlich nur, wenn die App sich ihren Platz in deinem Teilen-Menü verdient."

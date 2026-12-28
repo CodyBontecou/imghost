@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "imghost הופך תמונה או צילום מסך ב-iPhone לכתובת URL מתארחת ונקייה. אפשר להעתיק כקישור גולמי, Markdown, HTML, BBCode, Obsidian או בתבנית מותאמת אישית.",
   "landing.download_on_app_store": "להורדה ב-App Store",
   "landing.support": "תמיכה",
-  "landing.static_fallback_loaded_javascript_adds": "נטענה גרסת גיבוי סטטית. JavaScript מוסיף את ההתחברות ולוח הבקרה באתר, אבל ההורדה מ-App Store ופרטי המוצר פועלים גם בלעדיו.",
-  "landing.static_product_facts": "פרטי מוצר סטטיים",
   "landing.share_sheet_uploads_direct_links": "העלאות מגיליון השיתוף. קישורים ישירים. ייצוא מרוכז. חיוב דרך App Store.",
   "landing.formats": "פורמטים",
   "landing.raw_url_markdown_html_bbcode": "כתובת URL גולמית, Markdown, HTML, BBCode, Obsidian או תבניות מותאמות אישית.",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "אפשר להעלות דרך האתר?",
   "landing.not_as_the_main_flow": "לא כדרך העיקרית. לוח הבקרה באתר מיועד לחשבונות קיימים, לגלריה ולהיסטוריה ולהעתקת קישורים. ההעלאה מתוכננת לגיליון השיתוף של ה-iPhone וללקוחות מקוריים.",
   "landing.what_platforms_are_supported": "אילו פלטפורמות נתמכות?",
-  "landing.the_app_store_app_targets": "האפליקציה ב-App Store מיועדת לעבודה ב-iPhone וב-iPad. בבסיס הקוד יש גם יעדים לאפליקציית macOS ולהרחבת שיתוף; הזמינות תלויה בגרסה הנוכחית ב-App Store.",
   "landing.how_is_this_different_from": "במה זה שונה מ-Imgur, מ-iCloud או מ-Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur היא פלטפורמת מדיה ציבורית. iCloud ו-Dropbox הן חבילות לסנכרון ולשיתוף קבצים. imghost ממוקד יותר: מעלים מגיליון השיתוף של המערכת ומקבלים מיד קישור ישיר שמוכן להטמעה.",
   "landing.install_imghost_from_the_app": "התקינו את imghost מ-App Store. התחילו עם 7 ימי ניסיון של Pro, והמשיכו בחיוב חודשי או שנתי רק אם imghost ירוויח את מקומו בגיליון השיתוף שלכם."

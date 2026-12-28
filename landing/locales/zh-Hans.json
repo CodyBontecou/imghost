@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "imghost 将 iPhone 上的照片或截屏变成简洁的托管网址。可复制原始链接、Markdown、HTML、BBCode、Obsidian 或自定义链接格式。",
   "landing.download_on_app_store": "在 App Store 下载",
   "landing.support": "支持",
-  "landing.static_fallback_loaded_javascript_adds": "已加载静态备用页面。JavaScript 用于提供网页登录和控制面板，但即使没有它，App Store 下载和产品详情仍可正常使用。",
-  "landing.static_product_facts": "产品基本信息",
   "landing.share_sheet_uploads_direct_links": "共享表单上传。直链。批量导出。App Store 结算。",
   "landing.formats": "格式",
   "landing.raw_url_markdown_html_bbcode": "原始网址、Markdown、HTML、BBCode、Obsidian 或自定义模板。",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "有网页上传工具吗？",
   "landing.not_as_the_main_flow": "网页上传并非主要使用方式。网页控制面板用于现有账户、图库/历史记录和复制链接。上传功能专为 iPhone 共享表单和原生客户端设计。",
   "landing.what_platforms_are_supported": "支持哪些平台？",
-  "landing.the_app_store_app_targets": "App Store 版 App 面向 iPhone/iPad 使用场景。代码库中还包含 macOS App 和共享扩展目标；是否可用取决于当前的 App Store 发布版本。",
   "landing.how_is_this_different_from": "它与 Imgur、iCloud 或 Dropbox 有何不同？",
   "landing.imgur_is_a_public_media": "Imgur 是公开的媒体平台。iCloud 和 Dropbox 是文件同步/共享套件。imghost 的定位更专一：从原生共享表单上传，立即获得可直接嵌入的链接。",
   "landing.install_imghost_from_the_app": "从 App Store 安装 imghost。先体验 7 天 Pro 试用，只有当它在你的共享表单中值得占有一席之地时，再保留月度或年度订阅。"

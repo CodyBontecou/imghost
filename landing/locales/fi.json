@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "imghost muuttaa iPhonen valokuvan tai näyttökuvan siistiksi verkossa isännöidyksi URL-osoitteeksi. Kopioi pelkkänä linkkinä, Markdown-, HTML-, BBCode- tai Obsidian-muodossa tai omassa muodossasi.",
   "landing.download_on_app_store": "Lataa App Storesta",
   "landing.support": "Tuki",
-  "landing.static_fallback_loaded_javascript_adds": "Staattinen varaversio ladattu. JavaScript lisää verkkokirjautumisen ja hallintapaneelin, mutta App Store -lataus ja tuotetiedot toimivat ilmankin.",
-  "landing.static_product_facts": "Tuotteen perustiedot",
   "landing.share_sheet_uploads_direct_links": "Lähetykset jakovalikosta. Suorat linkit. Joukkovienti. App Store -laskutus.",
   "landing.formats": "Muodot",
   "landing.raw_url_markdown_html_bbcode": "Pelkkä URL, Markdown, HTML, BBCode, Obsidian tai omat mallit.",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "Voiko tiedostoja lähettää verkossa?",
   "landing.not_as_the_main_flow": "Ei pääasiallisena tapana. Verkon hallintapaneeli on olemassa oleville tileille, galleriaan ja historiaan sekä linkkien kopiointiin. Lähettäminen on suunniteltu iPhonen jakovalikolle ja natiiveille apeille.",
   "landing.what_platforms_are_supported": "Mitä alustoja tuetaan?",
-  "landing.the_app_store_app_targets": "App Storen appi on suunnattu iPhonen ja iPadin työnkulkuihin. Koodikannassa on myös macOS-appin ja jakolaajennuksen kohteet; saatavuus riippuu nykyisestä App Store -julkaisusta.",
   "landing.how_is_this_different_from": "Miten tämä eroaa Imgurista, iCloudista tai Dropboxista?",
   "landing.imgur_is_a_public_media": "Imgur on julkinen media-alusta. iCloud ja Dropbox ovat tiedostojen synkronointi- ja jakopalveluja. imghost on suppeampi: lähetä natiivista jakovalikosta ja saat heti suoran, upotusvalmiin linkin.",
   "landing.install_imghost_from_the_app": "Asenna imghost App Storesta. Aloita 7 päivän Pro-kokeilulla ja jatka kuukausi- tai vuosilaskutusta vain, jos appi ansaitsee paikkansa jakovalikossasi."

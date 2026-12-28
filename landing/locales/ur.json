@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "imghost آپ کے iPhone کی تصویر یا اسکرین شاٹ کو ایک صاف ستھرے ہوسٹڈ URL میں بدل دیتا ہے۔ خام، Markdown، HTML، BBCode، Obsidian یا حسبِ ضرورت لنک فارمیٹس کاپی کریں۔",
   "landing.download_on_app_store": "App Store سے ڈاؤن لوڈ کریں",
   "landing.support": "سپورٹ",
-  "landing.static_fallback_loaded_javascript_adds": "جامد متبادل صفحہ لوڈ ہو گیا ہے۔ JavaScript ویب لاگ اِن/ڈیش بورڈ شامل کرتا ہے، لیکن App Store ڈاؤن لوڈ اور پروڈکٹ کی تفصیلات اس کے بغیر بھی کام کرتی ہیں۔",
-  "landing.static_product_facts": "پروڈکٹ کے بنیادی حقائق",
   "landing.share_sheet_uploads_direct_links": "شیئر شیٹ سے اپلوڈ۔ براہِ راست لنکس۔ یکمشت ایکسپورٹ۔ App Store بلنگ۔",
   "landing.formats": "فارمیٹس",
   "landing.raw_url_markdown_html_bbcode": "خام URL، Markdown، HTML، BBCode، Obsidian یا حسبِ ضرورت ٹیمپلیٹس۔",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "کیا ویب اپلوڈر موجود ہے؟",
   "landing.not_as_the_main_flow": "بنیادی طریقے کے طور پر نہیں۔ ویب ڈیش بورڈ موجودہ اکاؤنٹس، گیلری/ہسٹری اور لنکس کاپی کرنے کے لیے ہے۔ اپلوڈنگ iPhone شیئر شیٹ اور نیٹو کلائنٹس کے لیے ڈیزائن کی گئی ہے۔",
   "landing.what_platforms_are_supported": "کون سے پلیٹ فارمز سپورٹڈ ہیں؟",
-  "landing.the_app_store_app_targets": "App Store والی ایپ iPhone/iPad کے استعمال کے لیے ہے۔ کوڈ بیس میں macOS ایپ اور شیئر ایکسٹینشن ٹارگٹس بھی موجود ہیں؛ دستیابی موجودہ App Store ریلیز پر منحصر ہے۔",
   "landing.how_is_this_different_from": "یہ Imgur، iCloud یا Dropbox سے کیسے مختلف ہے؟",
   "landing.imgur_is_a_public_media": "Imgur ایک عوامی میڈیا پلیٹ فارم ہے۔ iCloud اور Dropbox فائل سنک/شیئرنگ کے مجموعے ہیں۔ imghost کا دائرہ محدود ہے: نیٹو شیئر شیٹ سے اپلوڈ کریں اور فوراً ایمبیڈ کے لیے تیار براہِ راست لنک حاصل کریں۔",
   "landing.install_imghost_from_the_app": "App Store سے imghost انسٹال کریں۔ 7 دن کے Pro ٹرائل سے آغاز کریں، پھر ماہانہ یا سالانہ بلنگ صرف تب جاری رکھیں جب یہ آپ کی شیئر شیٹ میں اپنی جگہ بنا لے۔"

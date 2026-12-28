@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "imghost는 iPhone의 사진이나 스크린샷을 깔끔한 호스팅 URL로 바꿔 줍니다. 원본, Markdown, HTML, BBCode, Obsidian 또는 사용자 설정 링크 형식으로 복사하세요.",
   "landing.download_on_app_store": "App Store에서 다운로드",
   "landing.support": "지원",
-  "landing.static_fallback_loaded_javascript_adds": "정적 대체 페이지가 로드되었습니다. JavaScript를 사용하면 웹 로그인/대시보드가 추가되지만, App Store 다운로드와 제품 정보는 JavaScript 없이도 이용할 수 있습니다.",
-  "landing.static_product_facts": "제품 기본 정보",
   "landing.share_sheet_uploads_direct_links": "공유 시트 업로드. 직접 링크. 일괄 내보내기. App Store 결제.",
   "landing.formats": "형식",
   "landing.raw_url_markdown_html_bbcode": "원본 URL, Markdown, HTML, BBCode, Obsidian 또는 사용자 설정 템플릿.",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "웹 업로더가 있나요?",
   "landing.not_as_the_main_flow": "주요 사용 방식은 아닙니다. 웹 대시보드는 기존 계정, 갤러리/기록, 링크 복사용입니다. 업로드는 iPhone 공유 시트와 네이티브 클라이언트에 맞춰 설계되었습니다.",
   "landing.what_platforms_are_supported": "어떤 플랫폼을 지원하나요?",
-  "landing.the_app_store_app_targets": "App Store 앱은 iPhone/iPad 사용 환경을 대상으로 합니다. 코드베이스에는 macOS 앱 및 공유 확장 타깃도 포함되어 있으며, 제공 여부는 현재 App Store 출시 버전에 따라 다릅니다.",
   "landing.how_is_this_different_from": "Imgur, iCloud, Dropbox와는 무엇이 다른가요?",
   "landing.imgur_is_a_public_media": "Imgur는 공개 미디어 플랫폼입니다. iCloud와 Dropbox는 파일 동기화/공유 제품군입니다. imghost는 범위가 더 좁습니다. 네이티브 공유 시트에서 업로드하면 바로 삽입할 수 있는 직접 링크를 즉시 받습니다.",
   "landing.install_imghost_from_the_app": "App Store에서 imghost를 설치하세요. 7일 Pro 무료 체험으로 시작한 뒤, 공유 시트에 둘 만한 가치가 있을 때만 월간 또는 연간 결제를 유지하세요."
