@@ -4,6 +4,7 @@ import { extractAuthCredential, resolveAuthenticatedUser } from './request-auth'
 import { ExportService } from './export';
 import { Analytics } from './analytics';
 import { RateLimiter, getIpRateLimitConfig } from './rate-limiter';
+import { stripLocation } from './strip-location';
 import { ContentModerator, HiveModerationClient, NCMECReporter, computeFileSha256 } from './content-moderation';
 import {
   parseTransformParams,
@@ -288,9 +289,20 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
     }
   }
 
+  // Links are public, so remove GPS coordinates before the file is hashed and stored.
+  // Files removed before this existed are blocklisted by the hash of the untouched upload.
+  const originalHash = await computeFileSha256(fileBuffer);
+  let locationRemoved = false;
+  try {
+    locationRemoved = stripLocation(fileBuffer);
+  } catch (error) {
+    console.error('Location removal failed:', { fileType: file.type, fileSize: file.size, error: String(error) });
+  }
+
   // Hash the file and check against the blocklist (catches re-uploads of removed content)
-  const fileHash = await computeFileSha256(fileBuffer);
-  const isBlocked = await moderator.checkHashBlocklist(fileHash);
+  const fileHash = locationRemoved ? await computeFileSha256(fileBuffer) : originalHash;
+  const isBlocked = await moderator.checkHashBlocklist(fileHash)
+    || (locationRemoved && await moderator.checkHashBlocklist(originalHash));
   if (isBlocked) {
     console.warn('Blocked hash upload attempt:', { userId: user.id, fileHash });
     return json({ error: 'File rejected', code: 'blocked_content', reason: 'This content has been removed' }, 451);
