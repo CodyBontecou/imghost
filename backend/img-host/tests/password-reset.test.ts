@@ -159,6 +159,20 @@ describe('emailed password reset through worker routes', () => {
     expect(console.error).not.toHaveBeenCalled();
   });
 
+  it('rotates the API token on reset for a verified account and the next login returns a working one', async () => {
+    const user = (await db.getUserByEmail('ordinary@example.com'))!;
+    await db.markEmailAsVerified(user.id);
+    expect((await db.getUserById(user.id))!.email_verified).toBe(1);
+    const bearer = (token: string) => worker.fetch(new Request('https://imghost.example/images', { headers: { Authorization: `Bearer ${token}` } }), env, {} as ExecutionContext);
+    expect((await bearer(user.api_token)).status).toBe(200);
+    expect((await reset(await requestCode())).status).toBe(200);
+    expect((await bearer(user.api_token)).status).toBe(401);
+    const login = await api('/auth/login', { email: user.email, password: newPassword });
+    const { api_token } = await login.json() as { api_token: string };
+    expect(api_token).not.toBe(user.api_token);
+    expect((await bearer(api_token)).status).toBe(200);
+  });
+
   it('serves legacy emailed links without consuming or leaking the code to page resources', async () => {
     const code = await requestCode();
     const before = await db.getUserByEmail('ordinary@example.com');
