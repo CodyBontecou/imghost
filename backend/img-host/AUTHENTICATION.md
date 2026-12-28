@@ -180,7 +180,7 @@ Reset password using the token from email.
 - Token is single-use and replaced by a subsequent reset request; surrounding pasted whitespace is trimmed without changing base64 characters
 - New password must be a string of at least 8 characters
 
-`GET /auth/reset-password?token=...` is a read-only, escaped native-code instruction page for previously emailed links. It never consumes a code or changes account state; no-store/no-referrer/CSP headers and absence of scripts/assets/forms are retained. The native cold-screen Enter Code discoverability gap is NOT repaired by this backend stage.
+`GET /auth/reset-password?token=...` is a read-only, escaped native-code instruction page for previously emailed links. It never consumes a code or changes account state; no-store/no-referrer/CSP headers and absence of scripts/assets/forms are retained.
 
 **Response (200 OK):**
 ```json

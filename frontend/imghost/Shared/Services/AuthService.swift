@@ -15,10 +15,15 @@ final class AuthService {
     private let session: URLSession
     private let sessionRefresh: SessionRefreshCoordinator
 
-    private init() {
+    private convenience init() {
         let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 30
-        let httpSession = URLSession(configuration: config)
+        self.init(session: URLSession(configuration: config))
+    }
+
+    // Internal injection seam for isolated callers; the production singleton
+    // continues to use the default configuration and its 30-second timeout.
+    init(session httpSession: URLSession) {
         self.session = httpSession
         self.sessionRefresh = SessionRefreshCoordinator(sessions: KeychainService.shared.sessions,
             baseURL: URL(string: Config.backendURL)!, transport: { request in
