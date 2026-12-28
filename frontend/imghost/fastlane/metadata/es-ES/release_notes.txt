@@ -1,0 +1,5 @@
+• Pruébalo gratis: conserva hasta 10 archivos sin suscripción.
+• Pega una imagen del portapapeles para subirla.
+• Nueva acción de Atajos: Subir a imghost.
+• Las fotos y los vídeos se guardan sin su ubicación GPS.
+• Clave de API en Ajustes, para scripts y plugins.
