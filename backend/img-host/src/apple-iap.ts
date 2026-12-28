@@ -1,5 +1,6 @@
 // Apple In-App Purchase verification for StoreKit 2
-// Handles JWS (JSON Web Signature) decoding and validation
+import { verifyAppleJws } from './apple-jws';
+// Handles JWS (JSON Web Signature) verification and validation
 
 export interface DecodedTransaction {
   transactionId: string;
@@ -33,38 +34,38 @@ export interface SubscriptionStatusResponse {
   originalTransactionId?: string;
 }
 
-// Apple's public keys for JWS verification (fetched from Apple)
-const APPLE_ROOT_CA_G3_PUBLIC_KEY_URL = 'https://www.apple.com/certificateauthority/AppleRootCA-G3.cer';
+export interface AppleIAPOptions {
+  /** Accept Sandbox-environment transactions (App Review / TestFlight). Default: false. */
+  allowSandbox?: boolean;
+  /** Clock override (tests). */
+  now?: () => number;
+  /** DER of the pinned root certificate override (tests only). */
+  rootCertDer?: Uint8Array;
+}
+
+const MAX_SIGNED_AGE_MS = 5 * 365 * 24 * 60 * 60 * 1000;
+const MAX_TERM_MS = 400 * 24 * 60 * 60 * 1000;
 
 export class AppleIAP {
   private bundleId: string;
+  private allowSandbox: boolean;
+  private now: () => number;
+  private rootCertDer?: Uint8Array;
 
-  constructor(bundleId: string) {
+  constructor(bundleId: string, options: AppleIAPOptions = {}) {
     this.bundleId = bundleId;
+    this.allowSandbox = options.allowSandbox ?? false;
+    this.now = options.now ?? Date.now;
+    this.rootCertDer = options.rootCertDer;
   }
 
   /**
-   * Decode a JWS signed transaction from StoreKit 2
-   * JWS format: header.payload.signature (base64url encoded)
+   * Decode a JWS signed transaction from StoreKit 2, verifying its ES256 signature
+   * and x5c chain against the pinned Apple Root CA. Returns null if verification fails.
    */
   async decodeJWS(jwsString: string): Promise<DecodedTransaction | null> {
     try {
-      const parts = jwsString.split('.');
-      if (parts.length !== 3) {
-        console.error('Invalid JWS format: expected 3 parts');
-        return null;
-      }
-
-      const [headerB64, payloadB64, signatureB64] = parts;
-
-      // Decode header
-      const header = JSON.parse(this.base64UrlDecode(headerB64));
-
-      // Decode payload (the transaction data)
-      const payload = JSON.parse(this.base64UrlDecode(payloadB64));
-
-      // In production, you should verify the signature using Apple's public keys
-      // For now, we decode and validate the payload structure
+      const { payload } = await verifyAppleJws(jwsString, this.now(), this.rootCertDer);
 
       const transaction: DecodedTransaction = {
         transactionId: payload.transactionId,
@@ -83,7 +84,7 @@ export class AppleIAP {
 
       return transaction;
     } catch (error) {
-      console.error('Failed to decode JWS:', error);
+      console.error('Failed to verify JWS:', error instanceof Error ? error.message : error);
       return null;
     }
   }
@@ -92,6 +93,12 @@ export class AppleIAP {
    * Verify a signed transaction and return subscription status
    */
   async verifyTransaction(signedTransaction: string): Promise<AppleVerificationResult> {
+    const invalid = (error: string): AppleVerificationResult => ({
+      isValid: false,
+      error,
+      isTrialPeriod: false,
+      status: 'unknown',
+    });
     try {
       const transaction = await this.decodeJWS(signedTransaction);
 
@@ -114,10 +121,32 @@ export class AppleIAP {
         };
       }
 
-      // Accept both Production and Sandbox environments
-      // Apple App Review always tests in Sandbox, so we must accept both
-      if (transaction.environment !== 'Production' && transaction.environment !== 'Sandbox') {
-        console.warn(`Unexpected transaction environment: ${transaction.environment}`);
+      // Production only, unless Sandbox is explicitly enabled by configuration
+      if (
+        transaction.environment !== 'Production' &&
+        !(this.allowSandbox && transaction.environment === 'Sandbox')
+      ) {
+        return invalid(`Unsupported transaction environment: ${transaction.environment}`);
+      }
+
+      // Sanity-check the signed fields
+      const isId = (v: unknown) => typeof v === 'string' && v.length > 0 && v.length <= 64;
+      const now = this.now();
+      if (
+        !isId(transaction.transactionId) ||
+        !isId(transaction.originalTransactionId) ||
+        !(Object.values(PRODUCT_IDS) as string[]).includes(transaction.productId) ||
+        transaction.type !== 'Auto-Renewable Subscription' ||
+        typeof transaction.expiresDate !== 'number' ||
+        typeof transaction.purchaseDate !== 'number' ||
+        !Number.isFinite(transaction.expiresDate) ||
+        !Number.isFinite(transaction.purchaseDate) ||
+        transaction.purchaseDate > now + 5 * 60 * 1000 ||
+        transaction.expiresDate <= transaction.purchaseDate ||
+        transaction.expiresDate - transaction.purchaseDate > MAX_TERM_MS ||
+        transaction.signedDate < now - MAX_SIGNED_AGE_MS
+      ) {
+        return invalid('Invalid transaction fields');
       }
 
       // Determine if this is a trial period
@@ -125,7 +154,6 @@ export class AppleIAP {
       const isTrialPeriod = transaction.offerType === 1;
 
       // Determine subscription status
-      const now = Date.now();
       let status: AppleVerificationResult['status'] = 'unknown';
 
       if (transaction.expiresDate > now) {
@@ -200,23 +228,6 @@ export class AppleIAP {
     }
     // imghost.pro.monthly / imghost.pro.yearly (legacy → Starter 10 GB)
     return 'pro';
-  }
-
-  /**
-   * Base64 URL decode (handles URL-safe base64)
-   */
-  private base64UrlDecode(str: string): string {
-    // Replace URL-safe characters
-    let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
-
-    // Add padding if needed
-    const padding = base64.length % 4;
-    if (padding) {
-      base64 += '='.repeat(4 - padding);
-    }
-
-    // Decode
-    return atob(base64);
   }
 }
 
