@@ -438,3 +438,14 @@
 "settings.link_format.unit.px" = "px";
 "settings.link_format.hint.width" = "画像と動画のリンクに適用されます。指定しない場合は空欄にしてください。";
 "settings.export.mac.button.save_finder" = "Finderに保存";
+
+/* API key */
+"settings.api_key.title" = "APIキー";
+"settings.api_key.subtitle" = "Obsidianプラグインとスクリプト用";
+"settings.api_key.explanation" = "このキーをObsidian用のimghostプラグインに貼り付けるか、スクリプトで使用してください。キーを持っている人は誰でも、あなたのアカウントへのアップロード、画像の閲覧と削除ができます。";
+"settings.api_key.copy" = "キーをコピー";
+"settings.api_key.copied" = "コピーしました";
+"settings.api_key.close" = "閉じる";
+"settings.api_key.reset" = "キーをリセット";
+"settings.api_key.reset.title" = "APIキーをリセットしますか?";
+"settings.api_key.reset.message" = "現在のキーはすぐに使えなくなります。使用している場所すべてに新しいキーを貼り付けてください。";

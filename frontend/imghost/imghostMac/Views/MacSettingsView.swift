@@ -14,6 +14,7 @@ struct MacSettingsView: View {
     @State private var confirmBeforeUpload: Bool
     @State private var showExportView = false
     @State private var showPaywall = false
+    @State private var showAPIKey = false
 
     // Export state
     @State private var exportState: MacExportState = .idle
@@ -503,6 +504,24 @@ struct MacSettingsView: View {
                 .overlay(Rectangle().stroke(subscriptionState.isFree ? Color.brutalBorder.opacity(0.5) : Color.brutalBorder, lineWidth: 1))
             }
             .buttonStyle(.plain)
+
+            Button(action: { showAPIKey = true }) {
+                HStack(spacing: 8) {
+                    Image(systemName: "key")
+                        .font(.system(size: 12))
+                    Text("settings.api_key.title")
+                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                        .tracking(1)
+                }
+                .foregroundStyle(Color.white)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .overlay(Rectangle().stroke(Color.brutalBorder, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+            .sheet(isPresented: $showAPIKey) {
+                APIKeyView().frame(width: 460, height: 300)
+            }
         }
     }
 

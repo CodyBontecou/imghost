@@ -329,3 +329,21 @@
 "tab.media" = "Media";
 "tab.upload" = "Carica";
 "tab.settings" = "Impostazioni";
+
+/* API key */
+"settings.api_key.title" = "Chiave API";
+"settings.api_key.subtitle" = "Per il plugin di Obsidian e gli script";
+"settings.api_key.explanation" = "Incolla questa chiave nel plugin imghost per Obsidian o usala nei tuoi script. Chi la possiede può caricare file nel tuo account, vedere le tue immagini ed eliminarle.";
+"settings.api_key.copy" = "Copia chiave";
+"settings.api_key.copied" = "Copiata";
+"settings.api_key.close" = "Chiudi";
+"settings.api_key.reset" = "Reimposta chiave";
+"settings.api_key.reset.title" = "Reimpostare la chiave API?";
+"settings.api_key.reset.message" = "La chiave attuale smetterà subito di funzionare. Dovrai incollare quella nuova ovunque la usi.";
+
+/* Shortcuts */
+"intent.upload.title" = "Carica su imghost";
+"intent.upload.description" = "Carica immagini o video e restituisce i link, nel formato scelto nelle impostazioni di imghost.";
+"intent.upload.files" = "File";
+"intent.upload.summary ${files}" = "Carica ${files} su imghost";
+"intent.upload.error.signed_out" = "Apri prima imghost e accedi.";

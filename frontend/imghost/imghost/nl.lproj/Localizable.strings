@@ -329,3 +329,21 @@
 "tab.media" = "Media";
 "tab.upload" = "Upload";
 "tab.settings" = "Instellingen";
+
+/* API key */
+"settings.api_key.title" = "API-sleutel";
+"settings.api_key.subtitle" = "Voor de Obsidian-plug-in en scripts";
+"settings.api_key.explanation" = "Plak deze sleutel in de imghost-plug-in voor Obsidian of gebruik hem in je eigen scripts. Wie hem heeft, kan naar je account uploaden, je afbeeldingen bekijken en ze verwijderen.";
+"settings.api_key.copy" = "Sleutel kopiëren";
+"settings.api_key.copied" = "Gekopieerd";
+"settings.api_key.close" = "Sluiten";
+"settings.api_key.reset" = "Sleutel resetten";
+"settings.api_key.reset.title" = "API-sleutel resetten?";
+"settings.api_key.reset.message" = "De huidige sleutel werkt dan meteen niet meer. Plak de nieuwe overal waar je hem gebruikt.";
+
+/* Shortcuts */
+"intent.upload.title" = "Uploaden naar imghost";
+"intent.upload.description" = "Uploadt afbeeldingen of video's en geeft de links terug, in de linkindeling uit de imghost-instellingen.";
+"intent.upload.files" = "Bestanden";
+"intent.upload.summary ${files}" = "${files} uploaden naar imghost";
+"intent.upload.error.signed_out" = "Open eerst imghost en log in.";

@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E20000000000000000000021 /* UploadIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000020 /* UploadIntent.swift */; };
+		E20000000000000000000012 /* APIKeyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000010 /* APIKeyView.swift */; };
+		E20000000000000000000011 /* APIKeyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000010 /* APIKeyView.swift */; };
 		014DDAF95CBE5186F51C57D1 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 90C6DAAD95E021F4C49FFC61 /* Localizable.strings */; };
 		019644CBCB0D5D1819D9D5AE /* MacUploadQualityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2176F70E7A81BD20B52041F1 /* MacUploadQualityService.swift */; };
 		0537A006BB7933FD04D2154D /* MacUploadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14F2AC8D68F29B962385ECC7 /* MacUploadView.swift */; };
@@ -184,6 +187,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		E20000000000000000000020 /* UploadIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UploadIntent.swift; path = imghost/Intents/UploadIntent.swift; sourceTree = SOURCE_ROOT; };
+		E20000000000000000000010 /* APIKeyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = APIKeyView.swift; path = Shared/Views/APIKeyView.swift; sourceTree = SOURCE_ROOT; };
 		0809D2F576A4B26F39DAD8A8 /* nl */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		08D21B78F5D1767B6C0EE441 /* nl */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		0999511660DD5E6D463F7DF8 /* MacSettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacSettingsView.swift; sourceTree = "<group>"; };
@@ -491,6 +496,7 @@
 				A1000003000 /* SettingsView.swift */,
 				A1000004000 /* HistoryView.swift */,
 				A1000005000 /* UploadDetailView.swift */,
+				E20000000000000000000020 /* UploadIntent.swift */,
 				G1000001000 /* UploadView.swift */,
 				A10000B2000 /* Auth */,
 				B10000B3000 /* Onboarding */,
@@ -608,6 +614,7 @@
 			children = (
 				F1000001000 /* PaywallView.swift */,
 				F1000002000 /* SubscriptionStatusView.swift */,
+				E20000000000000000000010 /* APIKeyView.swift */,
 			);
 			path = Subscription;
 			sourceTree = "<group>";
@@ -815,6 +822,7 @@
 				7997CF8DB66E8AAC9D130E62 /* MacUploadDetailView.swift in Sources */,
 				0537A006BB7933FD04D2154D /* MacUploadView.swift in Sources */,
 				D89459C2B9F6ABDCAAF4B363 /* MacPaywallView.swift in Sources */,
+				E20000000000000000000012 /* APIKeyView.swift in Sources */,
 				43914DD3B17086E1C30E04FA /* Config.swift in Sources */,
 				667627C0313DE4C6E0C74C08 /* AuthResponse.swift in Sources */,
 				C95B117BE6A4469825D58FBE /* AuthState.swift in Sources */,
@@ -871,6 +879,7 @@
 				A1000003001 /* SettingsView.swift in Sources */,
 				A1000004001 /* HistoryView.swift in Sources */,
 				A1000005001 /* UploadDetailView.swift in Sources */,
+				E20000000000000000000021 /* UploadIntent.swift in Sources */,
 				G1000001001 /* UploadView.swift in Sources */,
 				DC000001001 /* DiscordBanner.swift in Sources */,
 				AD000001001 /* AdManager.swift in Sources */,
@@ -904,6 +913,7 @@
 				E1000003001 /* StoreKitManager.swift in Sources */,
 				F1000001001 /* PaywallView.swift in Sources */,
 				F1000002001 /* SubscriptionStatusView.swift in Sources */,
+				E20000000000000000000011 /* APIKeyView.swift in Sources */,
 				J1000001001 /* UploadQualityService.swift in Sources */,
 				FB000001001 /* FeedbackHelper.swift in Sources */,
 				RR000001001 /* ReviewRequestService.swift in Sources */,

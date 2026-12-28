@@ -436,3 +436,14 @@
 "settings.link_format.unit.px" = "px";
 "settings.link_format.hint.width" = "이미지 및 동영상 링크에 적용됩니다. 지정하지 않으려면 비워 두세요.";
 "settings.export.mac.button.save_finder" = "Finder에 저장";
+
+/* API key */
+"settings.api_key.title" = "API 키";
+"settings.api_key.subtitle" = "Obsidian 플러그인 및 스크립트용";
+"settings.api_key.explanation" = "이 키를 Obsidian용 imghost 플러그인에 붙여넣거나 스크립트에서 사용하세요. 키를 가진 사람은 누구나 내 계정에 업로드하고 이미지를 보고 삭제할 수 있습니다.";
+"settings.api_key.copy" = "키 복사";
+"settings.api_key.copied" = "복사됨";
+"settings.api_key.close" = "닫기";
+"settings.api_key.reset" = "키 재설정";
+"settings.api_key.reset.title" = "API 키를 재설정할까요?";
+"settings.api_key.reset.message" = "현재 키는 즉시 작동을 멈춥니다. 사용 중인 모든 곳에 새 키를 붙여넣어야 합니다.";

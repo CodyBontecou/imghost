@@ -438,3 +438,14 @@
 "settings.link_format.unit.px" = "px";
 "settings.link_format.hint.width" = "Se aplica a los enlaces de imagen y vídeo. Déjalo en blanco para no fijar ningún ancho.";
 "settings.export.mac.button.save_finder" = "Guardar en el Finder";
+
+/* API key */
+"settings.api_key.title" = "Clave de API";
+"settings.api_key.subtitle" = "Para el plugin de Obsidian y scripts";
+"settings.api_key.explanation" = "Pega esta clave en el plugin de imghost para Obsidian o úsala en tus scripts. Quien la tenga puede subir archivos a tu cuenta, ver tus imágenes y eliminarlas.";
+"settings.api_key.copy" = "Copiar clave";
+"settings.api_key.copied" = "Copiada";
+"settings.api_key.close" = "Cerrar";
+"settings.api_key.reset" = "Restablecer clave";
+"settings.api_key.reset.title" = "¿Restablecer la clave de API?";
+"settings.api_key.reset.message" = "La clave actual dejará de funcionar de inmediato. Tendrás que pegar la nueva donde la uses.";

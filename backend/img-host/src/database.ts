@@ -389,6 +389,13 @@ export class Database {
     return (usage.total_bytes_used + additionalBytes) <= user.storage_limit_bytes;
   }
 
+  /** Replace a user's API key. The old key stops working immediately. */
+  async rotateApiToken(userId: string): Promise<string> {
+    const apiToken = crypto.randomUUID();
+    await this.db.prepare('UPDATE users SET api_token = ? WHERE id = ?').bind(apiToken, userId).run();
+    return apiToken;
+  }
+
   // Subscription operations
   async createSubscription(
     userId: string,

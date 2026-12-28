@@ -329,3 +329,21 @@
 "tab.media" = "Médias";
 "tab.upload" = "Envoyer";
 "tab.settings" = "Réglages";
+
+/* API key */
+"settings.api_key.title" = "Clé API";
+"settings.api_key.subtitle" = "Pour le plugin Obsidian et les scripts";
+"settings.api_key.explanation" = "Collez cette clé dans le plugin imghost pour Obsidian ou utilisez-la dans vos scripts. Toute personne qui la possède peut envoyer des fichiers sur votre compte, voir vos images et les supprimer.";
+"settings.api_key.copy" = "Copier la clé";
+"settings.api_key.copied" = "Copiée";
+"settings.api_key.close" = "Fermer";
+"settings.api_key.reset" = "Réinitialiser la clé";
+"settings.api_key.reset.title" = "Réinitialiser la clé API ?";
+"settings.api_key.reset.message" = "La clé actuelle cessera aussitôt de fonctionner. Vous devrez coller la nouvelle partout où vous l’utilisez.";
+
+/* Shortcuts */
+"intent.upload.title" = "Envoyer sur imghost";
+"intent.upload.description" = "Envoie des images ou des vidéos et renvoie leurs liens, au format choisi dans les réglages d’imghost.";
+"intent.upload.files" = "Fichiers";
+"intent.upload.summary ${files}" = "Envoyer ${files} sur imghost";
+"intent.upload.error.signed_out" = "Ouvrez d’abord imghost et connectez-vous.";

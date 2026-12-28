@@ -23,6 +23,7 @@ struct SettingsView: View {
 
     // Paywall state
     @State private var showPaywall = false
+    @State private var showAPIKey = false
 
     // Export state
     @State private var showingExportSheet = false
@@ -418,6 +419,18 @@ struct SettingsView: View {
                                     .frame(height: 1)
 
                                 BrutalRow(
+                                    title: String(localized: "settings.api_key.title"),
+                                    subtitle: String(localized: "settings.api_key.subtitle"),
+                                    showChevron: true
+                                ) {
+                                    showAPIKey = true
+                                }
+
+                                Rectangle()
+                                    .fill(Color.brutalBorder)
+                                    .frame(height: 1)
+
+                                BrutalRow(
                                     title: String(localized: "settings.action.delete_account.title"),
                                     subtitle: String(localized: "settings.action.delete_account.subtitle"),
                                     destructive: true
@@ -629,6 +642,7 @@ struct SettingsView: View {
                 showingExportSheet = true
             }
         }
+        .sheet(isPresented: $showAPIKey) { APIKeyView() }
         .onChange(of: subscriptionState.hasAccess) { _, hasAccess in
             // Auto-dismiss paywall after successful purchase
             if hasAccess && showPaywall {

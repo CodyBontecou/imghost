@@ -329,3 +329,21 @@
 "tab.media" = "Medios";
 "tab.upload" = "Subir";
 "tab.settings" = "Ajustes";
+
+/* API key */
+"settings.api_key.title" = "Clave de API";
+"settings.api_key.subtitle" = "Para el plugin de Obsidian y scripts";
+"settings.api_key.explanation" = "Pega esta clave en el plugin de imghost para Obsidian o úsala en tus scripts. Quien la tenga puede subir archivos a tu cuenta, ver tus imágenes y eliminarlas.";
+"settings.api_key.copy" = "Copiar clave";
+"settings.api_key.copied" = "Copiada";
+"settings.api_key.close" = "Cerrar";
+"settings.api_key.reset" = "Restablecer clave";
+"settings.api_key.reset.title" = "¿Restablecer la clave de API?";
+"settings.api_key.reset.message" = "La clave actual dejará de funcionar de inmediato. Tendrás que pegar la nueva donde la uses.";
+
+/* Shortcuts */
+"intent.upload.title" = "Subir a imghost";
+"intent.upload.description" = "Sube imágenes o vídeos y devuelve sus enlaces, en el formato elegido en los ajustes de imghost.";
+"intent.upload.files" = "Archivos";
+"intent.upload.summary ${files}" = "Subir ${files} a imghost";
+"intent.upload.error.signed_out" = "Abre imghost e inicia sesión primero.";
