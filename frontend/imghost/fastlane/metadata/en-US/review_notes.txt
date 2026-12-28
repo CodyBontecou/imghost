@@ -4,7 +4,7 @@ Both approved subscriptions, imghost.pro.monthly and imghost.pro.yearly, offer a
 
 No demo account is needed. imghost uses Sign in with Apple, so please sign in with any Apple Account, including a sandbox or test one. A new imghost account is created automatically the first time.
 
-On iOS, complete onboarding, then tap Sign in with Apple. Unsubscribed users see the paywall. The View Pro Plans button on the sign-in screen also previews the plans; sign in before completing a purchase.
+On iOS, complete onboarding, then tap Sign in with Apple. Unsubscribed users with no uploads see the paywall, where they can also sign out or delete their account. Unsubscribed users who already have uploads can still open their library and Settings; uploading shows the paywall. The View Pro Plans button on the sign-in screen also previews the plans; sign in before completing a purchase.
 
 On macOS, complete onboarding and choose View plans without account to reach the paywall, or use Sign in with Apple. No email address or sign-in is needed to view or buy a subscription on macOS.
 

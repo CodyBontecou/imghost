@@ -1,5 +1,9 @@
+• Share pictures straight from Safari: touch and hold a picture, tap Share, then choose imghost.
+• Videos now play right in the app on iPhone and iPad.
+• No active plan? You can still see, copy, and delete the images you already uploaded.
+• You can delete your account from the subscription screen.
+• The subscription screen and more of the app are now translated in all nine languages.
 • Simpler sign-in: imghost now uses Sign in with Apple only. No password to remember.
 • See your images on the web too: use Sign in with Apple at imghost.isolated.tech.
-• Fixed a few missing translations.
-• Your images now load right after you sign in, and the app opens faster.
+• Your images load right after you sign in, and the app opens faster.
 • On iPhone, your media is now listed in the right date order.
