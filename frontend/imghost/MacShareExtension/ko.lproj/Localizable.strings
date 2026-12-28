@@ -80,3 +80,8 @@
 "error.delete_failed.recovery" = "이미지가 이미 삭제되었거나 토큰에 삭제 권한이 없을 수 있습니다.";
 "error.email_not_verified.recovery" = "imghost 앱을 열고 이메일 주소를 인증하여 업로드를 활성화해 주세요.";
 "error.subscription_required.recovery" = "imghost Pro에 구독하여 업로드와 저장소를 잠금 해제하세요.";
+
+// MARK: - Strings that had only shipped in English
+"share.error.description.free_tier_file_size" = "파일이 무료 요금제의 크기 한도를 초과합니다.";
+"share.error.description.free_tier_storage_full" = "무료 저장 공간이 가득 찼습니다. 계속 업로드하려면 업그레이드하세요.";
+"share.error.description.free_tier_daily_limit" = "일일 업로드 한도에 도달했습니다. 업그레이드하면 무제한으로 업로드할 수 있습니다.";

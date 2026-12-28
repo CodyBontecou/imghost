@@ -33,7 +33,7 @@
 
 // MARK: - Auth — Login
 "auth.login.error.unexpected" = "예상치 못한 오류가 발생했습니다.";
-"auth.login.error.apple_failed" = "Apple 로그인 실패: %@";
+"auth.login.error.apple_failed" = "Apple 로그인 실패.";
 "auth.login.error.apple_failed_detailed" = "Apple 로그인 실패: %@";
 
 // MARK: - Onboarding
@@ -421,3 +421,18 @@
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7일 무료 체험 후 %@, 결제: %@. 요금이 청구되지 않으려면 체험 종료 최소 24시간 전에 취소하세요.";
 "paywall.legal.subscription_notice" = "현재 기간 종료 최소 24시간 전에 취소하지 않으면 구독이 자동 갱신됩니다. App Store 계정 설정에서 관리하거나 취소할 수 있습니다.";
+
+// MARK: - Strings that had only shipped in English
+"media.banner.upload_success_singular_ttl" = "파일 %d개 업로드됨 — 7일 후 만료";
+"media.banner.upload_success_plural_ttl" = "파일 %d개 업로드됨 — 7일 후 만료";
+"upload.drop_zone.hint" = "이미지, 동영상, 파일(최대 500MB)";
+"free.tier.export_blocked" = "내보내기는 Pro 기능입니다.";
+"detail.expires_in_days" = "%d일 후 만료";
+"detail.expires_today" = "오늘 만료";
+"detail.permanent" = "영구";
+"settings.badge.free" = "무료";
+"settings.link_format.label.width" = "기본 너비";
+"settings.link_format.placeholder.width" = "예: 600";
+"settings.link_format.unit.px" = "px";
+"settings.link_format.hint.width" = "이미지 및 동영상 링크에 적용됩니다. 지정하지 않으려면 비워 두세요.";
+"settings.export.mac.button.save_finder" = "Finder에 저장";

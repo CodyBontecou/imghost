@@ -80,3 +80,8 @@
 "error.delete_failed.recovery" = "图片可能已被删除，或你的令牌没有删除权限。";
 "error.email_not_verified.recovery" = "打开 imghost 应用验证你的邮箱地址以启用上传。";
 "error.subscription_required.recovery" = "订阅 imghost Pro 以解锁上传和存储功能。";
+
+// MARK: - Strings that had only shipped in English
+"share.error.description.free_tier_file_size" = "文件超出免费版的大小上限。";
+"share.error.description.free_tier_storage_full" = "免费存储空间已满。升级后即可继续上传。";
+"share.error.description.free_tier_daily_limit" = "已达到每日上传上限。升级后可无限上传。";

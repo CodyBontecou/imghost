@@ -33,7 +33,7 @@
 
 // MARK: - Auth — Login
 "auth.login.error.unexpected" = "Ocurrió un error inesperado.";
-"auth.login.error.apple_failed" = "Inicio de sesión con Apple fallido: %@";
+"auth.login.error.apple_failed" = "Inicio de sesión con Apple fallido.";
 "auth.login.error.apple_failed_detailed" = "Inicio de sesión con Apple fallido: %@";
 
 // MARK: - Onboarding
@@ -423,3 +423,18 @@
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7 días gratis, luego %@, facturación: %@. Cancela al menos 24 horas antes de que termine la prueba para evitar el cobro.";
 "paywall.legal.subscription_notice" = "Las suscripciones se renuevan automáticamente salvo que canceles al menos 24 horas antes de finalizar el período actual. Gestiona o cancela en los ajustes de tu cuenta de App Store.";
+
+// MARK: - Strings that had only shipped in English
+"media.banner.upload_success_singular_ttl" = "%d archivo subido: caduca en 7 días";
+"media.banner.upload_success_plural_ttl" = "%d archivos subidos: caducan en 7 días";
+"upload.drop_zone.hint" = "Imágenes, vídeos y archivos de hasta 500 MB";
+"free.tier.export_blocked" = "La exportación es una función Pro.";
+"detail.expires_in_days" = "Caduca en %d días";
+"detail.expires_today" = "Caduca hoy";
+"detail.permanent" = "Permanente";
+"settings.badge.free" = "GRATIS";
+"settings.link_format.label.width" = "ANCHO PREDETERMINADO";
+"settings.link_format.placeholder.width" = "p. ej. 600";
+"settings.link_format.unit.px" = "px";
+"settings.link_format.hint.width" = "Se aplica a los enlaces de imagen y vídeo. Déjalo en blanco para no fijar ningún ancho.";
+"settings.export.mac.button.save_finder" = "Guardar en el Finder";

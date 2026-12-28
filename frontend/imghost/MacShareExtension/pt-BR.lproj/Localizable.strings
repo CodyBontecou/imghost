@@ -80,3 +80,8 @@
 "error.delete_failed.recovery" = "A imagem pode já ter sido excluída.";
 "error.email_not_verified.recovery" = "Verifique seu e-mail no app imghost.";
 "error.subscription_required.recovery" = "Assine o imghost Pro.";
+
+// MARK: - Strings that had only shipped in English
+"share.error.description.free_tier_file_size" = "O arquivo excede o limite de tamanho do plano gratuito.";
+"share.error.description.free_tier_storage_full" = "O armazenamento gratuito está cheio. Faça upgrade para continuar enviando.";
+"share.error.description.free_tier_daily_limit" = "Limite diário de envios atingido. Faça upgrade para envios ilimitados.";

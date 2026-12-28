@@ -280,3 +280,47 @@
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7 jours gratuits, puis %@, facturation : %@. Annulez au moins 24 heures avant la fin de l’essai pour éviter la facturation.";
 "paywall.legal.subscription_notice" = "Les abonnements se renouvellent automatiquement sauf annulation au moins 24 heures avant la fin de la période en cours. Gérez ou annulez dans les réglages de votre compte App Store.";
+
+// MARK: - Strings that had only shipped in English
+"onboarding.page5.title" = "CHOISISSEZ\nVOTRE OFFRE";
+"onboarding.page5.subtitle" = "";
+"settings.link_format.var.width" = "{width}";
+"settings.link_format.label.width" = "LARGEUR PAR DÉFAUT";
+"settings.link_format.placeholder.width" = "p. ex. 600";
+"settings.link_format.unit.px" = "px";
+"settings.link_format.hint.width" = "S’applique aux liens d’images et de vidéos. Laissez vide pour ne définir aucune largeur.";
+"settings.action.export.subtitle_free" = "Fonction Pro : passez à une offre payante pour exporter";
+"settings.custom_format.var.width" = "{width}";
+"settings.custom_format.var.width.desc" = "- Largeur par défaut (px), si définie";
+"paywall.section.comparison" = "GRATUIT VS PRO";
+"paywall.comparison.row.storage" = "Stockage";
+"paywall.comparison.row.file_size" = "Taille max. par fichier";
+"paywall.comparison.row.link_ttl" = "Durée des liens";
+"paywall.comparison.row.export" = "Export ZIP";
+"paywall.comparison.row.transforms" = "Transformation d’images";
+"paywall.comparison.pro.link_ttl" = "Permanent";
+"paywall.button.subscribe" = "S’abonner";
+"paywall.tier.starter.name" = "STARTER";
+"paywall.tier.pro.name" = "PRO";
+"paywall.tier.ultimate.name" = "ULTIMATE";
+"paywall.billing.monthly" = "Mensuel";
+"paywall.billing.yearly" = "Annuel";
+"subscription.badge.free" = "GRATUIT";
+"subscription.free.limits" = "1 Go de stockage · liens permanents";
+"subscription.free.upgrade_hint" = "Passez à une offre supérieure pour plus de stockage : de 10 Go à 1 To.";
+"upload.free_tier.ttl_notice" = "Ce fichier sera supprimé automatiquement dans 7 jours.";
+"detail.expires_in_days" = "Expire dans %d jours";
+"detail.expires_today" = "Expire aujourd’hui";
+"detail.permanent" = "Permanent";
+"error.free_tier_file_size.description" = "Le fichier est trop volumineux pour l’offre gratuite (limite de 50 Mo).";
+"error.free_tier_storage_full.description" = "Votre stockage gratuit (1 Go) est plein.";
+"error.free_tier_daily_limit.description" = "L’offre gratuite est limitée à 20 envois par jour.";
+"error.free_tier.upgrade_recovery" = "Passez à une offre supérieure pour plus de stockage : Starter (10 Go), Pro (100 Go) ou Ultimate (1 To).";
+"settings.feedback.discord.title" = "Rejoignez notre Discord";
+"settings.feedback.discord.subtitle" = "Discutez avec nous sur Discord";
+"discord.banner.title" = "Rejoignez la communauté";
+"discord.banner.subtitle" = "Discutez avec nous sur Discord";
+"discord.banner.button.join" = "Rejoindre";
+"discord.banner.accessibility_label" = "Rejoignez la communauté Discord.";
+"discord.banner.button.join.accessibility_label" = "Rejoignez la communauté Discord.";
+"discord.banner.button.dismiss.accessibility_label" = "Masquer la bannière Discord.";

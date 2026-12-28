@@ -280,3 +280,47 @@
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7日間無料。その後は%@、請求：%@。課金を避けるには、無料体験終了の24時間前までに解約してください。";
 "paywall.legal.subscription_notice" = "現在の期間が終了する24時間前までに解約しない限り、サブスクリプションは自動更新されます。App Storeのアカウント設定で管理・解約できます。";
+
+// MARK: - Strings that had only shipped in English
+"onboarding.page5.title" = "プランを\n選択";
+"onboarding.page5.subtitle" = "";
+"settings.link_format.var.width" = "{width}";
+"settings.link_format.label.width" = "デフォルトの幅";
+"settings.link_format.placeholder.width" = "例: 600";
+"settings.link_format.unit.px" = "px";
+"settings.link_format.hint.width" = "画像と動画のリンクに適用されます。指定しない場合は空欄にしてください。";
+"settings.action.export.subtitle_free" = "Pro機能です。エクスポートするにはアップグレードしてください";
+"settings.custom_format.var.width" = "{width}";
+"settings.custom_format.var.width.desc" = "- デフォルトの幅（px、設定時のみ）";
+"paywall.section.comparison" = "無料とProの比較";
+"paywall.comparison.row.storage" = "ストレージ";
+"paywall.comparison.row.file_size" = "最大ファイルサイズ";
+"paywall.comparison.row.link_ttl" = "リンクの有効期間";
+"paywall.comparison.row.export" = "ZIPエクスポート";
+"paywall.comparison.row.transforms" = "画像の変換";
+"paywall.comparison.pro.link_ttl" = "無期限";
+"paywall.button.subscribe" = "登録する";
+"paywall.tier.starter.name" = "STARTER";
+"paywall.tier.pro.name" = "PRO";
+"paywall.tier.ultimate.name" = "ULTIMATE";
+"paywall.billing.monthly" = "月額";
+"paywall.billing.yearly" = "年額";
+"subscription.badge.free" = "無料";
+"subscription.free.limits" = "ストレージ1 GB · 無期限リンク";
+"subscription.free.upgrade_hint" = "アップグレードでストレージを追加（10 GB〜1 TB）。";
+"upload.free_tier.ttl_notice" = "このファイルは7日後に自動的に削除されます。";
+"detail.expires_in_days" = "あと%d日で期限切れ";
+"detail.expires_today" = "今日で期限切れ";
+"detail.permanent" = "無期限";
+"error.free_tier_file_size.description" = "ファイルが無料プランの上限（50 MB）を超えています。";
+"error.free_tier_storage_full.description" = "無料ストレージ（1 GB）がいっぱいです。";
+"error.free_tier_daily_limit.description" = "無料プランのアップロードは1日20件までです。";
+"error.free_tier.upgrade_recovery" = "アップグレードでストレージを追加できます：Starter（10 GB）、Pro（100 GB）、Ultimate（1 TB）。";
+"settings.feedback.discord.title" = "Discordに参加";
+"settings.feedback.discord.subtitle" = "Discordで気軽に話しましょう";
+"discord.banner.title" = "コミュニティに参加";
+"discord.banner.subtitle" = "Discordで気軽に話しましょう";
+"discord.banner.button.join" = "参加";
+"discord.banner.accessibility_label" = "Discordコミュニティに参加。";
+"discord.banner.button.join.accessibility_label" = "Discordコミュニティに参加。";
+"discord.banner.button.dismiss.accessibility_label" = "Discordのバナーを閉じる。";

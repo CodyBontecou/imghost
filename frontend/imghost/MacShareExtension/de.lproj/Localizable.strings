@@ -80,3 +80,8 @@
 "error.delete_failed.recovery" = "Das Bild wurde möglicherweise bereits gelöscht, oder dein Token hat keine Löschberechtigung.";
 "error.email_not_verified.recovery" = "Öffne die imghost-App und bestätige deine E-Mail-Adresse, um Uploads zu aktivieren.";
 "error.subscription_required.recovery" = "Abonniere imghost Pro, um Uploads und Speicher freizuschalten.";
+
+// MARK: - Strings that had only shipped in English
+"share.error.description.free_tier_file_size" = "Die Datei überschreitet das Größenlimit des kostenlosen Tarifs.";
+"share.error.description.free_tier_storage_full" = "Der kostenlose Speicher ist voll. Führe ein Upgrade durch, um weiter hochzuladen.";
+"share.error.description.free_tier_daily_limit" = "Tägliches Upload-Limit erreicht. Upgrade für unbegrenzte Uploads.";
