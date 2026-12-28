@@ -89,4 +89,21 @@ describe('Apple sign-in account linking', () => {
       expect(writes.some((w) => w.includes('apple_user_id'))).toBe(true);
     }
   });
+
+  it('accepts a website sign-in, which sends only the token', async () => {
+    const verify = vi.spyOn(AppleAuth, 'verifyIdentityToken').mockResolvedValue({ sub: 'apple-1' } as any);
+    const { env } = createEnv([{ ...victim, apple_user_id: 'apple-1' }]);
+    const res = await handleAppleSignIn(post({ identity_token: 't' }), env);
+    expect(res.status).toBe(200);
+    expect((await res.json() as any).user_id).toBe('u1');
+    expect(verify.mock.calls[0][1]).toEqual(
+      ['com.codybontecou.imghost', 'com.codybontecou.imghost.mac', 'com.codybontecou.imghost.web']);
+  });
+
+  it('rejects a user identifier that does not match the token', async () => {
+    vi.spyOn(AppleAuth, 'verifyIdentityToken').mockResolvedValue({ sub: 'apple-1' } as any);
+    const { env } = createEnv([{ ...victim, apple_user_id: 'apple-1' }]);
+    const res = await handleAppleSignIn(post({ identity_token: 't', user_identifier: 'apple-2' }), env);
+    expect(res.status).toBe(401);
+  });
 });
