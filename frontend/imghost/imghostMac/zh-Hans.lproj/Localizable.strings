@@ -126,6 +126,7 @@
 "settings.section.storage" = "存储空间";
 "settings.storage.separator" = "/";
 "settings.storage.percent_format" = "%.2f%%";
+"free_plan.remaining" = "剩余 %d 次免费上传(共 %d 次)";
 "settings.subscription.button.upgrade" = "升级到 Pro";
 "settings.subscription.button.subscribe" = "订阅 Pro";
 "settings.section.upload" = "上传";

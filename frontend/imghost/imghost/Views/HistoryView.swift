@@ -105,8 +105,10 @@ struct HistoryView: View {
 
         Task {
             // Try to delete from server
+            var deletedFromServer = false
             do {
                 try await UploadService.shared.delete(record: record)
+                deletedFromServer = true
             } catch {
                 // Continue with local deletion even if server delete fails
                 print("Server delete failed: \(error)")
@@ -118,6 +120,7 @@ struct HistoryView: View {
                 await MainActor.run {
                     records.removeAll { $0.id == record.id }
                     deletingIds.remove(record.id)
+                    if deletedFromServer { SubscriptionState.shared.noteDeleted() }
                 }
             } catch {
                 await MainActor.run {

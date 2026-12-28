@@ -123,6 +123,7 @@
 "settings.section.storage" = "저장소";
 "settings.storage.separator" = "/";
 "settings.storage.percent_format" = "%.2f%%";
+"free_plan.remaining" = "무료 업로드 %d개 남음(총 %d개)";
 "settings.subscription.button.upgrade" = "Pro로 업그레이드";
 "settings.subscription.button.subscribe" = "Pro 구독하기";
 "settings.section.upload" = "업로드";
@@ -306,7 +307,6 @@
 "paywall.billing.monthly" = "월간";
 "paywall.billing.yearly" = "연간";
 "subscription.badge.free" = "무료";
-"subscription.free.limits" = "저장 공간 1GB · 영구 링크";
 "subscription.free.upgrade_hint" = "업그레이드하고 저장 공간을 늘리세요(10GB~1TB).";
 "upload.free_tier.ttl_notice" = "이 파일은 7일 후 자동으로 삭제됩니다.";
 "detail.expires_in_days" = "%d일 후 만료";

@@ -131,6 +131,7 @@
 "settings.section.storage" = "存储空间";
 "settings.storage.separator" = "/";
 "settings.storage.percent_format" = "%.2f%%";
+"free_plan.remaining" = "剩余 %d 次免费上传(共 %d 次)";
 "settings.subscription.button.upgrade" = "升级到 Pro";
 "settings.subscription.button.subscribe" = "订阅 Pro";
 "settings.section.upload" = "上传";
@@ -314,7 +315,6 @@
 "paywall.billing.monthly" = "按月";
 "paywall.billing.yearly" = "按年";
 "subscription.badge.free" = "免费";
-"subscription.free.limits" = "1 GB 存储空间 · 永久链接";
 "subscription.free.upgrade_hint" = "升级以获得更多存储空间：10 GB 至 1 TB。";
 "upload.free_tier.ttl_notice" = "此文件将在 7 天后自动删除。";
 "detail.expires_in_days" = "%d 天后过期";

@@ -123,6 +123,7 @@
 "settings.section.storage" = "Opslag";
 "settings.storage.separator" = "/";
 "settings.storage.percent_format" = "%.2f%%";
+"free_plan.remaining" = "Nog %d van %d gratis uploads over";
 "settings.subscription.button.upgrade" = "Upgraden naar Pro";
 "settings.subscription.button.subscribe" = "Abonneren op Pro";
 "settings.section.upload" = "Upload";
@@ -306,7 +307,6 @@
 "paywall.billing.monthly" = "Maandelijks";
 "paywall.billing.yearly" = "Jaarlijks";
 "subscription.badge.free" = "GRATIS";
-"subscription.free.limits" = "1 GB opslag · permanente links";
 "subscription.free.upgrade_hint" = "Upgrade voor meer opslag: van 10 GB tot 1 TB.";
 "upload.free_tier.ttl_notice" = "Dit bestand wordt over 7 dagen automatisch verwijderd.";
 "detail.expires_in_days" = "Verloopt over %d dagen";

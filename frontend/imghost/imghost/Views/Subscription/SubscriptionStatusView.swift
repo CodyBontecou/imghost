@@ -135,11 +135,9 @@ struct SubscriptionStatusView: View {
     private var statusInfo: (icon: String, text: String, color: Color)? {
         switch subscriptionState.status {
         case .free:
-            return (
-                icon: "clock.fill",
-                text: String(localized: "subscription.free.limits"),
-                color: .brutalTextSecondary
-            )
+            return subscriptionState.freePlanSummary.map {
+                (icon: "arrow.up.circle", text: $0, color: .brutalTextSecondary)
+            }
 
         case .trialing:
             if let days = subscriptionState.trialDaysRemaining {
