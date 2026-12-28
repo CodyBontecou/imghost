@@ -99,12 +99,6 @@ struct LoginView: View {
                                 )
                             }
 
-                            if let message = authState.sessionStorageMessage {
-                                Text(verbatim: message)
-                                    .font(.callout)
-                                    .foregroundStyle(Color.brutalError)
-                                    .accessibilityIdentifier("auth.sessionStorageError")
-                            }
                             // Error message
                             if let errorMessage = errorMessage {
                                 Text(errorMessage.uppercased())
@@ -197,7 +191,7 @@ struct LoginView: View {
                     email: email.trimmingCharacters(in: .whitespaces),
                     password: password
                 )
-                try await authState.setAuthenticated(response: response)
+                await authState.setAuthenticated(response: response)
             } catch let error as AuthError {
                 await MainActor.run {
                     errorMessage = error.errorDescription
@@ -253,7 +247,7 @@ struct LoginView: View {
         Task {
             do {
                 let response = try await AuthService.shared.signInWithApple(result: result)
-                try await authState.setAuthenticated(response: response)
+                await authState.setAuthenticated(response: response)
             } catch let error as AuthError {
                 await MainActor.run {
                     errorMessage = error.errorDescription

@@ -683,7 +683,7 @@ export class Database {
     return result || null;
   }
 
-  // Atomic rotation: conversion/logout revocation must beat any in-flight refresh.
+  // Atomic rotation: password-reset/logout revocation must beat any in-flight refresh.
   // D1 batch rolls back both statements on error; changes() gates issuance on single-use.
   async rotateRefreshToken(token: string, userId: string, replacement: string, expiresInMs: number): Promise<boolean> {
     const now = Date.now();

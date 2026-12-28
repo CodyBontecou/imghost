@@ -1,9 +1,8 @@
-import { afterEach, beforeAll, beforeEach, describe, expect, it as registerTest, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it as registerTest, vi } from 'vitest';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { Auth } from '../src/auth';
-import { AppleAuth } from '../src/apple-auth';
 import { Database } from '../src/database';
 import worker, { type Env } from '../src/index';
 
@@ -109,7 +108,7 @@ function bodyFixture() {
 }
 type BodyFixture = ReturnType<typeof bodyFixture>;
 function it(name: string, body: (fixture: BodyFixture) => Promise<void>) {
-  // Same 25 individual Vitest registrations/names; only bind their async ownership.
+  // Individual Vitest registrations/names; only bind their async ownership.
   return registerTest(name, context => {
     const fixture = fixtureOwner;
     if (!fixture || fixture.task !== context.task || fixture.phase !== 'active' || !fixture.initialized) {
@@ -209,26 +208,11 @@ class SQLiteD1 {
 
 const NOW = 1800000000000;
 const SOURCE = 'boundary@privaterelay.appleid.com';
-const DESTINATION = 'converted@example.test';
+const DESTINATION = 'changed@example.test';
 const RESET_PASSWORD = 'ResetCredentialPassword123';
-const CONVERSION_PASSWORD = 'ConvertedCredentialPassword456';
 const CODE_A = `${'A'.repeat(43)}=`;
 const GENERIC = { message: 'If an account exists with this email, you will receive password reset instructions.' };
-let pair: CryptoKeyPair;
-let publicKey: any;
 
-function b64url(value: string | Uint8Array) {
-  return (typeof value === 'string' ? btoa(value) : btoa(String.fromCharCode(...value)))
-    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
-}
-async function appleToken(nonce: string) {
-  const input = `${b64url(JSON.stringify({ alg: 'RS256', kid: 'boundary-key' }))}.${b64url(JSON.stringify({
-    iss: 'https://appleid.apple.com', aud: 'com.codybontecou.imghost', sub: 'boundary-apple-owner',
-    iat: NOW / 1000, exp: NOW / 1000 + 600, nonce, email: SOURCE,
-  }))}`;
-  const signature = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', pair.privateKey, new TextEncoder().encode(input));
-  return `${input}.${b64url(new Uint8Array(signature))}`;
-}
 function api(path: string, body: unknown, authenticated = false): Promise<Response> {
   const fixture = ownedFixture();
   if (fixture.phase !== 'active' || !fixture.env) throw new Error('Cannot start a handler during fixture teardown');
@@ -247,32 +231,6 @@ function api(path: string, body: unknown, authenticated = false): Promise<Respon
 function forgot(email = SOURCE) { return api('/auth/forgot-password', { email }); }
 function reset(code = CODE_A) { return api('/auth/reset-password', { token: code, new_password: RESET_PASSWORD }); }
 function refresh() { return api('/auth/refresh', { refresh_token: 'source-refresh' }); }
-type Proof = { challenge_id: string; code: string };
-function complete(proof: Proof) {
-  return api('/auth/email-conversion/complete', { ...proof, new_password: CONVERSION_PASSWORD }, true);
-}
-async function prepareConversion(): Promise<Proof> {
-  const { mails, sensitiveCodes } = bodyFixture();
-  const challenge = await api('/auth/email-conversion/challenge', {}, true);
-  expect(challenge.status).toBe(200);
-  const c = await challenge.json() as { challenge_id: string; nonce: string };
-  const start = await api('/auth/email-conversion/start', { challenge_id: c.challenge_id,
-    destination_email: DESTINATION, identity_token: await appleToken(c.nonce) }, true);
-  expect(start.status).toBe(200);
-  ownedFixture();
-  const text = mails.findLast(mail => mail.subject === 'imghost login email verification code')!.text;
-  const code = text.split('\n\n')[1];
-  sensitiveCodes.add(code);
-  expect(code.length).toBeGreaterThan(40);
-  expect(await start.text()).not.toContain(code);
-  const proof = { challenge_id: c.challenge_id, code };
-  const before = state();
-  expect((await reset(code)).status).toBe(400);
-  expect((await api('/auth/email-conversion/complete', { challenge_id: c.challenge_id,
-    code: CODE_A, new_password: CONVERSION_PASSWORD }, true)).status).toBe(400);
-  expect(state()).toEqual(before); // Independent reset/conversion purposes cannot authorize each other.
-  return proof;
-}
 function checkReadableFixture(fixture: FixtureOwner) {
   const caller = testBodyOwner.getStore();
   if (caller) {
@@ -306,9 +264,7 @@ function preservedData(fixture = ownedFixture()) {
 }
 function state(fixture = ownedFixture()) {
   checkReadableFixture(fixture);
-  return { user: currentUser(fixture), refresh: refreshRows(fixture), data: preservedData(fixture),
-    challenges: fixture.sqlite!.sql.prepare('SELECT * FROM email_conversion_challenges ORDER BY id').all(),
-    events: fixture.sqlite!.sql.prepare('SELECT * FROM email_conversion_events ORDER BY id').all() };
+  return { user: currentUser(fixture), refresh: refreshRows(fixture), data: preservedData(fixture) };
 }
 function assertPreserved(fixture = ownedFixture()) { expect(preservedData(fixture)).toEqual(fixture.baseline); }
 function mailCode() {
@@ -394,42 +350,7 @@ async function assertResetWinner(code = CODE_A) {
   expect(sqlite.sql.prepare('SELECT * FROM refresh_tokens WHERE user_id = ? AND revoked = 0').all(userId)).toEqual([]);
   assertPreserved();
 }
-async function assertConversionWinner(proof: Proof) {
-  const { db, sqlite, userId } = bodyFixture();
-  const response = await complete(proof);
-  expect(response.status).toBe(200);
-  expect(await response.json()).toMatchObject({ user_id: userId, email: DESTINATION,
-    apple_access_retained: true, email_verified: true, notification_pending: false });
-  expect(currentUser()).toMatchObject({ email: DESTINATION, password_reset_token: null, password_reset_token_expires: null });
-  expect(await ownedAuth().verifyPassword(CONVERSION_PASSWORD, String(currentUser().password_hash))).toBe(true);
-  expect(await db.getRefreshToken('source-refresh')).toBeNull();
-  expect(sqlite.sql.prepare('SELECT * FROM refresh_tokens WHERE user_id = ? AND revoked = 0').all(userId)).toEqual([]);
-  expect(sqlite.sql.prepare('SELECT phase FROM email_conversion_challenges WHERE user_id = ?').get(userId))
-    .toMatchObject({ phase: 'complete' });
-  expect(sqlite.sql.prepare('SELECT * FROM email_conversion_events WHERE user_id = ?').all(userId)).toHaveLength(1);
-  assertPreserved();
-}
-async function currentEmailReset() {
-  const { db, sqlite, userId } = bodyFixture();
-  const code = await requestCode(DESTINATION);
-  expect(currentUser()).toMatchObject({ email: DESTINATION, password_reset_token: code });
-  expect((await reset(code)).status).toBe(200);
-  expect(currentUser()).toMatchObject({ email: DESTINATION, password_reset_token: null, password_reset_token_expires: null });
-  expect(await ownedAuth().verifyPassword(RESET_PASSWORD, String(currentUser().password_hash))).toBe(true);
-  expect(sqlite.sql.prepare('SELECT * FROM refresh_tokens WHERE user_id = ? AND revoked = 0').all(userId)).toEqual([]);
-  const session = await login(DESTINATION, RESET_PASSWORD);
-  const beforeReplay = state();
-  expect((await reset(code)).status).toBe(400);
-  expect(state()).toEqual(beforeReplay);
-  expect(await db.getRefreshToken(session)).not.toBeNull();
-  assertPreserved();
-}
 
-beforeAll(async () => {
-  pair = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048,
-    publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
-  publicKey = { ...await crypto.subtle.exportKey('jwk', pair.publicKey), kid: 'boundary-key', alg: 'RS256', use: 'sig' };
-});
 beforeEach(async context => {
   if (fixtureOwner && fixtureOwner.phase !== 'closed') {
     throw new Error('Previous fixture still owns pending work; refusing cross-case reuse');
@@ -445,14 +366,12 @@ beforeEach(async context => {
 });
 async function initializeFixture(fixture: FixtureOwner) {
   vi.spyOn(Date, 'now').mockReturnValue(NOW);
-  vi.spyOn(AppleAuth, 'getApplePublicKeys').mockResolvedValue([publicKey]);
   vi.spyOn(console, 'log').mockImplementation(() => {});
   vi.spyOn(console, 'error').mockImplementation(() => {});
   const sqlite = new SQLiteD1();
   fixture.sqlite = sqlite;
   const env = { DB: sqlite as unknown as D1Database, JWT_SECRET: 'boundary-test-only-secret',
-    // Enabled only in this synthetic fixture; no product configuration/rollout changes.
-    EMAIL_CONVERSION_ENABLED: 'true', EMAIL_FROM: 'sender@example.test', AWS_REGION: 'us-east-1',
+    EMAIL_FROM: 'sender@example.test', AWS_REGION: 'us-east-1',
     AWS_ACCESS_KEY_ID: 'test-access', AWS_SECRET_ACCESS_KEY: 'test-secret' } as Env;
   fixture.env = env;
   const db = new Database(env.DB);
@@ -509,7 +428,7 @@ afterEach(async context => {
         if (fixture.initialized) {
           expect(console.log).not.toHaveBeenCalled();
           const logs = JSON.stringify(vi.mocked(console.error).mock.calls);
-          for (const secret of [SOURCE, DESTINATION, RESET_PASSWORD, CONVERSION_PASSWORD, ...fixture.sensitiveCodes]) {
+          for (const secret of [SOURCE, DESTINATION, RESET_PASSWORD, ...fixture.sensitiveCodes]) {
             expect(logs).not.toContain(secret);
           }
           assertPreserved(fixture);
@@ -542,85 +461,6 @@ afterEach(async context => {
 });
 
 describe('credential boundary through actual Worker routes and production SQL (not live D1)', () => {
-  it('ResetReadThenConversionRejectsStaleReset', async ({ db, mails }) => {
-    const proof = await prepareConversion();
-    const gate = holdHash(RESET_PASSWORD);
-    const pending = reset();
-    await waitForEntry(gate, pending);
-    await assertConversionWinner(proof);
-    const session = await login(DESTINATION, CONVERSION_PASSWORD);
-    const committed = state();
-    const mailCount = mails.length;
-    gate.release();
-    expect((await pending).status).toBe(400);
-    expect(state()).toEqual(committed);
-    expect(mails).toHaveLength(mailCount);
-    expect(await db.getRefreshToken(session)).not.toBeNull();
-    await currentEmailReset();
-  });
-
-  it('ConversionReadThenResetRejectsStaleConversion', async ({ db, mails }) => {
-    const proof = await prepareConversion();
-    const gate = holdHash(CONVERSION_PASSWORD);
-    const pending = complete(proof);
-    await waitForEntry(gate, pending);
-    await assertResetWinner();
-    const session = await login(SOURCE, RESET_PASSWORD);
-    const committed = state();
-    const mailCount = mails.length;
-    gate.release();
-    expect((await pending).status).toBe(409);
-    expect(state()).toEqual(committed);
-    expect(mails).toHaveLength(mailCount);
-    expect(await db.getRefreshToken(session)).not.toBeNull();
-    expect((await reset()).status).toBe(400);
-    expect(await db.getRefreshToken(session)).not.toBeNull();
-  });
-
-  it('ForgotLookupThenConversionRejectsLateIssuance', async ({ sqlite, db, mails }) => {
-    const proof = await prepareConversion();
-    const hash = String(currentUser().password_hash);
-    const count = sqlite.issuanceWrites().length;
-    const gate = holdForgotWrite();
-    const pending = forgot();
-    await waitForEntry(gate, pending);
-    await assertConversionWinner(proof);
-    const session = await login(DESTINATION, CONVERSION_PASSWORD);
-    const committed = state();
-    const mailCount = mails.length;
-    gate.release();
-    const response = await pending;
-    expect(response.status).toBe(200);
-    expect(await response.json()).toEqual(GENERIC);
-    assertMissFromOriginal(SOURCE, hash, count + 1);
-    expect(state()).toEqual(committed);
-    expect(mails).toHaveLength(mailCount);
-    expect(await db.getRefreshToken(session)).not.toBeNull();
-    await currentEmailReset();
-  });
-
-  it('ForgotIssuanceThenConversionInvalidatesOldMailCode', async ({ db }) => {
-    const proof = await prepareConversion();
-    const gate = holdForgotMail();
-    const pending = forgot();
-    await waitForEntry(gate, pending);
-    const codeB = mailCode();
-    expect(currentUser().password_reset_token).toBe(codeB);
-    expect(codeB).not.toBe(CODE_A);
-    await assertConversionWinner(proof);
-    const session = await login(DESTINATION, CONVERSION_PASSWORD);
-    gate.release();
-    const response = await pending;
-    expect(response.status).toBe(200);
-    expect(await response.json()).toEqual(GENERIC);
-    const committed = state();
-    expect((await reset(codeB)).status).toBe(400);
-    expect((await reset()).status).toBe(400);
-    expect(state()).toEqual(committed);
-    expect(await db.getRefreshToken(session)).not.toBeNull();
-    await currentEmailReset();
-  });
-
   it('ForgotLookupThenPasswordResetRejectsLateIssuance', async ({ sqlite, db, mails }) => {
     const hash = String(currentUser().password_hash);
     const count = sqlite.issuanceWrites().length;
@@ -673,34 +513,24 @@ describe('credential boundary through actual Worker routes and production SQL (n
     await assertResetWinner(await requestCode()); // Real current-account Worker issuance/consumption still works.
   });
 
-  it('ForgotChangedEmailSnapshotCannotIssue', async ({ db, userId }) => {
-    const proof = await prepareConversion();
-    await assertConversionWinner(proof);
+  it('ForgotChangedEmailSnapshotCannotIssue', async ({ db, sqlite, userId }) => {
+    sqlite.sql.prepare('UPDATE users SET email = ? WHERE id = ?').run(DESTINATION, userId);
     const before = state();
     // Correct ID and CURRENT password isolate the email predicate from password drift.
     expect(await db.setPasswordResetToken(userId, SOURCE, String(currentUser().password_hash), 'stale-email', 3600000)).toBe(false);
     expect(state()).toEqual(before);
-    await currentEmailReset();
+    const code = await requestCode(DESTINATION); // The account's current email still works.
+    expect((await reset(code)).status).toBe(200);
   });
 
-  it('ForgotCurrentCredentialIssuesAndResetsSameAccount', async ({ db, mails }) => {
-    await assertConversionWinner(await prepareConversion());
-    const session = await login(DESTINATION, CONVERSION_PASSWORD);
-    await currentEmailReset();
-    expect(await db.getRefreshToken(session)).toBeNull();
-    expect((await forgot()).status).toBe(200);
-    expect(mails.filter(mail => mail.subject === 'Your imghost password reset code')).toHaveLength(1);
-  });
-
-  it('ForgotGuardMissPreservesNewerCurrentEmailCode', async ({ db, sqlite, mails }) => {
-    const proof = await prepareConversion();
+  it('ForgotGuardMissPreservesNewerCode', async ({ db, sqlite, mails }) => {
     const hash = String(currentUser().password_hash);
     const gate = holdForgotWrite();
     const pending = forgot();
     await waitForEntry(gate, pending);
-    await assertConversionWinner(proof);
-    const session = await login(DESTINATION, CONVERSION_PASSWORD);
-    const codeB = await requestCode(DESTINATION);
+    await assertResetWinner();
+    const session = await login(SOURCE, RESET_PASSWORD);
+    const codeB = await requestCode();
     const issued = state();
     const mailCount = mails.length;
     const count = sqlite.issuanceWrites().length;
@@ -731,7 +561,6 @@ describe('credential boundary through actual Worker routes and production SQL (n
   });
 
   it('ResetThenRefreshCannotMintReplacement', async ({ db }) => {
-    const proof = await prepareConversion();
     const gate = holdRefreshAfterRead();
     const pending = refresh();
     await waitForEntry(gate, pending);
@@ -744,12 +573,10 @@ describe('credential boundary through actual Worker routes and production SQL (n
     expect(await loser.json()).toEqual({ error: 'Invalid or expired refresh token' });
     expect(state()).toEqual(committed);
     expect(await db.getRefreshToken(session)).not.toBeNull();
-    expect((await complete(proof)).status).toBe(400);
     expect(state()).toEqual(committed);
   });
 
   it('RefreshThenResetRevokesReplacement', async ({ db, userId }) => {
-    const proof = await prepareConversion();
     const gate = holdHash(RESET_PASSWORD);
     const pending = reset();
     await waitForEntry(gate, pending);
@@ -764,7 +591,6 @@ describe('credential boundary through actual Worker routes and production SQL (n
     expect(await db.getRefreshToken(receipt.refresh_token)).toBeNull();
     expect(currentUser().password_reset_token).toBeNull();
     expect(await ownedAuth().verifyPassword(RESET_PASSWORD, String(currentUser().password_hash))).toBe(true);
-    expect((await complete(proof)).status).toBe(400);
     const session = await login(SOURCE, RESET_PASSWORD);
     const committed = state();
     expect((await reset()).status).toBe(400);
@@ -785,56 +611,15 @@ describe('credential boundary through actual Worker routes and production SQL (n
   it('RefreshReplacementAbortRollsBackConsumedRefresh', async ({ userId }) => {
     await refreshAbortRetry('INSERT', 'refresh_tokens', `NEW.user_id = '${userId}'`);
   });
-  it('ConversionUserUpdateAbortPreservesResetAuthority', async ({ userId }) => {
-    await conversionAbortRetry('UPDATE OF email', 'users', `OLD.id = '${userId}'`);
-  });
-  it('ConversionChallengeAbortPreservesResetAuthority', async ({ userId }) => {
-    await conversionAbortRetry('UPDATE OF phase', 'email_conversion_challenges', `OLD.user_id = '${userId}' AND NEW.phase = 'complete'`);
-  });
-  it('ConversionRevocationAbortPreservesResetAuthority', async ({ userId }) => {
-    await conversionAbortRetry('UPDATE OF revoked', 'refresh_tokens', `OLD.user_id = '${userId}'`);
-  });
-  it('ConversionAuditAbortPreservesResetAuthority', async ({ userId }) => {
-    await conversionAbortRetry('INSERT', 'email_conversion_events', `NEW.user_id = '${userId}'`);
-  });
-
-  it('AppleOnlyCredentialBoundaryPreservesAccount', async () => {
-    expect(currentUser().password_hash).toBe('APPLE_SIGN_IN_ONLY');
-    await assertConversionWinner(await prepareConversion());
-    await currentEmailReset();
-  });
-
-  it('PasswordBearingAppleLinkedCredentialBoundaryPreservesAccount', async ({ db }) => {
-    await assertResetWinner(); // Establish a real password WITHOUT dropping the Apple link.
-    await requestCode();
-    expect(currentUser().password_hash).not.toBe('APPLE_SIGN_IN_ONLY');
-    expect(currentUser().apple_user_id).toBe('boundary-apple-owner');
-    const proof = await prepareConversion();
-    const obsolete = String(currentUser().password_reset_token);
-    const gate = holdHash(RESET_PASSWORD);
-    const pending = reset(obsolete);
-    await waitForEntry(gate, pending);
-    await assertConversionWinner(proof);
-    const session = await login(DESTINATION, CONVERSION_PASSWORD);
-    const committed = state();
-    gate.release();
-    expect((await pending).status).toBe(400);
-    expect(state()).toEqual(committed);
-    expect(await db.getRefreshToken(session)).not.toBeNull();
-    await currentEmailReset();
-  });
-
   it('ResetWithoutRefreshRowsStillCommits', async ({ sqlite, userId, db }) => {
     // Account setup removes only this fixture's session rows; no product cleanup.
     sqlite.sql.prepare('DELETE FROM refresh_tokens WHERE user_id = ?').run(userId);
-    const proof = await prepareConversion();
     const response = await reset();
     expect(response.status).toBe(200);
     expect(currentUser().password_reset_token).toBeNull();
     expect(currentUser().password_reset_token_expires).toBeNull();
     expect(await ownedAuth().verifyPassword(RESET_PASSWORD, String(currentUser().password_hash))).toBe(true);
     expect(sqlite.sql.prepare('SELECT * FROM refresh_tokens WHERE user_id = ?').all(userId)).toEqual([]);
-    expect((await complete(proof)).status).toBe(400);
     const session = await login(SOURCE, RESET_PASSWORD);
     const committed = state();
     expect((await reset()).status).toBe(400);
@@ -868,18 +653,16 @@ describe('credential boundary through actual Worker routes and production SQL (n
 
 async function resetAbortRetry(event: string, table: string, condition: string) {
   const { db, mails } = bodyFixture();
-  const proof = await prepareConversion();
   const before = state();
   const mailCount = mails.length;
   installAbort(event, table, condition);
   const failed = await reset();
   expect(failed.status).toBe(500);
   expect(await failed.json()).toEqual({ error: 'Failed to reset password. Please try again.' });
-  expect(state()).toEqual(before); // Includes code/password, ALL sessions, conversion proof and account data.
+  expect(state()).toEqual(before); // Includes code/password, ALL sessions and account data.
   expect(mails).toHaveLength(mailCount);
   dropAbort();
   await assertResetWinner();
-  expect((await complete(proof)).status).toBe(400);
   const session = await login(SOURCE, RESET_PASSWORD);
   const committed = state();
   expect((await reset()).status).toBe(400);
@@ -888,7 +671,6 @@ async function resetAbortRetry(event: string, table: string, condition: string) 
 }
 async function refreshAbortRetry(event: string, table: string, condition: string) {
   const { db, userId, mails } = bodyFixture();
-  const proof = await prepareConversion();
   const before = state();
   const mailCount = mails.length;
   installAbort(event, table, condition);
@@ -907,31 +689,9 @@ async function refreshAbortRetry(event: string, table: string, condition: string
   expect(currentUser().password_reset_token).toBe(CODE_A);
   await assertResetWinner();
   expect(await db.getRefreshToken(receipt.refresh_token)).toBeNull();
-  expect((await complete(proof)).status).toBe(400);
   const session = await login(SOURCE, RESET_PASSWORD);
   const committed = state();
   expect((await refresh()).status).toBe(401);
   expect(state()).toEqual(committed);
   expect(await db.getRefreshToken(session)).not.toBeNull();
-}
-async function conversionAbortRetry(event: string, table: string, condition: string) {
-  const { db, mails } = bodyFixture();
-  const proof = await prepareConversion();
-  const before = state();
-  const mailCount = mails.length;
-  installAbort(event, table, condition);
-  const failed = await complete(proof);
-  expect(failed.status).toBe(503);
-  expect(await failed.json()).toMatchObject({ error: 'Conversion unavailable; credentials were not intentionally removed. Apple sign-in remains available.' });
-  expect(state()).toEqual(before);
-  expect(mails).toHaveLength(mailCount);
-  dropAbort();
-  await assertConversionWinner(proof);
-  const session = await login(DESTINATION, CONVERSION_PASSWORD);
-  const committed = state();
-  expect((await reset()).status).toBe(400);
-  expect((await complete(proof)).status).toBe(400);
-  expect(state()).toEqual(committed);
-  expect(await db.getRefreshToken(session)).not.toBeNull();
-  await currentEmailReset();
 }
