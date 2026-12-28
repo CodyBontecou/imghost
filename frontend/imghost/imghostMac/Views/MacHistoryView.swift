@@ -161,6 +161,9 @@ struct MacHistoryView: View {
         .task {
             loadRecords()
         }
+        .onReceive(NotificationCenter.default.publisher(for: .uploadHistoryDidSync)) { _ in
+            loadRecords()
+        }
     }
 
     private func loadRecords() {

@@ -39,7 +39,19 @@ struct UploadRecord: Codable, Identifiable, Equatable, Hashable {
     }
 
     static func == (lhs: UploadRecord, rhs: UploadRecord) -> Bool {
-        lhs.id == rhs.id
+        // Whether there is a thumbnail matters too, or SwiftUI won't redraw a cell when it arrives.
+        lhs.id == rhs.id && (lhs.thumbnailData == nil) == (rhs.thumbnailData == nil)
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+
+    func withThumbnail(_ data: Data?) -> UploadRecord {
+        UploadRecord(
+            id: id, url: url, deleteUrl: deleteUrl, thumbnailData: data,
+            createdAt: createdAt, originalFilename: originalFilename, expiresAt: expiresAt
+        )
     }
 }
 

@@ -1,19 +1,23 @@
 import Foundation
-#if canImport(UIKit)
-import UIKit
-#endif
+import ImageIO
+import UniformTypeIdentifiers
 
 /// Service responsible for syncing images from the backend to local storage
 final class ImageSyncService {
     static let shared = ImageSyncService()
 
+    private static let maxConcurrentThumbnails = 4
+
     private let historyService = HistoryService.shared
     private let keychainService = KeychainService.shared
 
+    @MainActor private var thumbnailTask: Task<Void, Never>?
+
     private init() {}
 
-    /// Sync images from backend to local storage
-    /// This should be called after successful login or app launch when authenticated
+    /// Sync the image list from the backend to local storage.
+    /// Returns as soon as the list is saved. Missing thumbnails load in the background,
+    /// and `.uploadHistoryDidSync` is posted whenever there is something new to show.
     func syncImages() async throws {
         guard let accessToken = keychainService.loadAccessToken() else {
             throw SyncError.notAuthenticated
@@ -27,6 +31,7 @@ final class ImageSyncService {
         var request = URLRequest(url: url)
         request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
 
+        let startedAt = Date()
         let (data, response) = try await URLSession.shared.data(for: request)
 
         guard let httpResponse = response as? HTTPURLResponse else {
@@ -37,88 +42,97 @@ final class ImageSyncService {
             throw SyncError.serverError(statusCode: httpResponse.statusCode)
         }
 
-        let imagesResponse = try JSONDecoder().decode(ImagesResponse.self, from: data)
+        let images = try JSONDecoder().decode(ImagesResponse.self, from: data).images
 
-        // Load existing local records to preserve thumbnail data
-        let existingRecords = (try? historyService.loadAll()) ?? []
-        let existingById = Dictionary(uniqueKeysWithValues: existingRecords.map { ($0.id, $0) })
-
-        // Convert backend images to UploadRecords, preserving existing thumbnails
-        var syncedRecords: [UploadRecord] = []
-        for image in imagesResponse.images {
-            // Backend returns timestamps in milliseconds, divide by 1000 for seconds
-            let createdAt = Date(timeIntervalSince1970: TimeInterval(image.createdAt) / 1000)
-            let existingRecord = existingById[image.id]
-
-            // Use existing thumbnail, or fetch and generate one if missing
-            var thumbnailData = existingRecord?.thumbnailData
-            if thumbnailData == nil {
-                thumbnailData = await fetchAndGenerateThumbnail(from: image.url)
-            }
-
-            let record = UploadRecord(
+        let records = images.map { image in
+            UploadRecord(
                 id: image.id,
                 url: image.url,
                 deleteUrl: image.deleteUrl,
-                thumbnailData: thumbnailData,
-                createdAt: createdAt,
+                // Backend returns timestamps in milliseconds, divide by 1000 for seconds
+                createdAt: Date(timeIntervalSince1970: TimeInterval(image.createdAt) / 1000),
                 originalFilename: image.filename
             )
-            syncedRecords.append(record)
         }
+        let saved = try historyService.replaceWithServerRecords(records, fetchStartedAt: startedAt)
+        await notifyHistoryChanged()
 
-        // Sort by date descending (newest first)
-        syncedRecords.sort { $0.createdAt > $1.createdAt }
-
-        // Write all synced records
-        try writeAll(syncedRecords)
+        // Only images: downloading a whole video can't produce a thumbnail here.
+        let imageIds = Set(images.filter { $0.contentType.hasPrefix("image/") }.map(\.id))
+        await loadThumbnails(for: saved.filter { $0.thumbnailData == nil && imageIds.contains($0.id) })
     }
 
-    /// Fetch image from URL and generate a thumbnail
-    private func fetchAndGenerateThumbnail(from urlString: String) async -> Data? {
-        #if canImport(UIKit)
-        guard let url = URL(string: urlString) else { return nil }
+    // MARK: - Thumbnails
 
-        do {
-            let (data, response) = try await URLSession.shared.data(from: url)
+    /// Start loading thumbnails, replacing any earlier run. Thumbnails already saved are kept.
+    @MainActor
+    private func loadThumbnails(for records: [UploadRecord]) {
+        thumbnailTask?.cancel()
+        guard !records.isEmpty else { return }
 
-            guard let httpResponse = response as? HTTPURLResponse,
-                  httpResponse.statusCode == 200 else {
-                return nil
+        thumbnailTask = Task.detached(priority: .utility) { [weak self] in
+            for start in stride(from: 0, to: records.count, by: Self.maxConcurrentThumbnails) {
+                guard let self, !Task.isCancelled else { return }
+                let batch = records[start..<min(start + Self.maxConcurrentThumbnails, records.count)]
+
+                let thumbnails = await withTaskGroup(of: (String, Data?).self) { group in
+                    for record in batch {
+                        group.addTask { (record.id, await Self.fetchThumbnail(from: record.url)) }
+                    }
+                    var result: [String: Data] = [:]
+                    for await (id, data) in group {
+                        result[id] = data
+                    }
+                    return result
+                }
+
+                guard !thumbnails.isEmpty, !Task.isCancelled else { continue }
+                do {
+                    try self.historyService.setThumbnails(thumbnails)
+                    await self.notifyHistoryChanged()
+                } catch {
+                    print("Saving thumbnails failed: \(error)")
+                }
             }
-
-            guard let image = UIImage(data: data) else { return nil }
-
-            // Generate thumbnail using Config settings
-            let maxSize = Config.thumbnailSize
-            let scale = min(maxSize / image.size.width, maxSize / image.size.height, 1.0)
-            let newSize = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-
-            UIGraphicsBeginImageContextWithOptions(newSize, false, 1.0)
-            image.draw(in: CGRect(origin: .zero, size: newSize))
-            let thumbnail = UIGraphicsGetImageFromCurrentImageContext()
-            UIGraphicsEndImageContext()
-
-            return thumbnail?.jpegData(compressionQuality: Config.thumbnailQuality)
-        } catch {
-            return nil
-        }
-        #else
-        return nil
-        #endif
-    }
-
-    /// Write all records at once, replacing existing history
-    private func writeAll(_ records: [UploadRecord]) throws {
-        // Use reflection to access private write method, or implement directly
-        // Since HistoryService.write is private, we'll clear and re-add
-        try historyService.clear()
-
-        // Add in reverse order so newest ends up first
-        for record in records.reversed() {
-            try historyService.save(record)
         }
     }
+
+    private static func fetchThumbnail(from urlString: String) async -> Data? {
+        guard let url = URL(string: urlString),
+              let (data, response) = try? await URLSession.shared.data(from: url),
+              (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+        return makeThumbnail(from: data)
+    }
+
+    private static func makeThumbnail(from data: Data) -> Data? {
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: Config.thumbnailSize
+        ]
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+
+        let output = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(
+            output, UTType.jpeg.identifier as CFString, 1, nil
+        ) else { return nil }
+        CGImageDestinationAddImage(
+            destination, image,
+            [kCGImageDestinationLossyCompressionQuality: Config.thumbnailQuality] as CFDictionary
+        )
+        return CGImageDestinationFinalize(destination) ? output as Data : nil
+    }
+
+    @MainActor
+    private func notifyHistoryChanged() {
+        NotificationCenter.default.post(name: .uploadHistoryDidSync, object: nil)
+    }
+}
+
+extension Notification.Name {
+    /// Posted on the main thread when a sync has saved new images or thumbnails.
+    static let uploadHistoryDidSync = Notification.Name("uploadHistoryDidSync")
 }
 
 // MARK: - Response Models
