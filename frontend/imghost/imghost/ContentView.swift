@@ -75,13 +75,10 @@ struct ContentView: View {
                     }
                 }
                 .preferredColorScheme(.dark)
-            } else if subscriptionState.shouldShowPaywall {
+            } else if subscriptionState.shouldBlockApp {
                 VStack(spacing: 0) {
                     PaywallView()
-                    Button(String(localized: "settings.account.button.sign_out")) {
-                        authState.logout()
-                    }
-                    .padding()
+                    PaywallAccountActions()
                 }
                 .background(Color.brutalBackground)
                 .environmentObject(subscriptionState)
@@ -93,7 +90,7 @@ struct ContentView: View {
                         }
                         .tag(0)
 
-                    UploadView()
+                    uploadTab
                         .tabItem {
                             Label("Upload", systemImage: "arrow.up.circle")
                         }
@@ -134,6 +131,67 @@ struct ContentView: View {
                 // Reset subscription state on logout
                 subscriptionState.reset()
             }
+        }
+    }
+
+    @ViewBuilder
+    private var uploadTab: some View {
+        if subscriptionState.shouldShowPaywall {
+            PaywallView()
+        } else {
+            UploadView()
+        }
+    }
+}
+
+/// Sign out and account deletion for people held at the paywall, who can't reach Settings.
+private struct PaywallAccountActions: View {
+    @EnvironmentObject var authState: AuthState
+    @State private var showDeleteConfirmation = false
+    @State private var isDeleting = false
+    @State private var deleteError: String?
+
+    var body: some View {
+        HStack(spacing: 24) {
+            Button(String(localized: "settings.account.button.sign_out")) {
+                authState.logout()
+            }
+
+            Button(String(localized: "settings.action.delete_account.title"), role: .destructive) {
+                showDeleteConfirmation = true
+            }
+        }
+        .disabled(isDeleting)
+        .padding()
+        .alert(String(localized: "settings.alert.delete_account.title"), isPresented: $showDeleteConfirmation) {
+            Button(String(localized: "settings.alert.delete_account.button.confirm"), role: .destructive) {
+                deleteAccount()
+            }
+            Button(String(localized: "settings.alert.delete_account.button.cancel"), role: .cancel) {}
+        } message: {
+            Text("settings.alert.delete_account.message")
+        }
+        .alert(
+            String(localized: "paywall.error.alert.title"),
+            isPresented: Binding(get: { deleteError != nil }, set: { if !$0 { deleteError = nil } })
+        ) {
+            Button(String(localized: "paywall.error.alert.button.ok")) {}
+        } message: {
+            Text(verbatim: deleteError ?? "")
+        }
+    }
+
+    private func deleteAccount() {
+        isDeleting = true
+        Task {
+            do {
+                try await AuthService.shared.deleteAccount()
+                try? HistoryService.shared.clear()
+                authState.logout()
+            } catch {
+                deleteError = error.localizedDescription
+            }
+            isDeleting = false
         }
     }
 }

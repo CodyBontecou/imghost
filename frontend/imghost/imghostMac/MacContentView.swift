@@ -33,14 +33,10 @@ struct MacContentView: View {
                 loadingView
             } else if subscriptionState.status == .error {
                 subscriptionErrorView
-            } else if subscriptionState.shouldShowPaywall {
+            } else if subscriptionState.shouldBlockApp {
                 VStack(spacing: 0) {
                     MacPaywallView()
-                    Button(String(localized: "settings.account.button.sign_out")) {
-                        authState.logout()
-                    }
-                    .buttonStyle(.plain)
-                    .padding()
+                    PaywallAccountActions()
                 }
             } else {
                 mainApp
@@ -213,6 +209,60 @@ struct MacContentView: View {
 
                 BrutalLoading(text: "Loading")
             }
+        }
+    }
+}
+
+/// Sign out and account deletion for people held at the paywall, who can't reach Settings.
+private struct PaywallAccountActions: View {
+    @EnvironmentObject var authState: AuthState
+    @State private var showDeleteConfirmation = false
+    @State private var isDeleting = false
+    @State private var deleteError: String?
+
+    var body: some View {
+        HStack(spacing: 24) {
+            Button(String(localized: "settings.account.button.sign_out")) {
+                authState.logout()
+            }
+            .buttonStyle(.plain)
+
+            Button(String(localized: "settings.danger.button.delete_account"), role: .destructive) {
+                showDeleteConfirmation = true
+            }
+            .buttonStyle(.plain)
+        }
+        .disabled(isDeleting)
+        .padding()
+        .alert(String(localized: "settings.alert.delete_account.title"), isPresented: $showDeleteConfirmation) {
+            Button(String(localized: "settings.alert.delete_account.button.confirm"), role: .destructive) {
+                deleteAccount()
+            }
+            Button(String(localized: "settings.alert.delete_account.button.cancel"), role: .cancel) {}
+        } message: {
+            Text("settings.alert.delete_account.message")
+        }
+        .alert(
+            String(localized: "paywall.error.alert.title"),
+            isPresented: Binding(get: { deleteError != nil }, set: { if !$0 { deleteError = nil } })
+        ) {
+            Button(String(localized: "paywall.error.alert.button.ok")) {}
+        } message: {
+            Text(verbatim: deleteError ?? "")
+        }
+    }
+
+    private func deleteAccount() {
+        isDeleting = true
+        Task {
+            do {
+                try await AuthService.shared.deleteAccount()
+                try? HistoryService.shared.clear()
+                authState.logout()
+            } catch {
+                deleteError = error.localizedDescription
+            }
+            isDeleting = false
         }
     }
 }
