@@ -16,7 +16,7 @@ SHOTS = [
     ("formats", "every_format", "LINKS FOR<br>EVERYWHERE.", "Plain URL, Markdown, HTML, BBCode, or your own template."),
     ("media", "all_in_one_place", "FIND IT<br>AGAIN.", "Every upload in one place. Copy, share or delete it any time."),
 ]
-DEVICES = {"iphone": ("iphone_67", 1290, 2796, 1010, 150, 1.0), "ipad": ("ipad_129", 2064, 2752, 1560, 60, 1.25)}
+DEVICES = {"iphone": ("iphone_67", 1290, 2796, 1010, 150, 1.0), "ipad": ("ipad_129", 2064, 2752, 1210, 56, 1.25)}
 
 PAGE = """<!doctype html><meta charset=utf-8>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
