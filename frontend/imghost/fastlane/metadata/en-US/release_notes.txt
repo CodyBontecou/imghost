@@ -1,3 +1,3 @@
-• Start a 7-day free trial with an eligible monthly or annual subscription.
-• Hosting now requires an active subscription or trial.
-• Clearer plan details, trial eligibility, and renewal pricing.
+• Simpler sign-in: imghost now uses Sign in with Apple only. No password to remember.
+• See your images on the web too: use Sign in with Apple at imghost.isolated.tech.
+• Fixed a few missing translations.
