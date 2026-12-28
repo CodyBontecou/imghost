@@ -387,8 +387,8 @@
 "onboarding.page3.subtitle" = "macOS vous demandera d'accéder aux fichiers partagés — cela permet à imghost de lire les fichiers que vous partagez depuis d'autres applications comme Finder ou Safari";
 "onboarding.page4.title" = "OBTENEZ\nDES LIENS\nDIRECTS";
 "onboarding.page4.subtitle" = "URLs partageables instantanément";
-"onboarding.page5.title" = "GLISSER-\nDÉPOSER";
-"onboarding.page5.subtitle" = "Envoyez des fichiers sans effort";
+"onboarding.page5.title" = "CHOISISSEZ\nVOTRE OFFRE";
+"onboarding.page5.subtitle" = "";
 
 // MARK: - Mac Settings
 "settings.section.subscription" = "Abonnement";
@@ -509,3 +509,7 @@
 "settings.feedback.mac.description" = "Opens your default email client with device diagnostics pre-filled.";
 "settings.feedback.diagnostics.title" = "Diagnostics";
 "settings.feedback.diagnostics.description" = "The following info will be included automatically:";
+
+// MARK: - Subscription Trial
+"paywall.trial.renewal_format" = "7 jours gratuits, puis %@, facturation : %@. Annulez au moins 24 heures avant la fin de l’essai pour éviter la facturation.";
+"paywall.legal.subscription_notice" = "Les abonnements se renouvellent automatiquement sauf annulation au moins 24 heures avant la fin de la période en cours. Gérez ou annulez dans les réglages de votre compte App Store.";

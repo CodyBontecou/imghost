@@ -102,11 +102,11 @@
 "onboarding.page3.subtitle" = "macOS will ask to access shared files — this lets imghost read files you share from other apps like Finder or Safari";
 "onboarding.page4.title" = "DRAG &\nDROP";
 "onboarding.page4.subtitle" = "Upload files effortlessly";
-"onboarding.page5.title" = "START\nFREE";
-"onboarding.page5.subtitle" = "50MB storage · 7-day links · upgrade anytime";
+"onboarding.page5.title" = "CHOOSE\nYOUR PLAN";
+"onboarding.page5.subtitle" = "";
 "onboarding.button.skip" = "SKIP";
 "onboarding.button.next" = "NEXT";
-"onboarding.button.start" = "START FREE";
+"onboarding.button.start" = "CONTINUE";
 "onboarding.page_indicator" = "%d/%d";
 
 // MARK: - Media View
@@ -263,7 +263,7 @@
 "paywall.error.loading" = "Unable to load subscription options";
 "paywall.button.retry" = "RETRY";
 "paywall.badge.save" = "SAVE 30%";
-"paywall.button.start_trial" = "START FREE TRIAL";
+"paywall.button.start_trial" = "START 7-DAY FREE TRIAL";
 "paywall.button.continue_free" = "CONTINUE WITH FREE";
 "paywall.button.restore" = "RESTORE PURCHASES";
 "paywall.legal.renewal_notice" = "After your 7-day free trial, your subscription will automatically renew. Cancel anytime in Settings.";
@@ -365,3 +365,7 @@
 "paywall.tier.ultimate.name" = "ULTIMATE";
 "paywall.billing.monthly" = "Monthly";
 "paywall.billing.yearly" = "Yearly";
+
+// MARK: - Subscription Trial
+"paywall.trial.renewal_format" = "7 days free, then %@, billed %@. Cancel at least 24 hours before the trial ends to avoid being charged.";
+"paywall.legal.subscription_notice" = "Subscriptions renew automatically unless cancelled at least 24 hours before the current period ends. Manage or cancel in your App Store account settings.";

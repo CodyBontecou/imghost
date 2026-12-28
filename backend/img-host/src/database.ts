@@ -97,7 +97,7 @@ export class Database {
   // Helper to get storage limit for tier
   private getStorageLimitForTier(tier: 'free' | 'trial' | 'pro' | 'enterprise' | 'ultimate'): number {
     switch (tier) {
-      case 'free': return 1_000_000_000;           // 1GB
+      case 'free': return 0;                       // Unsubscribed account
       case 'trial': return 10_000_000_000;         // 10GB (trial gets Starter limits)
       case 'pro': return 10_000_000_000;           // 10GB — Starter plan ($2/mo)
       case 'enterprise': return 100_000_000_000;   // 100GB — Pro plan ($7.50/mo)
@@ -174,6 +174,27 @@ export class Database {
       .prepare('UPDATE users SET apple_user_id = ? WHERE id = ?')
       .bind(appleUserId, userId)
       .run();
+  }
+
+  /**
+   * Link Apple to an account whose email was never verified: drop every credential
+   * that existed before the link (password, API token, refresh/verification/reset
+   * tokens) and mark the email verified, atomically. Returns the new API token.
+   */
+  async linkAppleIdToUnverifiedUser(userId: string, appleUserId: string): Promise<string> {
+    const newApiToken = crypto.randomUUID();
+    await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE users SET apple_user_id = ?, password_hash = 'APPLE_SIGN_IN_ONLY', api_token = ?,
+             email_verified = 1, email_verification_token = NULL, email_verification_token_expires = NULL,
+             password_reset_token = NULL, password_reset_token_expires = NULL
+           WHERE id = ?`
+        )
+        .bind(appleUserId, newApiToken, userId),
+      this.db.prepare('UPDATE refresh_tokens SET revoked = 1 WHERE user_id = ?').bind(userId),
+    ]);
+    return newApiToken;
   }
 
   async createAnonymousUser(
