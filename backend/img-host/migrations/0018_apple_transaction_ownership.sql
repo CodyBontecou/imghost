@@ -1,6 +1,38 @@
 -- Migration: 0018_apple_transaction_ownership
 -- Description: One account per Apple original transaction id, with an audit trail of moves
--- NOTE: fails if several subscriptions already share a transaction id; resolve those first.
+--
+-- Existing rows that share a transaction id are resolved deterministically before the
+-- unique index is created. For each shared id the single holder kept is the one with a
+-- current (active/trialing) subscription, then the latest period end, then the most
+-- recently updated, then the lowest subscription id. Every other holder is downgraded to
+-- free/expired and loses the transaction id. No user or subscription rows are deleted.
+
+UPDATE users
+SET subscription_tier = 'free', storage_limit_bytes = 0
+WHERE id IN (
+  SELECT user_id FROM (
+    SELECT user_id, ROW_NUMBER() OVER (
+      PARTITION BY apple_original_transaction_id
+      ORDER BY (status IN ('active', 'trialing')) DESC, current_period_end DESC, updated_at DESC, id ASC
+    ) AS rn
+    FROM subscriptions
+    WHERE apple_original_transaction_id IS NOT NULL
+  ) WHERE rn > 1
+);
+
+UPDATE subscriptions
+SET tier = 'free', status = 'expired', apple_original_transaction_id = NULL,
+    apple_product_id = NULL, trial_ends_at = NULL, updated_at = CAST(strftime('%s', 'now') AS INTEGER) * 1000
+WHERE id IN (
+  SELECT id FROM (
+    SELECT id, ROW_NUMBER() OVER (
+      PARTITION BY apple_original_transaction_id
+      ORDER BY (status IN ('active', 'trialing')) DESC, current_period_end DESC, updated_at DESC, id ASC
+    ) AS rn
+    FROM subscriptions
+    WHERE apple_original_transaction_id IS NOT NULL
+  ) WHERE rn > 1
+);
 
 CREATE TABLE IF NOT EXISTS apple_transaction_transfers (
   id TEXT PRIMARY KEY,
