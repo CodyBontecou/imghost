@@ -25,7 +25,6 @@ export interface AppleTokenPayload {
   is_private_email?: string; // "true" if using Hide My Email
   auth_time: number;        // Authentication timestamp
   nonce_supported: boolean;
-  nonce?: string;
 }
 
 export class AppleAuth {
@@ -58,8 +57,7 @@ export class AppleAuth {
    */
   static async verifyIdentityToken(
     identityToken: string,
-    expectedAudience: string | string[],
-    freshProof?: { nonce: string; issuedAfter: number }
+    expectedAudience: string | string[]
   ): Promise<AppleTokenPayload | null> {
     try {
       // Decode JWT header to get key ID
@@ -71,7 +69,6 @@ export class AppleAuth {
       }
 
       const header = JSON.parse(this.base64UrlDecode(headerB64));
-      if (freshProof && header.alg !== 'RS256') return null;
 
       // Get Apple's public keys
       const keys = await this.getApplePublicKeys();
@@ -135,13 +132,6 @@ export class AppleAuth {
         console.error('Token expired');
         return null;
       }
-
-      // Conversion requires a newly requested, nonce-bound proof, not a saved login token.
-      if (freshProof && (
-        !Number.isFinite(payload.exp) || payload.exp <= now ||
-        !Number.isFinite(payload.iat) || payload.iat < freshProof.issuedAfter ||
-        payload.iat > now + 30 || !payload.sub || payload.nonce !== freshProof.nonce
-      )) return null;
 
       return payload;
     } catch {

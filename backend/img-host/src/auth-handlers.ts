@@ -394,7 +394,7 @@ export async function handleForgotPassword(request: Request, env: Env): Promise<
     // Generate password reset token
     const resetToken = Auth.generateSecureToken();
     if (!await db.setPasswordResetToken(user.id, user.email, user.password_hash, resetToken, 60 * 60 * 1000)) {
-      // A conversion/password change beat this lookup. Do not rebind or mail a code.
+      // An email or password change beat this lookup. Do not rebind or mail a code.
       return json({
         message: 'If an account exists with this email, you will receive password reset instructions.'
       });

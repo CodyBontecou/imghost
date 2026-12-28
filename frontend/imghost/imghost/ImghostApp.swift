@@ -25,8 +25,7 @@ struct ImghostApp: App {
                 .task {
                     // Migrate tokens from legacy keychain access group
                     // so the share extension can read them.
-                    do { try KeychainService.shared.migrateFromLegacyAccessGroupIfNeeded() }
-                    catch { authState.reportSessionStorageFailure() }
+                    KeychainService.shared.migrateFromLegacyAccessGroupIfNeeded()
 
                     // Check auth status first
                     await authState.checkAuthStatus()
