@@ -332,6 +332,10 @@ struct AutoUploadView: View {
 
     private func startUpload() {
         Task {
+            // The file being sent, so a failure can be reported with its type and size
+            var current: SharedItem?
+            var didFinish = false
+
             do {
                 let items = try await loadAllItems()
                 loadedItems = items
@@ -340,6 +344,8 @@ struct AutoUploadView: View {
                 let quality = UploadQualityService.shared.currentQuality
 
                 for item in items {
+                    current = item
+                    AppAnalytics.shared.trackUploadStarted(source: .shareExtension, filename: item.filename, byteCount: Int(item.fileSize))
                     let filename = item.filename
                     let lowercased = filename.lowercased()
                     let isCompressibleImage = !item.isVideo &&
@@ -368,6 +374,7 @@ struct AutoUploadView: View {
                     }
 
                     try? HistoryService.shared.save(record)
+                    AppAnalytics.shared.trackUploadFinished(source: .shareExtension, filename: item.filename, byteCount: Int(item.fileSize))
                     let formatted = LinkFormatService.shared.format(
                         url: record.url,
                         filename: record.originalFilename
@@ -383,11 +390,21 @@ struct AutoUploadView: View {
                     phase = .success(urls: uploadedURLs)
                 }
 
+                didFinish = true
+
                 // Auto-dismiss after brief success flash
                 try await Task.sleep(nanoseconds: 1_400_000_000)
                 dismiss()
 
             } catch {
+                if !didFinish {
+                    AppAnalytics.shared.trackUploadFailed(
+                        source: .shareExtension,
+                        error: error,
+                        filename: current?.filename,
+                        byteCount: current.map { Int($0.fileSize) }
+                    )
+                }
                 await MainActor.run {
                     UINotificationFeedbackGenerator().notificationOccurred(.error)
                     phase = .failed(error: error.localizedDescription)

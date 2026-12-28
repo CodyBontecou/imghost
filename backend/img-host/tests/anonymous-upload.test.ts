@@ -66,6 +66,7 @@ describe('anonymous upload gating', () => {
     expect(response.status).toBe(403);
     expect(body).toEqual({
       error: ANONYMOUS_UPLOAD_ERROR,
+      code: 'subscription_required',
       subscription_required: true,
       upgrade_required: true,
     });

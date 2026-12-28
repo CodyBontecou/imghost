@@ -489,7 +489,7 @@ struct MacMediaView: View {
 
         group.notify(queue: .main) {
             if !fileURLs.isEmpty {
-                uploadFiles(fileURLs)
+                uploadFiles(fileURLs, source: .dragDrop)
             }
         }
     }
@@ -497,7 +497,7 @@ struct MacMediaView: View {
     private func handleFileImport(_ result: Result<[URL], Error>) {
         switch result {
         case .success(let urls):
-            uploadFiles(urls)
+            uploadFiles(urls, source: .filePicker)
         case .failure(let error):
             showBanner(message: error.localizedDescription, isError: true)
         }
@@ -510,7 +510,7 @@ struct MacMediaView: View {
             for item in pasteboardItems {
                 if let fileURL = item.string(forType: .fileURL),
                    let url = URL(string: fileURL) {
-                    uploadFiles([url])
+                    uploadFiles([url], source: .paste)
                     return
                 }
 
@@ -522,12 +522,12 @@ struct MacMediaView: View {
             }
 
             if !imageDataList.isEmpty {
-                uploadImageData(imageDataList)
+                uploadImageData(imageDataList, source: .paste)
             }
         }
     }
 
-    private func uploadFiles(_ urls: [URL]) {
+    private func uploadFiles(_ urls: [URL], source: AppAnalyticsUploadSource) {
         withAnimation { isUploading = true }
         uploadProgress = 0
         uploadResults.removeAll()
@@ -540,10 +540,13 @@ struct MacMediaView: View {
             for (index, url) in urls.enumerated() {
                 let filename = url.lastPathComponent
                 let baseProgress = Double(index) / Double(totalFiles)
+                var byteCount: Int?
 
                 do {
                     let accessing = url.startAccessingSecurityScopedResource()
                     defer { if accessing { url.stopAccessingSecurityScopedResource() } }
+                    byteCount = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize
+                    AppAnalytics.shared.trackUploadStarted(source: source, filename: filename, byteCount: byteCount)
 
                     let record = try await uploadService.uploadFromFile(
                         fileURL: url,
@@ -556,8 +559,10 @@ struct MacMediaView: View {
                     }
 
                     try? HistoryService.shared.save(record)
+                    AppAnalytics.shared.trackUploadFinished(source: source, filename: filename, byteCount: byteCount)
                     results.append(UploadResult(record: record, filename: filename, error: nil))
                 } catch {
+                    AppAnalytics.shared.trackUploadFailed(source: source, error: error, filename: filename, byteCount: byteCount)
                     results.append(UploadResult(record: nil, filename: filename, error: error.localizedDescription))
                 }
             }
@@ -631,7 +636,7 @@ struct MacMediaView: View {
         }
     }
 
-    private func uploadImageData(_ images: [(Data, String)]) {
+    private func uploadImageData(_ images: [(Data, String)], source: AppAnalyticsUploadSource) {
         withAnimation { isUploading = true }
         uploadProgress = 0
         uploadResults.removeAll()
@@ -643,6 +648,7 @@ struct MacMediaView: View {
 
             for (index, (data, filename)) in images.enumerated() {
                 let baseProgress = Double(index) / Double(totalFiles)
+                AppAnalytics.shared.trackUploadStarted(source: source, filename: filename, byteCount: data.count)
 
                 do {
                     let record = try await uploadService.upload(
@@ -655,8 +661,10 @@ struct MacMediaView: View {
                         }
                     }
                     try? HistoryService.shared.save(record)
+                    AppAnalytics.shared.trackUploadFinished(source: source, filename: filename, byteCount: data.count)
                     results.append(UploadResult(record: record, filename: filename, error: nil))
                 } catch {
+                    AppAnalytics.shared.trackUploadFailed(source: source, error: error, filename: filename, byteCount: data.count)
                     results.append(UploadResult(record: nil, filename: filename, error: error.localizedDescription))
                 }
             }

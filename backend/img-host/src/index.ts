@@ -162,17 +162,18 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
 
   const user = await resolveAuthenticatedUser(request, env, db);
   if (!user) {
-    return json({ error: 'Unauthorized' }, 401);
+    return json({ error: 'Unauthorized', code: 'unauthorized' }, 401);
   }
 
   // Check if email is verified
   if (user.email_verified !== 1) {
-    return json({ error: 'Email verification required', email_verified: false }, 403);
+    return json({ error: 'Email verification required', code: 'email_not_verified', email_verified: false }, 403);
   }
 
   if (isAnonymousFreeTierUser(user)) {
     return json({
       error: ANONYMOUS_UPLOAD_ERROR,
+      code: 'subscription_required',
       subscription_required: true,
       upgrade_required: true,
     }, 403);
@@ -182,6 +183,7 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
   if (!subscriptionCheck.hasAccess) {
     return json({
       error: 'Subscription required',
+      code: 'subscription_required',
       subscription_required: true,
       upgrade_required: true,
       reason: subscriptionCheck.reason,
@@ -195,6 +197,7 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
   if (suspension.suspended) {
     return json({
       error: 'Account suspended',
+      code: 'account_suspended',
       reason: suspension.reason,
       suspended_until: suspension.until,
     }, 403);
@@ -226,12 +229,12 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
   try {
     formData = await request.formData();
   } catch {
-    return json({ error: 'Invalid form data' }, 400);
+    return json({ error: 'Invalid form data', code: 'invalid_form' }, 400);
   }
 
   const file = formData.get('image') as unknown as File | null;
   if (!file || typeof file === 'string') {
-    return json({ error: 'Missing image field' }, 400);
+    return json({ error: 'Missing image field', code: 'missing_file' }, 400);
   }
 
   // Validate content type - allow images, videos, audio, documents, and common file types
@@ -250,7 +253,7 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
   
   const isAllowedType = allowedTypes.some(type => file.type.startsWith(type));
   if (!isAllowedType) {
-    return json({ error: 'Unsupported file type' }, 400);
+    return json({ error: 'Unsupported file type', code: 'unsupported_type' }, 400);
   }
 
   // Advanced file type validation and malware scanning
@@ -275,6 +278,7 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
       const reasons = highConfidenceFlags.map(f => f.reason);
       return json({
         error: 'File rejected',
+        code: 'security_check',
         reason: 'Security check failed',
         details: reasons.join('; '),
         file_type: file.type,
@@ -288,7 +292,7 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
   const isBlocked = await moderator.checkHashBlocklist(fileHash);
   if (isBlocked) {
     console.warn('Blocked hash upload attempt:', { userId: user.id, fileHash });
-    return json({ error: 'File rejected', reason: 'This content has been removed' }, 451);
+    return json({ error: 'File rejected', code: 'blocked_content', reason: 'This content has been removed' }, 451);
   }
 
   // AI-powered content moderation via Hive (CSAM, NSFW) — only images
@@ -313,7 +317,7 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
         console.error('CSAM detected — NCMEC report filed:', { fileHash, reportId });
       }
 
-      return json({ error: 'File rejected' }, 451);
+      return json({ error: 'File rejected', code: 'blocked_content' }, 451);
     }
 
     if (hiveResult.blocked && hiveResult.nsfw) {
@@ -327,7 +331,7 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
 
   // Validate file size against absolute maximum (500MB paid plan limit)
   if (file.size > MAX_FILE_SIZE) {
-    return json({ error: 'File exceeds 500MB limit' }, 400);
+    return json({ error: 'File exceeds 500MB limit', code: 'file_too_large' }, 400);
   }
 
   // Check storage limit
@@ -336,6 +340,7 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
     const usage = await db.getStorageUsage(user.id);
     return json({
       error: 'Storage limit exceeded',
+      code: 'storage_full',
       current_usage: usage.total_bytes_used,
       limit: user.storage_limit_bytes,
     }, 403);

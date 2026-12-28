@@ -855,6 +855,7 @@ struct MacShareView: View {
                 }
 
                 logger.info("Uploading file \(index + 1)/\(total): \(file.filename) (\(file.fileSize) bytes)")
+                AppAnalytics.shared.trackUploadStarted(source: .macShareExtension, filename: file.filename, byteCount: Int(file.fileSize))
 
                 do {
                     let record = try await uploadService.uploadFromFile(
@@ -869,9 +870,11 @@ struct MacShareView: View {
 
                     logger.info("Upload succeeded for \(file.filename): \(record.url)")
                     try? HistoryService.shared.save(record)
+                    AppAnalytics.shared.trackUploadFinished(source: .macShareExtension, filename: file.filename, byteCount: Int(file.fileSize))
                     uploadResults.append(ShareUploadResult(filename: file.filename, url: record.url, error: nil))
                 } catch {
                     let errorDesc = describeError(error)
+                    AppAnalytics.shared.trackUploadFailed(source: .macShareExtension, error: error, filename: file.filename, byteCount: Int(file.fileSize))
                     logger.error("Upload failed for \(file.filename): \(errorDesc)")
                     uploadResults.append(ShareUploadResult(filename: file.filename, url: nil, error: errorDesc))
                 }
