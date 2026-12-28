@@ -97,17 +97,20 @@ struct MacForgotPasswordView: View {
             }
 
             Button(action: sendResetEmail) {
-                HStack {
-                    if isLoading {
-                        ProgressView()
-                            .progressViewStyle(CircularProgressViewStyle(tint: .black))
-                            .scaleEffect(0.7)
-                    } else {
-                        Text("auth.forgot_password.button.send_code")
-                            .font(.system(size: 13, weight: .medium, design: .monospaced))
-                            .tracking(1)
+                // Keep the title in place while loading: swapping it for a spinner removed
+                // the whole button from the accessibility tree.
+                Text("auth.forgot_password.button.send_code")
+                    .font(.system(size: 13, weight: .medium, design: .monospaced))
+                    .tracking(1)
+                    .opacity(isLoading ? 0 : 1)
+                    .overlay {
+                        if isLoading {
+                            ProgressView()
+                                .progressViewStyle(CircularProgressViewStyle(tint: .black))
+                                .scaleEffect(0.7)
+                                .accessibilityHidden(true)
+                        }
                     }
-                }
                 .foregroundStyle(Color.black)
                 .frame(maxWidth: .infinity)
                 .frame(height: 44)
@@ -217,17 +220,20 @@ struct MacForgotPasswordView: View {
             }
 
             Button(action: resetPassword) {
-                HStack {
-                    if isResetting {
-                        ProgressView()
-                            .progressViewStyle(CircularProgressViewStyle(tint: .black))
-                            .scaleEffect(0.7)
-                    } else {
-                        Text("auth.reset_password.button.reset")
-                            .font(.system(size: 13, weight: .medium, design: .monospaced))
-                            .tracking(1)
+                // Keep the title in place while loading: swapping it for a spinner removed
+                // the whole button from the accessibility tree.
+                Text("auth.reset_password.button.reset")
+                    .font(.system(size: 13, weight: .medium, design: .monospaced))
+                    .tracking(1)
+                    .opacity(isResetting ? 0 : 1)
+                    .overlay {
+                        if isResetting {
+                            ProgressView()
+                                .progressViewStyle(CircularProgressViewStyle(tint: .black))
+                                .scaleEffect(0.7)
+                                .accessibilityHidden(true)
+                        }
                     }
-                }
                 .foregroundStyle(Color.black)
                 .frame(maxWidth: .infinity)
                 .frame(height: 44)

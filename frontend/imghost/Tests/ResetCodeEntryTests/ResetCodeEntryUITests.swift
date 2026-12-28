@@ -7,6 +7,7 @@ import Foundation
 final class ResetCodeEntryUITests: XCTestCase {
     private var app: XCUIApplication!
     private var owner = ""
+    private var strongPasswordOfferHandled = false
     private let code = "Ab+/CdEf0123456789012345678901234567890123456="
     private let password = "ReplacementPassword456"
 
@@ -93,6 +94,11 @@ final class ResetCodeEntryUITests: XCTestCase {
         app.launchEnvironment = ["RESET_CASE_ID": owner, "RESET_SCENARIO": scenario,
                                  "APP_ANALYTICS_ENABLED": "0"]
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        #if os(macOS)
+        // Otherwise macOS turns a typed double space into ". " before the app sees it.
+        app.launchArguments += ["-NSAutomaticPeriodSubstitutionEnabled", "NO"]
+        #endif
+        strongPasswordOfferHandled = false
         app.launch()
         try require(app.buttons["auth.login.forgotPassword"])
         try wait { (try? self.snapshot().owner) == self.owner }
@@ -155,7 +161,31 @@ final class ResetCodeEntryUITests: XCTestCase {
     private func type(_ identifier: String, _ text: String) throws {
         let element = field(identifier)
         try activate(element, knownID: identifier)
+        #if os(iOS)
+        if element.elementType == .secureTextField, !strongPasswordOfferHandled, let first = text.first {
+            // iOS offers a strong password after the first character and drops what is typed
+            // behind that sheet, so close it the way a person would and type the rest.
+            strongPasswordOfferHandled = true
+            element.typeText(String(first))
+            if app.staticTexts["Use Strong Password?"].waitForExistence(timeout: 3) {
+                app.buttons["xmark"].firstMatch.tap()
+                try wait { !self.app.staticTexts["Use Strong Password?"].exists }
+            }
+            if !(element.value(forKey: "hasKeyboardFocus") as? Bool ?? false) { try activate(element) }
+            element.typeText(String(text.dropFirst()))
+            return
+        }
+        #endif
         element.typeText(text)
+    }
+
+    /// The text a static text shows: XCTest reports it as the label on iOS and the value on macOS.
+    private func shownText(_ element: XCUIElement) -> String {
+        #if os(macOS)
+        return element.value as? String ?? element.label
+        #else
+        return element.label
+        #endif
     }
 
     private func openForgot() throws {
@@ -504,7 +534,7 @@ final class ResetCodeEntryUITests: XCTestCase {
         _ = try receipts(1)
         let text = app.staticTexts["auth.forgot.requestAccepted"]
         try require(text)
-        XCTAssertEqual(text.label, "If an account exists for this email, reset instructions will be sent.")
+        XCTAssertEqual(shownText(text), "If an account exists for this email, reset instructions will be sent.")
         XCTAssertFalse(app.staticTexts["RESET CODE SENT TO:"].exists)
         try quiet(1)
     }
@@ -517,7 +547,7 @@ final class ResetCodeEntryUITests: XCTestCase {
         XCTAssertEqual(try receipts(1)[0].status, 400)
         try require(app.staticTexts["auth.reset.error"])
         let errorElement = app.staticTexts["auth.reset.error"]
-        let actualLabel = errorElement.label
+        let actualLabel = shownText(errorElement)
         observeError(errorElement, label: actualLabel, expected: "INVALID OR EXPIRED CODE.")
         XCTAssertEqual(actualLabel, "INVALID OR EXPIRED CODE.")
         XCTAssertEqual(field("auth.reset.code").value as? String, code)
@@ -534,7 +564,7 @@ final class ResetCodeEntryUITests: XCTestCase {
         XCTAssertEqual(try receipts(1)[0].status, 400)
         try require(app.staticTexts["auth.reset.error"])
         let errorElement = app.staticTexts["auth.reset.error"]
-        let actualLabel = errorElement.label
+        let actualLabel = shownText(errorElement)
         observeError(errorElement, label: actualLabel, expected: "THIS CODE HAS EXPIRED. PLEASE REQUEST A NEW ONE.")
         XCTAssertEqual(actualLabel, "THIS CODE HAS EXPIRED. PLEASE REQUEST A NEW ONE.")
         XCTAssertEqual(field("auth.reset.code").value as? String, code)
