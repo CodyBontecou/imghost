@@ -253,7 +253,8 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
     'text/',
   ];
   
-  const isAllowedType = allowedTypes.some(type => file.type.startsWith(type));
+  const normalizedType = normalizeContentType(file.type);
+  const isAllowedType = normalizedType !== null && allowedTypes.some(type => normalizedType.startsWith(type));
   if (!isAllowedType) {
     return json({ error: 'Unsupported file type' }, 400);
   }
@@ -355,7 +356,7 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
   // Upload to R2 using the ArrayBuffer we already read
   await env.IMAGES.put(key, fileBuffer, {
     httpMetadata: {
-      contentType: file.type,
+      contentType: normalizedType,
     },
     customMetadata: {
       deleteToken,
@@ -373,7 +374,7 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
     key,
     file.name,
     file.size,
-    file.type,
+    normalizedType,
     deleteToken,
     expiresAt
   );
@@ -406,33 +407,49 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
   });
 }
 
+const SAFE_INLINE_CONTENT_TYPES = new Set([
+  'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp', 'image/avif',
+  'image/heic', 'image/heif', 'image/bmp', 'image/tiff',
+  'video/mp4', 'video/quicktime', 'video/x-msvideo', 'video/webm', 'video/mpeg', 'video/ogg',
+  'audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav', 'audio/mp4', 'audio/ogg', 'audio/webm',
+  'audio/aac', 'audio/flac', 'audio/x-m4a',
+  'application/pdf',
+  'text/plain',
+]);
+
 /**
- * Content types that are safe to render inline from our origin.
- * Anything else (HTML, XML, SVG, unknown) is served sandboxed as a download.
+ * Reduce a client/stored Content-Type to a single bare `type/subtype` token
+ * (parameters stripped, lowercased). Returns null for anything else, e.g.
+ * comma-joined or otherwise malformed values.
  */
-function isSafeInlineContentType(contentType: string): boolean {
+export function normalizeContentType(contentType: string | null | undefined): string | null {
+  if (!contentType) return null;
   const base = contentType.split(';')[0].trim().toLowerCase();
-  if (base === 'image/svg+xml') return false;
-  return (
-    base.startsWith('image/') ||
-    base.startsWith('video/') ||
-    base.startsWith('audio/') ||
-    base === 'application/pdf' ||
-    base === 'text/plain'
-  );
+  return /^[a-z0-9.+-]+\/[a-z0-9.+-]+$/.test(base) ? base : null;
 }
 
-function applyFileSafetyHeaders(headers: Headers, contentType: string): void {
+/** Content type we are willing to emit for a stored value. */
+function resolveServedContentType(stored: string | null | undefined): string {
+  const normalized = normalizeContentType(stored);
+  return normalized && SAFE_INLINE_CONTENT_TYPES.has(normalized)
+    ? normalized
+    : 'application/octet-stream';
+}
+
+function applyFileSafetyHeaders(headers: Headers, contentType: string | null | undefined): void {
+  const served = resolveServedContentType(contentType);
+  headers.set('Content-Type', served);
   headers.set('X-Content-Type-Options', 'nosniff');
-  if (!isSafeInlineContentType(contentType)) {
+  if (served !== 'application/pdf') {
     headers.set('Content-Security-Policy', "sandbox; default-src 'none'");
+  }
+  if (served === 'application/octet-stream') {
     headers.set('Content-Disposition', 'attachment');
   }
 }
 
 function buildFileHeaders(contentType: string, etag: string): Headers {
   const headers = new Headers();
-  headers.set('Content-Type', contentType);
   headers.set('Cache-Control', 'public, max-age=31536000');
   headers.set('ETag', etag);
   headers.set('Access-Control-Allow-Origin', '*');
@@ -472,7 +489,7 @@ async function handleGet(request: Request, env: Env, key: string): Promise<Respo
     );
   }
 
-  const contentType = object.httpMetadata?.contentType || 'application/octet-stream';
+  const contentType = normalizeContentType(object.httpMetadata?.contentType) || 'application/octet-stream';
 
   // If transforms requested, validate content type
   if (hasTransforms && !isTransformableContentType(contentType)) {
@@ -530,7 +547,7 @@ async function handleGet(request: Request, env: Env, key: string): Promise<Respo
     headers.set('Vary', 'Accept'); // Important for format=auto
     headers.set('X-Image-Optimized', 'true');
     headers.set('Access-Control-Allow-Origin', '*');
-    applyFileSafetyHeaders(headers, transformedResponse.headers.get('Content-Type') || contentType);
+    applyFileSafetyHeaders(headers, transformedResponse.headers.get('Content-Type'));
 
     return new Response(transformedResponse.body, {
       status: 200,

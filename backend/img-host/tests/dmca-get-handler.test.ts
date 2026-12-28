@@ -118,7 +118,30 @@ describe('Response headers for served files', () => {
   it('keeps image/png inline with nosniff', async () => {
     const res = await get('image/png');
     expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
-    expect(res.headers.get('Content-Security-Policy')).toBeNull();
+    expect(res.headers.get('Content-Security-Policy')).toContain('sandbox');
     expect(res.headers.get('Content-Disposition')).toBeNull();
+  });
+});
+
+describe('content-type hardening on GET', () => {
+  for (const stored of ['audio/x, text/html', 'video/mp4,text/html', 'audio/x+xml', 'text/html', 'image/svg+xml']) {
+    it(`serves ${stored} as sandboxed attachment`, async () => {
+      const env = createEnv(0);
+      env.IMAGES.get = vi.fn().mockResolvedValue(createMockR2Object(stored));
+      const res = await worker.fetch(new Request('https://imghost.isolated.tech/abc123.png'), env, {} as any);
+      expect(res.headers.get('Content-Type')).toBe('application/octet-stream');
+      expect(res.headers.get('Content-Type')).not.toContain('text/html');
+      expect(res.headers.get('Content-Disposition')).toBe('attachment');
+      expect(res.headers.get('Content-Security-Policy')).toContain('sandbox');
+    });
+  }
+
+  it('serves png inline with sandbox CSP and normalized type', async () => {
+    const env = createEnv(0);
+    env.IMAGES.get = vi.fn().mockResolvedValue(createMockR2Object('IMAGE/PNG; charset=x'));
+    const res = await worker.fetch(new Request('https://imghost.isolated.tech/abc123.png'), env, {} as any);
+    expect(res.headers.get('Content-Type')).toBe('image/png');
+    expect(res.headers.get('Content-Disposition')).toBeNull();
+    expect(res.headers.get('Content-Security-Policy')).toContain('sandbox');
   });
 });
