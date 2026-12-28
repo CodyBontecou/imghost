@@ -327,8 +327,10 @@ export async function handleRefreshToken(request: Request, env: Env): Promise<Re
 
     // Optionally rotate refresh token (recommended for security)
     const newRefreshToken = Auth.generateSecureToken();
-    await db.revokeRefreshToken(refresh_token);
-    await db.createRefreshToken(user.id, newRefreshToken, 30 * 24 * 60 * 60 * 1000);
+    const rotated = await db.rotateRefreshToken(refresh_token, user.id, newRefreshToken, 30 * 24 * 60 * 60 * 1000);
+    if (!rotated) {
+      return json({ error: 'Invalid or expired refresh token' }, 401);
+    }
 
     return json({
       access_token: accessToken,
@@ -341,7 +343,7 @@ export async function handleRefreshToken(request: Request, env: Env): Promise<Re
       is_anonymous: user.is_anonymous === 1
     });
   } catch (error) {
-    console.error('Refresh token error:', error);
+    console.error('Refresh token failed');
     return json({ error: 'Invalid request body' }, 400);
   }
 }
@@ -391,7 +393,12 @@ export async function handleForgotPassword(request: Request, env: Env): Promise<
 
     // Generate password reset token
     const resetToken = Auth.generateSecureToken();
-    await db.setPasswordResetToken(user.id, resetToken, 60 * 60 * 1000); // 1 hour
+    if (!await db.setPasswordResetToken(user.id, user.email, user.password_hash, resetToken, 60 * 60 * 1000)) {
+      // A conversion/password change beat this lookup. Do not rebind or mail a code.
+      return json({
+        message: 'If an account exists with this email, you will receive password reset instructions.'
+      });
+    }
 
     // Both native clients already have a Reset Code field; do not advertise a web form.
     try {

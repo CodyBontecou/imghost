@@ -244,7 +244,7 @@ describe('emailed password reset through worker routes', () => {
     const hashPassword = Auth.hashPassword.bind(Auth);
     vi.spyOn(Auth, 'hashPassword').mockImplementation(async password => {
       if (change === 'expires') vi.spyOn(Date, 'now').mockReturnValue(user.password_reset_token_expires!);
-      else await db.setPasswordResetToken(user.id, 'replacement-code', 3600000);
+      else await db.setPasswordResetToken(user.id, user.email, user.password_hash, 'replacement-code', 3600000);
       return hashPassword(password);
     });
     expect((await reset(code)).status).toBe(400);

@@ -108,6 +108,12 @@ struct MacLoginView: View {
                             MacBrutalTextField(label: String(localized: "auth.login.field.password"), text: $password, isSecure: true)
                         }
 
+                        if let message = authState.sessionStorageMessage {
+                            Text(verbatim: message)
+                                .font(.callout)
+                                .foregroundStyle(Color.brutalError)
+                                .accessibilityIdentifier("auth.sessionStorageError")
+                        }
                         // Error
                         if let errorMessage = errorMessage {
                             Text(errorMessage.uppercased())
@@ -205,7 +211,7 @@ struct MacLoginView: View {
                     email: email.trimmingCharacters(in: .whitespaces),
                     password: password
                 )
-                await authState.setAuthenticated(response: response)
+                try await authState.setAuthenticated(response: response)
             } catch let error as AuthError {
                 await MainActor.run { errorMessage = error.errorDescription }
             } catch {
@@ -222,7 +228,7 @@ struct MacLoginView: View {
         Task {
             do {
                 let response = try await AuthService.shared.continueAnonymously()
-                await authState.setAuthenticated(response: response)
+                try await authState.setAuthenticated(response: response)
             } catch let error as AuthError {
                 await MainActor.run { errorMessage = error.errorDescription }
             } catch {
@@ -255,7 +261,7 @@ struct MacLoginView: View {
             Task {
                 do {
                     let response = try await AuthService.shared.signInWithApple(result: appleResult)
-                    await authState.setAuthenticated(response: response)
+                    try await authState.setAuthenticated(response: response)
                 } catch let error as AuthError {
                     await MainActor.run { errorMessage = error.errorDescription }
                 } catch {
