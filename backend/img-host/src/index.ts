@@ -435,6 +435,74 @@ function buildFileHeaders(contentType: string, etag: string): Headers {
   return headers;
 }
 
+type ByteRange = { offset: number; length: number };
+
+/**
+ * Parse a Range header for a file of `size` bytes.
+ * Returns null when the whole file should be sent (no header, several ranges, or a header
+ * we don't understand, which RFC 9110 says to ignore) and 'unsatisfiable' for a 416.
+ */
+export function parseByteRange(header: string | null, size: number): ByteRange | 'unsatisfiable' | null {
+  const match = header?.trim().match(/^bytes=(\d*)-(\d*)$/i);
+  if (!match || (match[1] === '' && match[2] === '')) return null;
+
+  if (match[1] === '') {
+    // Suffix range: the last N bytes
+    const length = Math.min(Number(match[2]), size);
+    return length > 0 ? { offset: size - length, length } : 'unsatisfiable';
+  }
+
+  const start = Number(match[1]);
+  const end = match[2] === '' ? size - 1 : Math.min(Number(match[2]), size - 1);
+  if (match[2] !== '' && Number(match[2]) < start) return null;
+  if (start >= size) return 'unsatisfiable';
+  return { offset: start, length: end - start + 1 };
+}
+
+/** Serve an original file, honouring Range (Safari needs 206 responses to play video). */
+async function serveOriginal(
+  request: Request,
+  env: Env,
+  key: string,
+  object: R2ObjectBody,
+  contentType: string
+): Promise<Response> {
+  const headers = buildFileHeaders(contentType, object.httpEtag);
+  headers.set('Accept-Ranges', 'bytes');
+
+  // If-Range: only send a part when the client's copy is still the current file.
+  const ifRange = request.headers.get('If-Range');
+  const range = request.method === 'GET' && (!ifRange || ifRange === object.httpEtag)
+    ? parseByteRange(request.headers.get('Range'), object.size)
+    : null;
+
+  if (range === 'unsatisfiable') {
+    await object.body.cancel();
+    return new Response(null, {
+      status: 416,
+      headers: {
+        'Content-Range': `bytes */${object.size}`,
+        'Accept-Ranges': 'bytes',
+        'Access-Control-Allow-Origin': '*',
+      },
+    });
+  }
+
+  if (range) {
+    await object.body.cancel();
+    const part = await env.IMAGES.get(key, { range });
+    if (!part) {
+      return json({ error: 'Not found' }, 404);
+    }
+    headers.set('Content-Range', `bytes ${range.offset}-${range.offset + range.length - 1}/${object.size}`);
+    headers.set('Content-Length', String(range.length));
+    return new Response(part.body, { status: 206, headers });
+  }
+
+  headers.set('Content-Length', String(object.size));
+  return new Response(object.body, { headers });
+}
+
 async function handleGet(request: Request, env: Env, key: string): Promise<Response> {
   const url = new URL(request.url);
 
@@ -480,9 +548,7 @@ async function handleGet(request: Request, env: Env, key: string): Promise<Respo
 
   // If no transforms, serve original image directly
   if (!hasTransforms) {
-    const headers = buildFileHeaders(contentType, object.httpEtag);
-
-    return new Response(object.body, { headers });
+    return serveOriginal(request, env, key, object, contentType);
   }
 
   // Apply image transformations using Cloudflare Image Resizing
@@ -1253,8 +1319,30 @@ async function runExpiredImageCleanup(env: Env): Promise<void> {
   console.log(`[cleanup] Deleted ${deleted} expired images (${failed} R2 failures)`);
 }
 
-export default {
+const PUBLIC_PAGE_PATHS = new Set(['/', '/privacy', '/terms', '/blog', '/health']);
+
+/** Public pages and files: GETs with no side effects, so HEAD can mirror them. */
+function isPublicReadPath(path: string): boolean {
+  return (
+    PUBLIC_PAGE_PATHS.has(path) ||
+    path.startsWith('/blog/') ||
+    /^\/locales\/[A-Za-z-]{2,10}\.json$/.test(path) ||
+    /^\/[a-zA-Z0-9-]+\.[a-zA-Z0-9]+$/.test(path)
+  );
+}
+
+const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    // HEAD mirrors GET without the body. Link checkers and unfurlers send it first.
+    // Not for other GET routes: /auth/verify-email changes data.
+    if (request.method === 'HEAD' && isPublicReadPath(new URL(request.url).pathname)) {
+      const headers = new Headers(request.headers);
+      headers.delete('Range'); // Range is only defined for GET
+      const response = await worker.fetch(new Request(request.url, { headers }), env, ctx);
+      await response.body?.cancel();
+      return new Response(null, { status: response.status, headers: response.headers });
+    }
+
     const url = new URL(request.url);
     const path = url.pathname;
     const method = request.method;
@@ -1505,3 +1593,5 @@ export default {
     ctx.waitUntil(runExpiredImageCleanup(env));
   },
 };
+
+export default worker;
