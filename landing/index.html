@@ -1031,68 +1031,12 @@
             gap: 24px;
         }
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .form-label {
-            font-size: 10px;
-            letter-spacing: var(--tracking-wider);
-            text-transform: uppercase;
-            color: var(--brutal-text-tertiary);
-        }
-
-        .form-input {
-            background: var(--brutal-bg);
-            border: 1px solid var(--brutal-border);
-            padding: 14px 16px;
-            font-family: var(--font-mono);
-            font-size: 14px;
-            color: var(--brutal-text-primary);
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .form-input:focus {
-            border-color: var(--brutal-text-primary);
-        }
-
-        .form-input::placeholder {
-            color: var(--brutal-text-tertiary);
-        }
-
-        .form-error {
-            font-size: 11px;
-            color: var(--brutal-error);
-            margin-top: 4px;
-        }
-
         .auth-error {
             background: rgba(255, 69, 58, 0.1);
             border: 1px solid var(--brutal-error);
             padding: 12px 16px;
             font-size: 12px;
             color: var(--brutal-error);
-        }
-
-        .auth-footer {
-            margin-top: 32px;
-            text-align: center;
-            font-size: 12px;
-            color: var(--brutal-text-secondary);
-        }
-
-        .auth-footer a {
-            color: var(--brutal-text-primary);
-            text-decoration: none;
-            border-bottom: 1px solid var(--brutal-border);
-            cursor: pointer;
-        }
-
-        .auth-footer a:hover {
-            border-color: var(--brutal-text-primary);
         }
 
         /* Dashboard */
@@ -2277,6 +2221,10 @@
                 API_URL: 'https://imghost.isolated.tech',
                 AUTH_STORAGE_KEY: 'imghost_auth',
                 TOKEN_REFRESH_MARGIN: 5 * 60 * 1000, // 5 minutes before expiry
+                // Services ID in Apple Developer; its return URL must equal APPLE_REDIRECT_URI.
+                APPLE_CLIENT_ID: 'com.codybontecou.imghost.web',
+                APPLE_REDIRECT_URI: 'https://imghost.isolated.tech/',
+                APPLE_SCRIPT_URL: 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js',
             };
         })();
 
@@ -2444,20 +2392,8 @@
                     }
                 },
 
-                async login(email, password) {
-                    const data = await API.post('/auth/login', { email, password });
-                    saveTokens({
-                        access_token: data.access_token,
-                        refresh_token: data.refresh_token,
-                        expires_at: data.expires_at,
-                    });
-                    const user = await API.get('/user');
-                    State.set({ user });
-                    return user;
-                },
-
-                async register(email, password) {
-                    const data = await API.post('/auth/register', { email, password });
+                async signInWithApple(identityToken) {
+                    const data = await API.post('/auth/apple', { identity_token: identityToken });
                     saveTokens({
                         access_token: data.access_token,
                         refresh_token: data.refresh_token,
@@ -2539,7 +2475,7 @@
                                 <li><a href="/blog/">Blog</a></li>
                             </ul>
                             <div class="nav-auth">
-                                <button class="nav-auth-link" onclick="Router.navigate('/login')">Web Login</button>
+                                <button class="nav-auth-link" onclick="Router.navigate('/login')">Sign In</button>
                                 <a class="nav-cta" href="https://apps.apple.com/us/app/imghost/id6758588596">Download</a>
                             </div>
                         </div>
@@ -2612,127 +2548,87 @@
                     <div class="auth-container">
                         <div class="auth-card">
                             <div class="auth-header">
-                                <h1 class="auth-title">Web Login</h1>
-                                <p class="auth-subtitle">For existing imghost accounts. Uploads start in the iPhone app or native share extension.</p>
+                                <h1 class="auth-title">Sign In</h1>
+                                <p class="auth-subtitle">Use the same Apple Account as in the imghost app to see your images and copy links.</p>
                             </div>
-                            <form class="auth-form" onsubmit="Views.handleLogin(event)">
-                                <div id="auth-error"></div>
-                                <div class="form-group">
-                                    <label class="form-label">Email</label>
-                                    <input type="email" name="email" class="form-input" placeholder="you@example.com" required>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Password</label>
-                                    <input type="password" name="password" class="form-input" placeholder="Enter password" required>
-                                </div>
-                                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
-                                    Login
+                            <div class="auth-form">
+                                <div id="auth-error" role="alert"></div>
+                                <button type="button" id="apple-sign-in" class="btn-primary" style="width: 100%; justify-content: center; text-transform: none; font-size: 14px;" onclick="Views.handleAppleSignIn()" disabled>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                                    </svg>
+                                    <span>Sign in with Apple</span>
                                 </button>
-                            </form>
+                            </div>
                             <div class="auth-alt-action">
                                 <a href="https://apps.apple.com/us/app/imghost/id6758588596" class="btn-secondary" style="justify-content: center;">Download App Store App</a>
-                                <p class="auth-note">New users should install the app first. Web signup is secondary for dashboard/API access.</p>
-                            </div>
-                            <div class="auth-footer">
-                                Need a web account? <a onclick="Router.navigate('/register')">Create one</a>
+                                <p class="auth-note">New to imghost? Uploads start in the app.</p>
                             </div>
                         </div>
                     </div>
                 `;
             }
 
-            async function handleLogin(event) {
-                event.preventDefault();
-                const form = event.target;
-                const email = form.email.value;
-                const password = form.password.value;
-                const errorDiv = document.getElementById('auth-error');
-                const submitBtn = form.querySelector('button[type="submit"]');
+            let appleScript = null;
 
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Logging in...';
-                errorDiv.innerHTML = '';
+            function loadAppleScript() {
+                appleScript ??= new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = Config.APPLE_SCRIPT_URL;
+                    script.onload = () => {
+                        AppleID.auth.init({
+                            clientId: Config.APPLE_CLIENT_ID,
+                            scope: 'name email',
+                            redirectURI: Config.APPLE_REDIRECT_URI,
+                            usePopup: true,
+                        });
+                        resolve();
+                    };
+                    script.onerror = () => {
+                        appleScript = null; // Let the next visit try again
+                        reject(new Error('Apple sign-in did not load'));
+                    };
+                    document.head.appendChild(script);
+                });
+                return appleScript;
+            }
+
+            function showAuthError(message) {
+                const errorDiv = document.getElementById('auth-error');
+                if (!errorDiv) return;
+                errorDiv.className = message ? 'auth-error' : '';
+                errorDiv.textContent = message;
+            }
+
+            // The button stays off until Apple's script is ready: browsers only allow
+            // the popup when it opens directly from the click.
+            async function prepareAppleSignIn() {
+                try {
+                    await loadAppleScript();
+                    const button = document.getElementById('apple-sign-in');
+                    if (button) button.disabled = false;
+                } catch {
+                    showAuthError('Could not load Sign in with Apple. Check your connection or ad blocker, then reload the page.');
+                }
+            }
+
+            async function handleAppleSignIn() {
+                const button = document.getElementById('apple-sign-in');
+                button.disabled = true;
+                showAuthError('');
 
                 try {
-                    await Auth.login(email, password);
+                    const result = await AppleID.auth.signIn();
+                    await Auth.signInWithApple(result.authorization.id_token);
                     Components.showToast('Welcome back!');
                     Router.navigate('/dashboard');
                 } catch (error) {
-                    errorDiv.innerHTML = `<div class="auth-error">${error.message}</div>`;
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Login';
-                }
-            }
-
-            function register() {
-                return `
-                    <div class="auth-container">
-                        <div class="auth-card">
-                            <div class="auth-header">
-                                <h1 class="auth-title">Web Account</h1>
-                                <p class="auth-subtitle">Secondary path for dashboard/API access. The primary upload flow is the App Store app.</p>
-                            </div>
-                            <form class="auth-form" onsubmit="Views.handleRegister(event)">
-                                <div id="auth-error"></div>
-                                <div class="form-group">
-                                    <label class="form-label">Email</label>
-                                    <input type="email" name="email" class="form-input" placeholder="you@example.com" required>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Password</label>
-                                    <input type="password" name="password" class="form-input" placeholder="Min 8 characters" required minlength="8">
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Confirm Password</label>
-                                    <input type="password" name="confirmPassword" class="form-input" placeholder="Repeat password" required>
-                                </div>
-                                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
-                                    Create Web Account
-                                </button>
-                            </form>
-                            <div class="auth-alt-action">
-                                <a href="https://apps.apple.com/us/app/imghost/id6758588596" class="btn-secondary" style="justify-content: center;">Download App Store App</a>
-                                <p class="auth-note">Use the iPhone app to upload from Share Sheet and start the App Store-managed trial.</p>
-                            </div>
-                            <div class="auth-footer">
-                                Already have an account? <a onclick="Router.navigate('/login')">Web login</a>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            async function handleRegister(event) {
-                event.preventDefault();
-                const form = event.target;
-                const email = form.email.value;
-                const password = form.password.value;
-                const confirmPassword = form.confirmPassword.value;
-                const errorDiv = document.getElementById('auth-error');
-                const submitBtn = form.querySelector('button[type="submit"]');
-
-                if (password !== confirmPassword) {
-                    errorDiv.innerHTML = '<div class="auth-error">Passwords do not match</div>';
-                    return;
-                }
-
-                if (password.length < 8) {
-                    errorDiv.innerHTML = '<div class="auth-error">Password must be at least 8 characters</div>';
-                    return;
-                }
-
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Creating account...';
-                errorDiv.innerHTML = '';
-
-                try {
-                    await Auth.register(email, password);
-                    Components.showToast('Account created!');
-                    Router.navigate('/dashboard');
-                } catch (error) {
-                    errorDiv.innerHTML = `<div class="auth-error">${error.message}</div>`;
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Create Web Account';
+                    // Apple rejects with { error: code }; closing the popup is not a failure.
+                    const cancelled = ['popup_closed_by_user', 'user_cancelled_authorize', 'user_trigger_new_signin_flow'];
+                    if (!cancelled.includes(error?.error)) {
+                        showAuthError(error instanceof Error ? error.message : 'Sign in with Apple failed. Please try again.');
+                    }
+                    button.disabled = false;
                 }
             }
 
@@ -2961,11 +2857,10 @@
             return {
                 landing,
                 login,
-                register,
                 dashboard,
                 settings,
-                handleLogin,
-                handleRegister,
+                prepareAppleSignIn,
+                handleAppleSignIn,
                 toggleCopyMenu,
                 copyUrl,
                 confirmDelete,
@@ -2982,7 +2877,7 @@
             const routes = {
                 '/': { view: 'landing', protected: false },
                 '/login': { view: 'login', protected: false, guestOnly: true },
-                '/register': { view: 'register', protected: false, guestOnly: true },
+                '/register': { view: 'login', protected: false, guestOnly: true }, // old links
                 '/dashboard': { view: 'dashboard', protected: true },
                 '/settings': { view: 'settings', protected: true },
             };
@@ -3019,6 +2914,10 @@
                 const app = document.getElementById('app');
                 app.className = `view-${route.view}`;
                 app.innerHTML = Views[route.view]();
+
+                if (route.view === 'login') {
+                    Views.prepareAppleSignIn();
+                }
 
                 // Load data for dashboard
                 if (route.view === 'dashboard' && State.get('images').length === 0) {

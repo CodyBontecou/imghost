@@ -14,6 +14,8 @@ interface Env {
   BASE_URL?: string;
   APPLE_CLIENT_ID?: string;
   APPLE_MAC_CLIENT_ID?: string;
+  /** Services ID used by the website. */
+  APPLE_WEB_CLIENT_ID?: string;
   AWS_ACCESS_KEY_ID?: string;
   AWS_SECRET_ACCESS_KEY?: string;
   AWS_REGION?: string;
@@ -673,7 +675,7 @@ export async function handleDeleteAccount(request: Request, env: Env, r2Bucket: 
  * Request body:
  * {
  *   identity_token: string,    // JWT from ASAuthorizationAppleIDCredential
- *   user_identifier: string,   // User ID from ASAuthorizationAppleIDCredential
+ *   user_identifier?: string,  // User ID from ASAuthorizationAppleIDCredential (apps only)
  *   email?: string,           // Only provided on first sign-in
  *   full_name?: {             // Only provided on first sign-in
  *     given_name?: string,
@@ -703,7 +705,7 @@ export async function handleAppleSignIn(request: Request, env: Env): Promise<Res
 
     const body = await request.json() as {
       identity_token: string;
-      user_identifier: string;
+      user_identifier?: string;
       email?: string;
       full_name?: {
         given_name?: string;
@@ -713,22 +715,23 @@ export async function handleAppleSignIn(request: Request, env: Env): Promise<Res
 
     const { identity_token, user_identifier } = body;
 
-    if (!identity_token || !user_identifier) {
-      return json({ error: 'identity_token and user_identifier are required' }, 400);
+    if (!identity_token) {
+      return json({ error: 'identity_token is required' }, 400);
     }
 
     // Verify the identity token with Apple
-    // Accept both iOS and macOS bundle IDs
+    // Accept the iOS and macOS bundle IDs and the website's Services ID
     const iosClientId = env.APPLE_CLIENT_ID || 'com.codybontecou.imghost';
     const macClientId = env.APPLE_MAC_CLIENT_ID || `${iosClientId}.mac`;
-    const tokenPayload = await AppleAuth.verifyIdentityToken(identity_token, [iosClientId, macClientId]);
+    const webClientId = env.APPLE_WEB_CLIENT_ID || `${iosClientId}.web`;
+    const tokenPayload = await AppleAuth.verifyIdentityToken(identity_token, [iosClientId, macClientId, webClientId]);
 
     if (!tokenPayload) {
       return json({ error: 'Invalid Apple identity token' }, 401);
     }
 
-    // Verify the user identifier matches the token's subject
-    if (tokenPayload.sub !== user_identifier) {
+    // The apps also send the user identifier; it must match the token's subject
+    if (user_identifier && tokenPayload.sub !== user_identifier) {
       return json({ error: 'User identifier mismatch' }, 401);
     }
 

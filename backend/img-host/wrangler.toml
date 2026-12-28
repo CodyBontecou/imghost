@@ -22,6 +22,8 @@ crons = ["0 2 * * *"]
 
 [vars]
 APPLE_CLIENT_ID = "com.codybontecou.imghost"
+# Services ID for Sign in with Apple on the website (landing/index.html uses the same value)
+APPLE_WEB_CLIENT_ID = "com.codybontecou.imghost.web"
 APPLE_BUNDLE_ID = "com.codybontecou.imghost"
 # Production accepts only Production-environment App Store transactions.
 # Do NOT set APPLE_ALLOW_SANDBOX = "true" here; enable it only in a dev/staging
