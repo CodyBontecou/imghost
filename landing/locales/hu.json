@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "Az imghost az iPhone-on lévő fotóból vagy képernyőfotóból letisztult, tárhelyen elérhető URL-t készít. Másold nyers, Markdown, HTML, BBCode, Obsidian vagy egyéni linkformátumban.",
   "landing.download_on_app_store": "Letöltés az App Store-ból",
   "landing.support": "Támogatás",
-  "landing.static_fallback_loaded_javascript_adds": "A statikus tartalék oldal töltődött be. A webes bejelentkezést és irányítópultot a JavaScript adja hozzá, de az App Store-os letöltés és a termékadatok nélküle is működnek.",
-  "landing.static_product_facts": "Statikus termékadatok",
   "landing.share_sheet_uploads_direct_links": "Feltöltés a megosztási lapról. Közvetlen linkek. Tömeges exportálás. Fizetés az App Store-ban.",
   "landing.formats": "Formátumok",
   "landing.raw_url_markdown_html_bbcode": "Nyers URL, Markdown, HTML, BBCode, Obsidian vagy egyéni sablonok.",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "Van webes feltöltő?",
   "landing.not_as_the_main_flow": "Nem ez a fő folyamat. A webes irányítópult a meglévő fiókokhoz, a galériához/előzményekhez és linkek másolásához való. A feltöltés az iPhone megosztási lapjára és a natív kliensekre lett tervezve.",
   "landing.what_platforms_are_supported": "Mely platformok támogatottak?",
-  "landing.the_app_store_app_targets": "Az App Store-os app iPhone-os és iPades használatra készült. A kódbázis macOS-appot és megosztási bővítményt is tartalmaz; az elérhetőség az App Store-ban lévő aktuális kiadástól függ.",
   "landing.how_is_this_different_from": "Miben más ez, mint az Imgur, az iCloud vagy a Dropbox?",
   "landing.imgur_is_a_public_media": "Az Imgur nyilvános médiaplatform. Az iCloud és a Dropbox fájlszinkronizáló és -megosztó csomagok. Az imghost szűkebb célú: tölts fel a natív megosztási lapról, és azonnal kapj közvetlen, beágyazásra kész linket.",
   "landing.install_imghost_from_the_app": "Telepítsd az imghostot az App Store-ból. Kezdd a 7 napos Pro próbaidőszakkal, és csak akkor tartsd meg a havi vagy éves előfizetést, ha kiérdemli a helyét a megosztási lapodon."

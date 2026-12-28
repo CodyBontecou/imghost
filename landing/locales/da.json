@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "imghost forvandler et foto eller skærmbillede på din iPhone til en ren hostet URL. Kopiér rå, Markdown-, HTML-, BBCode-, Obsidian- eller tilpassede linkformater.",
   "landing.download_on_app_store": "Hent i App Store",
   "landing.support": "Support",
-  "landing.static_fallback_loaded_javascript_adds": "Statisk reserveversion indlæst. JavaScript tilføjer weblogin/oversigten, men download fra App Store og produktoplysningerne virker uden.",
-  "landing.static_product_facts": "Statiske produktfakta",
   "landing.share_sheet_uploads_direct_links": "Upload fra delingsarket. Direkte links. Masseeksport. Betaling via App Store.",
   "landing.formats": "Formater",
   "landing.raw_url_markdown_html_bbcode": "Rå URL, Markdown, HTML, BBCode, Obsidian eller tilpassede skabeloner.",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "Kan man uploade via nettet?",
   "landing.not_as_the_main_flow": "Ikke som den primære metode. Weboversigten er til eksisterende konti, galleri/historik og kopiering af links. Upload er designet til iPhones delingsark og indbyggede klienter.",
   "landing.what_platforms_are_supported": "Hvilke platforme understøttes?",
-  "landing.the_app_store_app_targets": "Appen i App Store er rettet mod arbejdsgange på iPhone/iPad. Kodebasen indeholder også targets til en macOS-app og en delingsudvidelse; tilgængeligheden afhænger af den aktuelle udgivelse i App Store.",
   "landing.how_is_this_different_from": "Hvordan adskiller det sig fra Imgur, iCloud eller Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur er en offentlig medieplatform. iCloud og Dropbox er pakker til filsynkronisering og -deling. imghost er mere snæver: Upload fra det indbyggede delingsark, og få straks et direkte link, der er klar til indlejring.",
   "landing.install_imghost_from_the_app": "Installer imghost fra App Store. Start med 7 dages Pro-prøveperiode, og behold kun den månedlige eller årlige betaling, hvis appen gør sig fortjent til en plads i dit delingsark."

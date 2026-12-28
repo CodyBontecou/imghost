@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "imghost превращает фото или скриншот с вашего iPhone в аккуратный URL на хостинге. Копируйте прямую ссылку, Markdown, HTML, BBCode, формат для Obsidian или свой.",
   "landing.download_on_app_store": "Загрузить в App Store",
   "landing.support": "Поддержка",
-  "landing.static_fallback_loaded_javascript_adds": "Загружена статическая версия страницы. JavaScript добавляет веб-вход и панель управления, но загрузка из App Store и информация о продукте работают и без него.",
-  "landing.static_product_facts": "Факты о продукте",
   "landing.share_sheet_uploads_direct_links": "Загрузка из меню «Поделиться». Прямые ссылки. Массовый экспорт. Оплата через App Store.",
   "landing.formats": "Форматы",
   "landing.raw_url_markdown_html_bbcode": "Прямой URL, Markdown, HTML, BBCode, Obsidian или свои шаблоны.",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "Есть ли загрузка через веб?",
   "landing.not_as_the_main_flow": "Не как основной способ. Веб-панель предназначена для имеющихся аккаунтов, галереи и истории, а также копирования ссылок. Загрузка рассчитана на меню «Поделиться» на iPhone и нативные клиенты.",
   "landing.what_platforms_are_supported": "Какие платформы поддерживаются?",
-  "landing.the_app_store_app_targets": "Приложение из App Store рассчитано на сценарии iPhone и iPad. В коде есть также цели для приложения macOS и расширения «Поделиться»; их доступность зависит от текущей версии в App Store.",
   "landing.how_is_this_different_from": "Чем это отличается от Imgur, iCloud или Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur — публичная медиаплатформа. iCloud и Dropbox — сервисы синхронизации и обмена файлами. У imghost задача уже: загрузить из системного меню «Поделиться» и сразу получить прямую ссылку для встраивания.",
   "landing.install_imghost_from_the_app": "Установите imghost из App Store. Начните с 7-дневного пробного периода Pro, а месячную или годовую подписку оставьте, только если приложение заслужит место в вашем меню «Поделиться»."

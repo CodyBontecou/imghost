@@ -1,4 +1,4 @@
-Upload, host, and share your images instantly. imghost is fast image hosting, photo sharing, and private cloud storage in one simple app. Get direct links to your photos in seconds — no ads, no compression, no friction.
+Upload, host, and share your images instantly. imghost is fast image hosting, photo sharing, and cloud storage in one simple app. Get direct links to your photos in seconds — full quality by default, no ads, no friction.
 
 SHARE FROM ANYWHERE
 Use the Share Extension to upload images from any app. Select photos, tap Share, choose imghost, and get a link copied to your clipboard instantly. It works from Photos, Safari, Messages, or any app with sharing support.
@@ -11,20 +11,20 @@ Every upload gets a direct URL you can paste anywhere — forums, messages, emai
 
 FAST & SECURE
 • Cloud-hosted on a global CDN for fast delivery
-• Private by default — your images, your links
-• Encrypted storage keeps your data safe
+• Unlisted links — there is no public gallery or feed, and anyone you give a link to can open it
+• Encrypted in transit and at rest
 • No third-party tracking SDKs, no ads, no data selling
 
 FLEXIBLE UPLOADS
 • Upload photos, screenshots, and images up to 500MB
 • Supports JPEG, PNG, GIF, WebP, HEIC, and video formats
-• Adjustable upload quality to save storage space
+• Original quality by default, or choose a smaller size to save storage space
 • Multi-select support for batch uploads
 
 STAY ORGANIZED
 • Full upload history with thumbnails
 • Copy links anytime from your media library
-• Customizable link formats (direct URL, Markdown, HTML, BBCode)
+• Customizable link formats (direct URL, Markdown, Obsidian, HTML, BBCode, or your own template)
 • Export all your images as a ZIP archive
 
 PRO SUBSCRIPTION
@@ -35,6 +35,6 @@ Hosting requires an active subscription or trial. Eligible subscribers can start
 Both plans include 10GB storage, 500MB file size limit, and all features.
 
 PRIVACY
-imghost respects your privacy. We don't sell your data or show ads. We collect limited, privacy-safe product analytics to improve onboarding, uploads, subscriptions, and reliability. Your images are stored securely and only accessible through the links you share. Read our full privacy policy at https://imghost.isolated.tech/privacy
+imghost respects your privacy. We don't sell your data or show ads. We collect limited, privacy-safe product analytics to improve onboarding, uploads, subscriptions, and reliability. Your images are not listed anywhere. Anyone who has a link can open that image, so only share links with people you want to see it. Read our full privacy policy at https://imghost.isolated.tech/privacy
 
 Terms of Use: https://imghost.isolated.tech/terms

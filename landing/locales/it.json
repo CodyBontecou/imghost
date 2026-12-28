@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "imghost trasforma una foto o un'istantanea schermo sul tuo iPhone in un URL ospitato e pulito. Copia link in formato raw, Markdown, HTML, BBCode, Obsidian o personalizzato.",
   "landing.download_on_app_store": "Scarica su App Store",
   "landing.support": "Supporto",
-  "landing.static_fallback_loaded_javascript_adds": "Versione statica caricata. JavaScript aggiunge l'accesso web e la dashboard, ma il download da App Store e i dettagli del prodotto funzionano anche senza.",
-  "landing.static_product_facts": "Informazioni sul prodotto",
   "landing.share_sheet_uploads_direct_links": "Caricamenti dal foglio di condivisione. Link diretti. Esportazione in blocco. Fatturazione App Store.",
   "landing.formats": "Formati",
   "landing.raw_url_markdown_html_bbcode": "URL raw, Markdown, HTML, BBCode, Obsidian o modelli personalizzati.",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "Si può caricare dal web?",
   "landing.not_as_the_main_flow": "Non come modalità principale. La dashboard web serve per gli account esistenti, la galleria e la cronologia e la copia dei link. Il caricamento è pensato per il foglio di condivisione di iPhone e le app native.",
   "landing.what_platforms_are_supported": "Quali piattaforme sono supportate?",
-  "landing.the_app_store_app_targets": "L'app su App Store è pensata per l'uso su iPhone e iPad. Il codice include anche i target per l'app macOS e l'estensione di condivisione; la disponibilità dipende dalla versione attuale su App Store.",
   "landing.how_is_this_different_from": "In cosa è diverso da Imgur, iCloud o Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur è una piattaforma pubblica di contenuti multimediali. iCloud e Dropbox sono suite per sincronizzare e condividere file. imghost fa una cosa più mirata: carichi dal foglio di condivisione nativo e ottieni subito un link diretto pronto da incorporare.",
   "landing.install_imghost_from_the_app": "Installa imghost da App Store. Inizia con la prova Pro di 7 giorni, poi mantieni l'abbonamento mensile o annuale solo se si merita un posto nel tuo foglio di condivisione."

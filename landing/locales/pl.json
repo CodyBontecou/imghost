@@ -6,8 +6,6 @@
   "landing.imghost_turns_a_photo_or": "imghost zamienia zdjęcie lub zrzut ekranu z iPhone’a w czysty, hostowany URL. Kopiuj jako sam link, Markdown, HTML, BBCode, Obsidian lub we własnym formacie.",
   "landing.download_on_app_store": "Pobierz w App Store",
   "landing.support": "Pomoc",
-  "landing.static_fallback_loaded_javascript_adds": "Wczytano wersję statyczną. JavaScript dodaje logowanie i panel w przeglądarce, ale pobieranie z App Store i informacje o produkcie działają bez niego.",
-  "landing.static_product_facts": "Fakty o produkcie",
   "landing.share_sheet_uploads_direct_links": "Przesyłanie z arkusza udostępniania. Bezpośrednie linki. Eksport zbiorczy. Płatności przez App Store.",
   "landing.formats": "Formaty",
   "landing.raw_url_markdown_html_bbcode": "Sam URL, Markdown, HTML, BBCode, Obsidian lub własne szablony.",
@@ -106,7 +104,6 @@
   "landing.is_there_a_web_uploader": "Czy można przesyłać przez przeglądarkę?",
   "landing.not_as_the_main_flow": "To nie jest główna droga. Panel w przeglądarce służy do istniejących kont, galerii i historii oraz kopiowania linków. Przesyłanie zaprojektowano z myślą o arkuszu udostępniania na iPhonie i natywnych aplikacjach.",
   "landing.what_platforms_are_supported": "Jakie platformy są obsługiwane?",
-  "landing.the_app_store_app_targets": "Aplikacja z App Store jest przeznaczona do pracy na iPhonie i iPadzie. Kod źródłowy zawiera też aplikację na macOS i rozszerzenia udostępniania; ich dostępność zależy od aktualnego wydania w App Store.",
   "landing.how_is_this_different_from": "Czym to się różni od Imgur, iCloud i Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur to publiczna platforma multimedialna. iCloud i Dropbox to pakiety do synchronizacji i udostępniania plików. imghost ma węższe zastosowanie: przesyłasz z natywnego arkusza udostępniania i od razu dostajesz bezpośredni link gotowy do osadzenia.",
   "landing.install_imghost_from_the_app": "Zainstaluj imghost z App Store. Zacznij od 7-dniowego okresu próbnego Pro, a plan miesięczny lub roczny zachowaj tylko, jeśli imghost zasłuży na miejsce w twoim arkuszu udostępniania."
