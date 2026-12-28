@@ -52,6 +52,9 @@ final class SubscriptionState: ObservableObject {
     /// Access must be granted by the backend for a current subscription or trial.
     @Published private var hasSubscriptionAccess = false
 
+    /// Images already on the server stay the user's, with or without a plan.
+    @Published private(set) var hasStoredUploads = false
+
     var hasAccess: Bool {
         switch status {
         case .subscribed, .trialing, .cancelled:
@@ -66,6 +69,10 @@ final class SubscriptionState: ObservableObject {
     var shouldShowPaywall: Bool {
         !hasAccess && status != .loading && status != .error
     }
+
+    /// Only people with nothing stored are held at the paywall. Everyone else keeps their library,
+    /// links and account settings, and meets the paywall when they upload.
+    var shouldBlockApp: Bool { shouldShowPaywall && !hasStoredUploads }
 
     var shouldNudgeUpgrade: Bool { false }
 
@@ -109,6 +116,9 @@ final class SubscriptionState: ObservableObject {
     func updateFromResponse(_ response: SubscriptionStatusResponse) {
         tier = response.tier
         hasSubscriptionAccess = response.hasAccess && response.tier != "free"
+        if let user = response.user {
+            hasStoredUploads = user.imageCount > 0
+        }
 
         switch response.status {
         case "active":
@@ -156,6 +166,7 @@ final class SubscriptionState: ObservableObject {
     func reset() {
         status = .loading
         hasSubscriptionAccess = false
+        hasStoredUploads = false
         tier = "free"
         trialDaysRemaining = nil
         currentPeriodEnd = nil

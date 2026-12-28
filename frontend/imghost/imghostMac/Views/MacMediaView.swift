@@ -213,7 +213,13 @@ struct MacMediaView: View {
             .help(String(localized: "media.button.sync.help"))
 
             // Upload button
-            Button(action: { showFileImporter = true }) {
+            Button(action: {
+                if subscriptionState.shouldShowPaywall {
+                    showPaywall = true
+                } else {
+                    showFileImporter = true
+                }
+            }) {
                 HStack(spacing: 6) {
                     Image(systemName: "arrow.up")
                         .font(.system(size: 11, weight: .semibold))
@@ -474,6 +480,11 @@ struct MacMediaView: View {
     // MARK: - Upload Actions
 
     private func handleDrop(providers: [NSItemProvider]) {
+        guard !subscriptionState.shouldShowPaywall else {
+            showPaywall = true
+            return
+        }
+
         var fileURLs: [URL] = []
 
         let group = DispatchGroup()
@@ -495,6 +506,11 @@ struct MacMediaView: View {
     }
 
     private func handleFileImport(_ result: Result<[URL], Error>) {
+        guard !subscriptionState.shouldShowPaywall else {
+            showPaywall = true
+            return
+        }
+
         switch result {
         case .success(let urls):
             uploadFiles(urls, source: .filePicker)
@@ -504,6 +520,11 @@ struct MacMediaView: View {
     }
 
     private func handlePaste(providers: [NSItemProvider]) {
+        guard !subscriptionState.shouldShowPaywall else {
+            showPaywall = true
+            return
+        }
+
         if let pasteboardItems = NSPasteboard.general.pasteboardItems {
             var imageDataList: [(Data, String)] = []
 
