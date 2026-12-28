@@ -218,7 +218,9 @@ struct PaywallView: View {
                 Text(selectedTier.displayName.uppercased())
                     .brutalTypography(.mono, color: selectedTier.accentColor)
                     .tracking(1)
-                    .frame(width: 68, alignment: .center)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .frame(width: 88, alignment: .center)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
@@ -245,7 +247,9 @@ struct PaywallView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text(paidText)
                 .brutalTypography(.mono, color: paidText == "✓" ? selectedTier.accentColor : .white)
-                .frame(width: 68, alignment: .center)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .frame(width: 88, alignment: .center)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)

@@ -80,3 +80,8 @@
 "error.delete_failed.recovery" = "画像が既に削除されている可能性があります。";
 "error.email_not_verified.recovery" = "imghostアプリを開き、メールアドレスを確認してください。";
 "error.subscription_required.recovery" = "imghostProに登録してください。";
+
+// MARK: - Strings that had only shipped in English
+"share.error.description.free_tier_file_size" = "ファイルが無料プランのサイズ上限を超えています。";
+"share.error.description.free_tier_storage_full" = "無料ストレージがいっぱいです。続けるにはアップグレードしてください。";
+"share.error.description.free_tier_daily_limit" = "1日のアップロード上限に達しました。アップグレードすると無制限になります。";

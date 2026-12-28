@@ -33,7 +33,7 @@
 
 // MARK: - Auth — Login
 "auth.login.error.unexpected" = "予期しないエラーが発生しました。";
-"auth.login.error.apple_failed" = "Appleサインインに失敗しました: %@";
+"auth.login.error.apple_failed" = "Appleサインインに失敗しました。";
 "auth.login.error.apple_failed_detailed" = "Appleサインインに失敗しました: %@";
 
 // MARK: - Onboarding
@@ -423,3 +423,18 @@
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7日間無料。その後は%@、請求：%@。課金を避けるには、無料体験終了の24時間前までに解約してください。";
 "paywall.legal.subscription_notice" = "現在の期間が終了する24時間前までに解約しない限り、サブスクリプションは自動更新されます。App Storeのアカウント設定で管理・解約できます。";
+
+// MARK: - Strings that had only shipped in English
+"media.banner.upload_success_singular_ttl" = "%d件のファイルをアップロードしました（7日後に期限切れ）";
+"media.banner.upload_success_plural_ttl" = "%d件のファイルをアップロードしました（7日後に期限切れ）";
+"upload.drop_zone.hint" = "画像、動画、ファイル（最大500 MB）";
+"free.tier.export_blocked" = "エクスポートはPro機能です。";
+"detail.expires_in_days" = "あと%d日で期限切れ";
+"detail.expires_today" = "今日で期限切れ";
+"detail.permanent" = "無期限";
+"settings.badge.free" = "無料";
+"settings.link_format.label.width" = "デフォルトの幅";
+"settings.link_format.placeholder.width" = "例: 600";
+"settings.link_format.unit.px" = "px";
+"settings.link_format.hint.width" = "画像と動画のリンクに適用されます。指定しない場合は空欄にしてください。";
+"settings.export.mac.button.save_finder" = "Finderに保存";

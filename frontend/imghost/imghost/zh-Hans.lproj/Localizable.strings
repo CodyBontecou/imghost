@@ -288,3 +288,47 @@
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "免费试用7天，之后%@，计费方式：%@。请至少在试用结束前24小时取消，以免扣费。";
 "paywall.legal.subscription_notice" = "订阅将自动续订，除非您在当前订阅期结束前至少24小时取消。您可以在App Store账户设置中管理或取消订阅。";
+
+// MARK: - Strings that had only shipped in English
+"onboarding.page5.title" = "选择\n你的方案";
+"onboarding.page5.subtitle" = "";
+"settings.link_format.var.width" = "{width}";
+"settings.link_format.label.width" = "默认宽度";
+"settings.link_format.placeholder.width" = "例如 600";
+"settings.link_format.unit.px" = "px";
+"settings.link_format.hint.width" = "应用于图片和视频链接。留空则不设置宽度。";
+"settings.action.export.subtitle_free" = "Pro 功能，升级后即可导出";
+"settings.custom_format.var.width" = "{width}";
+"settings.custom_format.var.width.desc" = "- 默认宽度（px，如已设置）";
+"paywall.section.comparison" = "免费版与 PRO 对比";
+"paywall.comparison.row.storage" = "存储空间";
+"paywall.comparison.row.file_size" = "最大文件大小";
+"paywall.comparison.row.link_ttl" = "链接有效期";
+"paywall.comparison.row.export" = "导出 ZIP";
+"paywall.comparison.row.transforms" = "图片转换";
+"paywall.comparison.pro.link_ttl" = "永久";
+"paywall.button.subscribe" = "订阅";
+"paywall.tier.starter.name" = "STARTER";
+"paywall.tier.pro.name" = "PRO";
+"paywall.tier.ultimate.name" = "ULTIMATE";
+"paywall.billing.monthly" = "按月";
+"paywall.billing.yearly" = "按年";
+"subscription.badge.free" = "免费";
+"subscription.free.limits" = "1 GB 存储空间 · 永久链接";
+"subscription.free.upgrade_hint" = "升级以获得更多存储空间：10 GB 至 1 TB。";
+"upload.free_tier.ttl_notice" = "此文件将在 7 天后自动删除。";
+"detail.expires_in_days" = "%d 天后过期";
+"detail.expires_today" = "今天过期";
+"detail.permanent" = "永久";
+"error.free_tier_file_size.description" = "文件超出免费版的 50 MB 上限。";
+"error.free_tier_storage_full.description" = "你的免费存储空间（1 GB）已满。";
+"error.free_tier_daily_limit.description" = "免费版每天最多可上传 20 次。";
+"error.free_tier.upgrade_recovery" = "升级以获得更多存储空间：Starter（10 GB）、Pro（100 GB）或 Ultimate（1 TB）。";
+"settings.feedback.discord.title" = "加入我们的 Discord";
+"settings.feedback.discord.subtitle" = "在 Discord 上与我们聊天";
+"discord.banner.title" = "加入社区";
+"discord.banner.subtitle" = "在 Discord 上与我们聊天";
+"discord.banner.button.join" = "加入";
+"discord.banner.accessibility_label" = "加入 Discord 社区。";
+"discord.banner.button.join.accessibility_label" = "加入 Discord 社区。";
+"discord.banner.button.dismiss.accessibility_label" = "关闭 Discord 横幅。";

@@ -280,3 +280,47 @@
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7일 무료 체험 후 %@, 결제: %@. 요금이 청구되지 않으려면 체험 종료 최소 24시간 전에 취소하세요.";
 "paywall.legal.subscription_notice" = "현재 기간 종료 최소 24시간 전에 취소하지 않으면 구독이 자동 갱신됩니다. App Store 계정 설정에서 관리하거나 취소할 수 있습니다.";
+
+// MARK: - Strings that had only shipped in English
+"onboarding.page5.title" = "요금제\n선택";
+"onboarding.page5.subtitle" = "";
+"settings.link_format.var.width" = "{width}";
+"settings.link_format.label.width" = "기본 너비";
+"settings.link_format.placeholder.width" = "예: 600";
+"settings.link_format.unit.px" = "px";
+"settings.link_format.hint.width" = "이미지 및 동영상 링크에 적용됩니다. 지정하지 않으려면 비워 두세요.";
+"settings.action.export.subtitle_free" = "Pro 기능 — 내보내려면 업그레이드하세요";
+"settings.custom_format.var.width" = "{width}";
+"settings.custom_format.var.width.desc" = "- 기본 너비(px), 설정된 경우";
+"paywall.section.comparison" = "무료와 PRO 비교";
+"paywall.comparison.row.storage" = "저장 공간";
+"paywall.comparison.row.file_size" = "최대 파일 크기";
+"paywall.comparison.row.link_ttl" = "링크 유효 기간";
+"paywall.comparison.row.export" = "ZIP 내보내기";
+"paywall.comparison.row.transforms" = "이미지 변환";
+"paywall.comparison.pro.link_ttl" = "영구";
+"paywall.button.subscribe" = "구독하기";
+"paywall.tier.starter.name" = "STARTER";
+"paywall.tier.pro.name" = "PRO";
+"paywall.tier.ultimate.name" = "ULTIMATE";
+"paywall.billing.monthly" = "월간";
+"paywall.billing.yearly" = "연간";
+"subscription.badge.free" = "무료";
+"subscription.free.limits" = "저장 공간 1GB · 영구 링크";
+"subscription.free.upgrade_hint" = "업그레이드하고 저장 공간을 늘리세요(10GB~1TB).";
+"upload.free_tier.ttl_notice" = "이 파일은 7일 후 자동으로 삭제됩니다.";
+"detail.expires_in_days" = "%d일 후 만료";
+"detail.expires_today" = "오늘 만료";
+"detail.permanent" = "영구";
+"error.free_tier_file_size.description" = "파일이 무료 요금제의 한도(50MB)를 초과합니다.";
+"error.free_tier_storage_full.description" = "무료 저장 공간(1GB)이 가득 찼습니다.";
+"error.free_tier_daily_limit.description" = "무료 요금제은 하루 20회까지만 업로드할 수 있습니다.";
+"error.free_tier.upgrade_recovery" = "업그레이드하고 저장 공간을 늘리세요: Starter(10GB), Pro(100GB), Ultimate(1TB).";
+"settings.feedback.discord.title" = "Discord 참여하기";
+"settings.feedback.discord.subtitle" = "Discord에서 함께 이야기해요";
+"discord.banner.title" = "커뮤니티 참여하기";
+"discord.banner.subtitle" = "Discord에서 함께 이야기해요";
+"discord.banner.button.join" = "참여";
+"discord.banner.accessibility_label" = "Discord 커뮤니티에 참여하세요.";
+"discord.banner.button.join.accessibility_label" = "Discord 커뮤니티에 참여하세요.";
+"discord.banner.button.dismiss.accessibility_label" = "Discord 배너 닫기.";

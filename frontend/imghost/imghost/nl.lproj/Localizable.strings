@@ -280,3 +280,47 @@
 // MARK: - Subscription Trial
 "paywall.trial.renewal_format" = "7 dagen gratis, daarna %@, facturering: %@. Annuleer minstens 24 uur voor het einde van de proefperiode om kosten te voorkomen.";
 "paywall.legal.subscription_notice" = "Abonnementen worden automatisch verlengd tenzij je minstens 24 uur voor het einde van de huidige periode annuleert. Beheer of annuleer via je App Store-accountinstellingen.";
+
+// MARK: - Strings that had only shipped in English
+"onboarding.page5.title" = "KIES\nJE ABONNEMENT";
+"onboarding.page5.subtitle" = "";
+"settings.link_format.var.width" = "{width}";
+"settings.link_format.label.width" = "STANDAARDBREEDTE";
+"settings.link_format.placeholder.width" = "bijv. 600";
+"settings.link_format.unit.px" = "px";
+"settings.link_format.hint.width" = "Geldt voor links naar afbeeldingen en video’s. Laat leeg om geen breedte in te stellen.";
+"settings.action.export.subtitle_free" = "Pro-functie: upgrade om te exporteren";
+"settings.custom_format.var.width" = "{width}";
+"settings.custom_format.var.width.desc" = "- Standaardbreedte (px), indien ingesteld";
+"paywall.section.comparison" = "GRATIS VS. PRO";
+"paywall.comparison.row.storage" = "Opslag";
+"paywall.comparison.row.file_size" = "Max. bestandsgrootte";
+"paywall.comparison.row.link_ttl" = "Geldigheid van links";
+"paywall.comparison.row.export" = "ZIP-export";
+"paywall.comparison.row.transforms" = "Afbeeldingen aanpassen";
+"paywall.comparison.pro.link_ttl" = "Permanent";
+"paywall.button.subscribe" = "Abonneren";
+"paywall.tier.starter.name" = "STARTER";
+"paywall.tier.pro.name" = "PRO";
+"paywall.tier.ultimate.name" = "ULTIMATE";
+"paywall.billing.monthly" = "Maandelijks";
+"paywall.billing.yearly" = "Jaarlijks";
+"subscription.badge.free" = "GRATIS";
+"subscription.free.limits" = "1 GB opslag · permanente links";
+"subscription.free.upgrade_hint" = "Upgrade voor meer opslag: van 10 GB tot 1 TB.";
+"upload.free_tier.ttl_notice" = "Dit bestand wordt over 7 dagen automatisch verwijderd.";
+"detail.expires_in_days" = "Verloopt over %d dagen";
+"detail.expires_today" = "Verloopt vandaag";
+"detail.permanent" = "Permanent";
+"error.free_tier_file_size.description" = "Het bestand is te groot voor het gratis abonnement (limiet van 50 MB).";
+"error.free_tier_storage_full.description" = "Je gratis opslag (1 GB) is vol.";
+"error.free_tier_daily_limit.description" = "Het gratis abonnement is beperkt tot 20 uploads per dag.";
+"error.free_tier.upgrade_recovery" = "Upgrade voor meer opslag: Starter (10 GB), Pro (100 GB) of Ultimate (1 TB).";
+"settings.feedback.discord.title" = "Word lid van onze Discord";
+"settings.feedback.discord.subtitle" = "Chat met ons op Discord";
+"discord.banner.title" = "Word lid van de community";
+"discord.banner.subtitle" = "Chat met ons op Discord";
+"discord.banner.button.join" = "Meedoen";
+"discord.banner.accessibility_label" = "Word lid van de Discord-community.";
+"discord.banner.button.join.accessibility_label" = "Word lid van de Discord-community.";
+"discord.banner.button.dismiss.accessibility_label" = "Discord-banner sluiten.";
