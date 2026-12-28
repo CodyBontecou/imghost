@@ -4,9 +4,6 @@
    ========================================================= */
 
 // MARK: - Existing reset code entry
-"auth.forgot_password.button.existing_code" = "Ik heb al een herstelcode";
-"auth.forgot_password.request_accepted" = "Als er een account met dit e-mailadres bestaat, worden instructies voor het herstellen verzonden.";
-"auth.reset_password.button.back" = "Terug";
 
 // MARK: - Common Buttons
 "button.ok" = "OK";
@@ -35,76 +32,9 @@
 "label.copied" = "✓";
 
 // MARK: - Auth — Login
-"auth.login.title" = "INLOG-\nGEN";
-"auth.login.subtitle" = "TOEGANG TOT JE AFBEELDINGEN";
-"auth.login.field.email" = "E-mail";
-"auth.login.field.password" = "Wachtwoord";
-"auth.login.button.sign_in" = "Inloggen";
-"auth.login.button.forgot_password" = "Wachtwoord vergeten?";
-"auth.login.button.view_pro_plans" = "Bekijk Pro-abonnementen";
-"auth.login.prompt.no_account" = "GEEN ACCOUNT?";
-"auth.login.button.create_account" = "Maak er een aan";
-"auth.login.divider" = "of";
 "auth.login.error.unexpected" = "Er is een onverwachte fout opgetreden.";
-"auth.login.error.invalid_apple_credential" = "Ongeldige Apple ID-inloggegevens.";
-"auth.login.error.no_identity_token" = "Kan identiteitstoken niet ophalen.";
 "auth.login.error.apple_failed" = "Inloggen met Apple mislukt: %@";
-"auth.login.error.apple_failed_generic" = "Inloggen met Apple mislukt. Probeer het opnieuw.";
-"auth.login.error.apple_failed_simple" = "Inloggen met Apple mislukt.";
-
-// MARK: - Auth — Register
-"auth.register.title" = "ACCOUNT\nAANMAKEN";
-"auth.register.subtitle" = "BEGIN MET UPLOADEN";
-"auth.register.field.email" = "E-mail";
-"auth.register.field.password" = "Wachtwoord";
-"auth.register.field.confirm_password" = "Bevestig wachtwoord";
-"auth.register.requirement.min_chars" = "Minimaal 8 tekens";
-"auth.register.requirement.passwords_match" = "Wachtwoorden komen overeen";
-"auth.register.button.create_account" = "Account aanmaken";
-"auth.register.prompt.have_account" = "HEB JE AL EEN ACCOUNT?";
-"auth.register.button.sign_in" = "Inloggen";
-"auth.register.error.unexpected" = "Er is een onverwachte fout opgetreden.";
-
-// MARK: - Auth — Email Verification
-"auth.verify_email.title" = "E-MAIL\nVERIFIEREN";
-"auth.verify_email.subtitle" = "CONTROLEER JE INBOX";
-"auth.verify_email.code_sent_to" = "CODE VERZONDEN NAAR:";
-"auth.verify_email.warning_icon" = "!";
-"auth.verify_email.warning_message" = "Je moet je e-mail verifiëren voordat je afbeeldingen kunt uploaden.";
-"auth.verify_email.field.code" = "Verificatiecode";
-"auth.verify_email.button.verify" = "E-mail verifiëren";
-"auth.verify_email.button.resend" = "Code opnieuw verzenden";
-"auth.verify_email.button.sign_out" = "Uitloggen";
-"auth.verify_email.success.code_sent" = "Verificatiecode verzonden!";
-"auth.verify_email.error.unexpected" = "Er is een onverwachte fout opgetreden.";
-
-// MARK: - Auth — Forgot Password
-"auth.forgot_password.title" = "WACHT-\nWOORD\nHERSTELLEN";
-"auth.forgot_password.subtitle.check_email" = "CONTROLEER JE E-MAIL";
-"auth.forgot_password.subtitle.enter_email" = "VOER JE E-MAIL IN";
-"auth.forgot_password.field.email" = "E-mail";
-"auth.forgot_password.code_sent_to" = "HERSTELCODE VERZONDEN NAAR:";
-"auth.forgot_password.spam_hint" = "Controleer je spammap als je het niet ziet.";
-"auth.forgot_password.button.enter_code" = "Herstelcode invoeren";
-"auth.forgot_password.button.send_again" = "Opnieuw verzenden";
-"auth.forgot_password.button.send_code" = "Herstelcode verzenden";
-"auth.forgot_password.error.unexpected" = "Er is een onverwachte fout opgetreden.";
-
-// MARK: - Auth — Reset Password
-"auth.reset_password.title" = "NIEUW\nWACHT-\nWOORD";
-"auth.reset_password.title.done" = "KLAAR";
-"auth.reset_password.subtitle.enter_code" = "VOER HERSTELCODE IN";
-"auth.reset_password.subtitle.updated" = "WACHTWOORD BIJGEWERKT";
-"auth.reset_password.success.icon" = "✓";
-"auth.reset_password.success.message" = "Je wachtwoord is succesvol bijgewerkt.";
-"auth.reset_password.field.reset_code" = "Herstelcode";
-"auth.reset_password.field.new_password" = "Nieuw wachtwoord";
-"auth.reset_password.field.confirm_password" = "Bevestig wachtwoord";
-"auth.reset_password.requirement.min_chars" = "Minimaal 8 tekens";
-"auth.reset_password.requirement.passwords_match" = "Wachtwoorden komen overeen";
-"auth.reset_password.button.reset" = "Wachtwoord herstellen";
-"auth.reset_password.button.back_to_sign_in" = "Terug naar inloggen";
-"auth.reset_password.error.unexpected" = "Er is een onverwachte fout opgetreden.";
+"auth.login.error.apple_failed_detailed" = "Inloggen met Apple mislukt: %@";
 
 // MARK: - Onboarding
 "onboarding.page1.title" = "HOST\nJE\nAFBEELDINGEN";
@@ -358,29 +288,7 @@
 "auth.login.app_name" = "IMG\nHOST";
 "auth.login.tagline" = "VEILIGE AFBEELDINGSHOSTING";
 "auth.login.section.sign_in" = "INLOGGEN";
-"auth.login.section.hint" = "Voer je inloggegevens in";
-"auth.login.button.create_account" = "ACCOUNT AANMAKEN";
-"auth.login.button.forgot_password" = "WACHTWOORD VERGETEN";
 "auth.login.error.no_apple_credential" = "Kan Apple-inloggegevens niet ophalen";
-
-// MARK: - Mac Auth Register
-"auth.register.sheet.title" = "ACCOUNT AANMAKEN";
-"auth.register.prompt.have_account" = "HEB JE AL EEN ACCOUNT? LOG IN";
-
-// MARK: - Mac Auth Email Verification
-"auth.verify_email.button.verify" = "E-MAIL VERIFIËREN";
-"auth.verify_email.button.resend" = "CODE OPNIEUW VERZENDEN";
-"auth.verify_email.button.sign_out" = "UITLOGGEN";
-
-// MARK: - Mac Auth Reset Password
-"auth.forgot_password.sheet.title" = "WACHTWOORD HERSTELLEN";
-"auth.forgot_password.button.send_code" = "HERSTELCODE VERZENDEN";
-"auth.forgot_password.button.enter_code" = "HERSTELCODE INVOEREN";
-"auth.forgot_password.button.send_again" = "OPNIEUW VERZENDEN";
-"auth.reset_password.button.reset" = "WACHTWOORD HERSTELLEN";
-"auth.reset_password.success.title" = "WACHTWOORD BIJGEWERKT";
-"auth.reset_password.success.message" = "Je kunt nu inloggen met je nieuwe wachtwoord.";
-"auth.reset_password.success.button.sign_in" = "TERUG NAAR INLOGGEN";
 
 // MARK: - Mac Onboarding (5 pages)
 "onboarding.page3.title" = "TOEGANG\nVERLENEN";

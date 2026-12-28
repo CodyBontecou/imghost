@@ -147,64 +147,6 @@ struct BrutalTextButton: View {
     }
 }
 
-// MARK: - Brutal Text Field
-
-struct BrutalTextField: View {
-    let label: String
-    @Binding var text: String
-    var isSecure: Bool = false
-    var keyboardType: UIKeyboardType = .default
-    var textContentType: UITextContentType?
-    var autocapitalization: TextInputAutocapitalization = .sentences
-    var fieldAccessibilityIdentifier: String? = nil
-    var fieldAccessibilityLabel: String? = nil
-
-    @FocusState private var isFocused: Bool
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(label.uppercased())
-                .brutalTypography(.monoSmall, color: isFocused ? .white : .brutalTextSecondary)
-                .tracking(2)
-
-            accessibleField(Group {
-                if isSecure {
-                    SecureField("", text: $text)
-                } else {
-                    TextField("", text: $text)
-                        .keyboardType(keyboardType)
-                        .textContentType(textContentType)
-                        .textInputAutocapitalization(autocapitalization)
-                }
-            })
-            .focused($isFocused)
-            .autocorrectionDisabled()
-            .brutalTypography(.bodyLarge)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 14)
-            .background(Color.brutalSurface)
-            .overlay(
-                Rectangle()
-                    .stroke(isFocused ? Color.white : Color.brutalBorder, lineWidth: isFocused ? 2 : 1)
-            )
-        }
-    }
-
-    // Nil opts out entirely: existing callers keep their accessibility behavior.
-    @ViewBuilder
-    private func accessibleField<Content: View>(_ content: Content) -> some View {
-        if let label = fieldAccessibilityLabel, let identifier = fieldAccessibilityIdentifier {
-            content.accessibilityLabel(label).accessibilityIdentifier(identifier)
-        } else if let label = fieldAccessibilityLabel {
-            content.accessibilityLabel(label)
-        } else if let identifier = fieldAccessibilityIdentifier {
-            content.accessibilityIdentifier(identifier)
-        } else {
-            content
-        }
-    }
-}
-
 // MARK: - Brutal Card
 
 struct BrutalCard<Content: View>: View {

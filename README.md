@@ -69,7 +69,7 @@ Rollout requires deploying the Worker, publishing `landing/index.html` and `land
 - **Language:** Swift 5, TypeScript
 - **UI:** SwiftUI, AppKit/UIKit share extensions
 - **Backend:** Cloudflare Workers, R2, D1, Workers cron triggers
-- **Auth:** Email/password, JWT access + refresh tokens, API keys, Sign in with Apple
+- **Auth:** Sign in with Apple in the apps, JWT access + refresh tokens, API keys
 - **Payments:** StoreKit 2 subscriptions with server-side receipt/status checks
 - **Media:** PhotosUI, UniformTypeIdentifiers, AVFoundation image/video compression
 - **Storage:** Cloudflare R2 for objects, Cloudflare D1 for users/images/subscriptions/analytics

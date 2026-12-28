@@ -20,81 +20,11 @@ final class AuthService {
         self.session = URLSession(configuration: config)
     }
 
-    // Internal injection seam for isolated callers; the production singleton
-    // continues to use the default configuration and its 30-second timeout.
-    init(session: URLSession) {
-        self.session = session
-    }
-
     private var baseURL: String {
         Config.backendURL
     }
 
     // MARK: - Authentication
-
-    func register(email: String, password: String) async throws -> AuthResponse {
-        AppAnalytics.shared.trackAuthStarted(method: .emailRegister)
-        let url = URL(string: "\(baseURL)/auth/register")!
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-
-        let body = ["email": email, "password": password]
-        request.httpBody = try JSONSerialization.data(withJSONObject: body)
-
-        let (data, response) = try await session.data(for: request)
-
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw AuthError.networkError
-        }
-
-        switch httpResponse.statusCode {
-        case 201:
-            let response = try JSONDecoder().decode(AuthResponse.self, from: data)
-            AppAnalytics.shared.trackAuthFinished(method: .emailRegister, outcome: .succeeded)
-            return response
-        case 409:
-            throw AuthError.emailAlreadyRegistered
-        case 429:
-            throw AuthError.tooManyRequests
-        default:
-            let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
-            throw AuthError.serverError(errorResponse?.error ?? "Registration failed")
-        }
-    }
-
-    func login(email: String, password: String) async throws -> AuthResponse {
-        AppAnalytics.shared.trackAuthStarted(method: .emailLogin)
-        let url = URL(string: "\(baseURL)/auth/login")!
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-
-        let body = ["email": email, "password": password]
-        request.httpBody = try JSONSerialization.data(withJSONObject: body)
-
-        let (data, response) = try await session.data(for: request)
-
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw AuthError.networkError
-        }
-
-        switch httpResponse.statusCode {
-        case 200:
-            let response = try JSONDecoder().decode(AuthResponse.self, from: data)
-            AppAnalytics.shared.trackAuthFinished(method: .emailLogin, outcome: .succeeded)
-            return response
-        case 401:
-            throw AuthError.invalidCredentials
-        case 403:
-            throw AuthError.accountSuspended
-        case 429:
-            throw AuthError.tooManyRequests
-        default:
-            let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
-            throw AuthError.serverError(errorResponse?.error ?? "Login failed")
-        }
-    }
 
     func continueAnonymously() async throws -> AuthResponse {
         AppAnalytics.shared.trackAuthStarted(method: .anonymous)
@@ -213,124 +143,6 @@ final class AuthService {
         keychainService.clearAllTokens()
     }
 
-    // MARK: - Password Reset
-
-    func forgotPassword(email: String) async throws {
-        let url = URL(string: "\(baseURL)/auth/forgot-password")!
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-
-        let body = ["email": email]
-        request.httpBody = try JSONSerialization.data(withJSONObject: body)
-
-        let (data, response) = try await session.data(for: request)
-
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw AuthError.networkError
-        }
-
-        switch httpResponse.statusCode {
-        case 200:
-            return // Success - email sent (or not if email doesn't exist, but we don't reveal that)
-        case 429:
-            throw AuthError.tooManyRequests
-        default:
-            let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
-            throw AuthError.serverError(errorResponse?.error ?? "Request failed")
-        }
-    }
-
-    func resetPassword(token: String, newPassword: String) async throws {
-        let url = URL(string: "\(baseURL)/auth/reset-password")!
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-
-        let body = ["token": token, "new_password": newPassword]
-        request.httpBody = try JSONSerialization.data(withJSONObject: body)
-
-        let (data, response) = try await session.data(for: request)
-
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw AuthError.networkError
-        }
-
-        switch httpResponse.statusCode {
-        case 200:
-            return // Success
-        case 400:
-            let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
-            if errorResponse?.error.contains("expired") == true {
-                throw AuthError.tokenExpired
-            }
-            throw AuthError.invalidToken
-        default:
-            let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
-            throw AuthError.serverError(errorResponse?.error ?? "Password reset failed")
-        }
-    }
-
-    // MARK: - Email Verification
-
-    func verifyEmail(token: String) async throws {
-        let url = URL(string: "\(baseURL)/auth/verify-email")!
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-
-        let body = ["token": token]
-        request.httpBody = try JSONSerialization.data(withJSONObject: body)
-
-        let (data, response) = try await session.data(for: request)
-
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw AuthError.networkError
-        }
-
-        switch httpResponse.statusCode {
-        case 200:
-            return // Success
-        case 400:
-            throw AuthError.invalidToken
-        default:
-            let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
-            throw AuthError.serverError(errorResponse?.error ?? "Verification failed")
-        }
-    }
-
-    func resendVerification(email: String) async throws {
-        let url = URL(string: "\(baseURL)/auth/resend-verification")!
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-
-        let body = ["email": email]
-        request.httpBody = try JSONSerialization.data(withJSONObject: body)
-
-        let (data, response) = try await session.data(for: request)
-
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw AuthError.networkError
-        }
-
-        switch httpResponse.statusCode {
-        case 200:
-            return // Success (or email doesn't exist, but we don't reveal that)
-        case 400:
-            let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
-            if errorResponse?.error.contains("already verified") == true {
-                throw AuthError.alreadyVerified
-            }
-            throw AuthError.serverError(errorResponse?.error ?? "Request failed")
-        case 429:
-            throw AuthError.tooManyRequests
-        default:
-            let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
-            throw AuthError.serverError(errorResponse?.error ?? "Request failed")
-        }
-    }
-
     // MARK: - Account Deletion
 
     func deleteAccount() async throws {
@@ -422,16 +234,11 @@ final class AuthService {
 
 enum AuthError: LocalizedError {
     case networkError
-    case invalidCredentials
-    case emailAlreadyRegistered
     case accountSuspended
     case tooManyRequests
     case noRefreshToken
     case refreshFailed
-    case invalidToken
-    case tokenExpired          // For password reset / verification codes
     case sessionExpired        // For access tokens - user needs to re-login
-    case alreadyVerified
     case notAuthenticated
     case serverError(String)
 
@@ -439,10 +246,6 @@ enum AuthError: LocalizedError {
         switch self {
         case .networkError:
             return "Network error. Please check your connection."
-        case .invalidCredentials:
-            return "Invalid email or password."
-        case .emailAlreadyRegistered:
-            return "This email is already registered."
         case .accountSuspended:
             return "Your account has been suspended."
         case .tooManyRequests:
@@ -451,14 +254,8 @@ enum AuthError: LocalizedError {
             return "Please log in again."
         case .refreshFailed:
             return "Session expired. Please log in again."
-        case .invalidToken:
-            return "Invalid or expired code."
-        case .tokenExpired:
-            return "This code has expired. Please request a new one."
         case .sessionExpired:
             return "Your session has expired. Please log in again."
-        case .alreadyVerified:
-            return "Your email is already verified."
         case .notAuthenticated:
             return "Please log in to continue."
         case .serverError(let message):

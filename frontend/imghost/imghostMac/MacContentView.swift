@@ -29,8 +29,6 @@ struct MacContentView: View {
                 MacOnboardingView()
             } else if !authState.isAuthenticated {
                 MacLoginView()
-            } else if authState.requiresEmailVerification {
-                MacEmailVerificationView()
             } else if subscriptionState.status == .loading || subscriptionState.isLoading {
                 loadingView
             } else if subscriptionState.status == .error {
@@ -50,13 +48,13 @@ struct MacContentView: View {
         }
         .background(Color.brutalBackground)
         .task {
-            // Check subscription status when authenticated with either verified email or anonymous device auth.
-            if authState.isAuthenticated && authState.hasVerifiedEmailOrAnonymous {
+            // Check subscription status when authenticated.
+            if authState.isAuthenticated {
                 await subscriptionState.checkStatus()
             }
         }
         .onChange(of: authState.isAuthenticated) { _, isAuthenticated in
-            if isAuthenticated && authState.hasVerifiedEmailOrAnonymous {
+            if isAuthenticated {
                 Task {
                     await subscriptionState.checkStatus()
                 }

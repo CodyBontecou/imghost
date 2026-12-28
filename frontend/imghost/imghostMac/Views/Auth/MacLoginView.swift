@@ -4,18 +4,8 @@ import AuthenticationServices
 struct MacLoginView: View {
     @EnvironmentObject var authState: AuthState
 
-    let passwordResetService: AuthService
-
-    init(passwordResetService: AuthService = .shared) {
-        self.passwordResetService = passwordResetService
-    }
-
-    @State private var email = ""
-    @State private var password = ""
     @State private var isLoading = false
     @State private var errorMessage: String?
-    @State private var showRegister = false
-    @State private var showForgotPassword = false
 
     var body: some View {
         ZStack {
@@ -65,10 +55,6 @@ struct MacLoginView: View {
                             Text("auth.login.section.sign_in")
                                 .font(.system(size: 28, weight: .black))
                                 .foregroundStyle(Color.white)
-
-                            Text("auth.login.section.hint")
-                                .font(.system(size: 12))
-                                .foregroundStyle(Color.brutalTextSecondary)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -94,19 +80,13 @@ struct MacLoginView: View {
                             .buttonStyle(.plain)
                             .disabled(isLoading)
 
-                            Text("No email required to view or purchase. Add an email later only if you want access on other devices.")
+                            Text("No email required to view or purchase. Sign in with Apple if you want your images on other devices.")
                                 .font(.system(size: 10))
                                 .foregroundStyle(Color.brutalTextTertiary)
                                 .multilineTextAlignment(.center)
                         }
 
                         BrutalDivider(label: "OR SIGN IN")
-
-                        // Form
-                        VStack(spacing: 16) {
-                            MacBrutalTextField(label: String(localized: "auth.login.field.email"), text: $email)
-                            MacBrutalTextField(label: String(localized: "auth.login.field.password"), text: $password, isSecure: true)
-                        }
 
                         // Error
                         if let errorMessage = errorMessage {
@@ -115,30 +95,6 @@ struct MacLoginView: View {
                                 .foregroundStyle(Color.brutalError)
                                 .tracking(1)
                         }
-
-                        // Login button
-                        Button(action: login) {
-                            HStack(spacing: 8) {
-                                if isLoading {
-                                    ProgressView()
-                                        .progressViewStyle(CircularProgressViewStyle(tint: .black))
-                                        .scaleEffect(0.7)
-                                } else {
-                                    Text("auth.login.button.sign_in")
-                                        .font(.system(size: 13, weight: .medium, design: .monospaced))
-                                        .tracking(1)
-                                }
-                            }
-                            .foregroundStyle(Color.black)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 44)
-                            .background(isFormValid ? Color.white : Color.brutalTextTertiary)
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(!isFormValid || isLoading)
-
-                        // Divider
-                        BrutalDivider(label: String(localized: "auth.login.divider"))
 
                         // Apple Sign In
                         SignInWithAppleButton(.signIn) { request in
@@ -149,26 +105,6 @@ struct MacLoginView: View {
                         .signInWithAppleButtonStyle(.white)
                         .frame(height: 44)
                         .disabled(isLoading)
-
-                        // Links
-                        HStack(spacing: 16) {
-                            Button(action: { showRegister = true }) {
-                                Text("auth.login.button.create_account")
-                                    .font(.system(size: 11, weight: .medium, design: .monospaced))
-                                    .foregroundStyle(Color.brutalTextSecondary)
-                                    .tracking(1)
-                            }
-                            .buttonStyle(.plain)
-
-                            Button(action: { showForgotPassword = true }) {
-                                Text("auth.login.button.forgot_password")
-                                    .font(.system(size: 11, weight: .medium, design: .monospaced))
-                                    .foregroundStyle(Color.brutalTextSecondary)
-                                    .tracking(1)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("auth.login.forgotPassword")
-                        }
                     }
                     .frame(maxWidth: 340)
                     .padding(48)
@@ -178,40 +114,6 @@ struct MacLoginView: View {
                 .frame(maxWidth: .infinity)
                 .background(Color.brutalSurface)
             }
-        }
-        .sheet(isPresented: $showRegister) {
-            MacRegisterView()
-                .environmentObject(authState)
-                .frame(width: 420, height: 560)
-        }
-        .sheet(isPresented: $showForgotPassword) {
-            MacForgotPasswordView(passwordResetService: passwordResetService)
-                .frame(width: 420, height: 480)
-        }
-    }
-
-    private var isFormValid: Bool {
-        !email.isEmpty && email.contains("@") && !password.isEmpty
-    }
-
-    private func login() {
-        guard isFormValid else { return }
-        isLoading = true
-        errorMessage = nil
-
-        Task {
-            do {
-                let response = try await AuthService.shared.login(
-                    email: email.trimmingCharacters(in: .whitespaces),
-                    password: password
-                )
-                await authState.setAuthenticated(response: response)
-            } catch let error as AuthError {
-                await MainActor.run { errorMessage = error.errorDescription }
-            } catch {
-                await MainActor.run { errorMessage = String(localized: "auth.login.error.unexpected") }
-            }
-            await MainActor.run { isLoading = false }
         }
     }
 

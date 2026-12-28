@@ -6,13 +6,10 @@ final class AuthState: ObservableObject {
     static let shared = AuthState()
 
     @Published var isAuthenticated = false
-    @Published var isEmailVerified = false
     @Published var currentUser: User?
     @Published var isLoading = true
 
     var isAnonymous: Bool { currentUser?.isAnonymous == true }
-    var hasVerifiedEmailOrAnonymous: Bool { isEmailVerified || isAnonymous }
-    var requiresEmailVerification: Bool { isAuthenticated && !hasVerifiedEmailOrAnonymous }
 
     private let keychainService = KeychainService.shared
 
@@ -25,7 +22,6 @@ final class AuthState: ObservableObject {
         // Check if we have tokens stored
         guard keychainService.hasValidTokens else {
             isAuthenticated = false
-            isEmailVerified = false
             currentUser = nil
             isLoading = false
             return
@@ -35,7 +31,6 @@ final class AuthState: ObservableObject {
         do {
             let user = try await AuthService.shared.getCurrentUser()
             currentUser = user
-            isEmailVerified = user.emailVerified || user.isAnonymous == true
             isAuthenticated = true
 
             // Sync images from backend after successful auth check
@@ -46,7 +41,6 @@ final class AuthState: ObservableObject {
                 try await AuthService.shared.refreshTokens()
                 let user = try await AuthService.shared.getCurrentUser()
                 currentUser = user
-                isEmailVerified = user.emailVerified || user.isAnonymous == true
                 isAuthenticated = true
 
                 // Sync images from backend after successful token refresh
@@ -60,7 +54,7 @@ final class AuthState: ObservableObject {
         isLoading = false
     }
 
-    /// Set authenticated state after successful login/register
+    /// Set authenticated state after successful sign-in
     func setAuthenticated(response: AuthResponse) async {
         // Save tokens (log errors instead of silently swallowing)
         do {
@@ -83,22 +77,17 @@ final class AuthState: ObservableObject {
             print("[AuthState] ⚠️ Failed to save token expiry to keychain: \(error)")
         }
 
-        let isAnonymousAccount = response.isAnonymous == true
-        let isVerifiedOrAnonymous = response.emailVerified || isAnonymousAccount
-
         // Create user from response (subscription status comes from SubscriptionState)
         currentUser = User(
             id: response.userId,
             email: response.email,
-            emailVerified: isVerifiedOrAnonymous,
+            emailVerified: response.emailVerified || response.isAnonymous == true,
             storageUsedBytes: 0,
             storageLimitBytes: 0,
             imageCount: nil,
             isAnonymous: response.isAnonymous
         )
 
-        // Update state after currentUser exists so views can immediately route anonymous users past email verification
-        isEmailVerified = isVerifiedOrAnonymous
         isAuthenticated = true
 
         // Sync images from backend after login
@@ -117,33 +106,15 @@ final class AuthState: ObservableObject {
         #endif
     }
 
-    /// Update email verified status
-    func setEmailVerified(_ verified: Bool) {
-        isEmailVerified = verified
-        if let user = currentUser {
-            currentUser = User(
-                id: user.id,
-                email: user.email,
-                emailVerified: verified,
-                storageUsedBytes: user.storageUsedBytes,
-                storageLimitBytes: user.storageLimitBytes,
-                imageCount: user.imageCount,
-                isAnonymous: user.isAnonymous
-            )
-        }
-    }
-
     /// Update current user
     func updateUser(_ user: User) {
         currentUser = user
-        isEmailVerified = user.emailVerified || user.isAnonymous == true
     }
 
     /// Logout and clear all tokens
     func logout() {
         keychainService.clearAllTokens()
         isAuthenticated = false
-        isEmailVerified = false
         currentUser = nil
 
         // Reset subscription state (not available in share extension)

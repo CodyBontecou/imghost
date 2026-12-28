@@ -501,8 +501,6 @@ nonisolated enum AppAnalyticsPurchaseOutcome: String, Sendable {
 }
 
 nonisolated enum AppAnalyticsAuthMethod: String, Sendable {
-    case emailLogin = "email_login"
-    case emailRegister = "email_register"
     case apple
     case anonymous
     case unknown
@@ -642,9 +640,9 @@ nonisolated enum AppAnalyticsErrorCategory: String, Sendable {
             switch authError {
             case .networkError:
                 self = .network
-            case .noRefreshToken, .refreshFailed, .invalidCredentials, .accountSuspended, .invalidToken, .tokenExpired, .sessionExpired, .notAuthenticated, .alreadyVerified:
+            case .noRefreshToken, .refreshFailed, .accountSuspended, .sessionExpired, .notAuthenticated:
                 self = .auth
-            case .serverError, .tooManyRequests, .emailAlreadyRegistered:
+            case .serverError, .tooManyRequests:
                 self = .server
             }
             return

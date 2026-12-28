@@ -4,9 +4,6 @@
    ========================================================= */
 
 // MARK: - Existing reset code entry
-"auth.forgot_password.button.existing_code" = "Ich habe bereits einen Zurücksetzungscode";
-"auth.forgot_password.request_accepted" = "Wenn ein Konto mit dieser E-Mail-Adresse existiert, werden Anweisungen zum Zurücksetzen gesendet.";
-"auth.reset_password.button.back" = "Zurück";
 
 // MARK: - Common Buttons
 "button.ok" = "OK";
@@ -37,74 +34,12 @@
 // MARK: - Auth — Login
 "auth.login.title" = "AN-\nMELDEN";
 "auth.login.subtitle" = "ZUGRIFF AUF DEINE BILDER";
-"auth.login.field.email" = "E-Mail";
-"auth.login.field.password" = "Passwort";
-"auth.login.button.sign_in" = "Anmelden";
-"auth.login.button.forgot_password" = "Passwort vergessen?";
 "auth.login.button.view_pro_plans" = "Pro-Pläne ansehen";
-"auth.login.prompt.no_account" = "KEIN KONTO?";
-"auth.login.button.create_account" = "Erstellen";
-"auth.login.divider" = "oder";
-"auth.login.error.unexpected" = "Ein unerwarteter Fehler ist aufgetreten.";
 "auth.login.error.invalid_apple_credential" = "Ungültige Apple-ID-Anmeldedaten.";
 "auth.login.error.no_identity_token" = "Identitätstoken konnte nicht abgerufen werden.";
 "auth.login.error.apple_failed" = "Apple-Anmeldung fehlgeschlagen: %@";
 "auth.login.error.apple_failed_generic" = "Apple-Anmeldung fehlgeschlagen. Bitte erneut versuchen.";
-"auth.login.error.apple_failed_simple" = "Apple-Anmeldung fehlgeschlagen.";
-
-// MARK: - Auth — Register
-"auth.register.title" = "KONTO\nERSTELLEN";
-"auth.register.subtitle" = "BILDER HOCHLADEN";
-"auth.register.field.email" = "E-Mail";
-"auth.register.field.password" = "Passwort";
-"auth.register.field.confirm_password" = "Passwort bestätigen";
-"auth.register.requirement.min_chars" = "Mindestens 8 Zeichen";
-"auth.register.requirement.passwords_match" = "Passwörter stimmen überein";
-"auth.register.button.create_account" = "Konto erstellen";
-"auth.register.prompt.have_account" = "BEREITS EIN KONTO?";
-"auth.register.button.sign_in" = "Anmelden";
-"auth.register.error.unexpected" = "Ein unerwarteter Fehler ist aufgetreten.";
-
-// MARK: - Auth — Email Verification
-"auth.verify_email.title" = "E-MAIL\nBESTÄTIGEN";
-"auth.verify_email.subtitle" = "POSTEINGANG PRÜFEN";
-"auth.verify_email.code_sent_to" = "CODE GESENDET AN:";
-"auth.verify_email.warning_icon" = "!";
-"auth.verify_email.warning_message" = "Du musst deine E-Mail bestätigen, bevor du Bilder hochladen kannst.";
-"auth.verify_email.field.code" = "Bestätigungscode";
-"auth.verify_email.button.verify" = "E-Mail bestätigen";
-"auth.verify_email.button.resend" = "Code erneut senden";
-"auth.verify_email.button.sign_out" = "Abmelden";
-"auth.verify_email.success.code_sent" = "Bestätigungscode gesendet!";
-"auth.verify_email.error.unexpected" = "Ein unerwarteter Fehler ist aufgetreten.";
-
-// MARK: - Auth — Forgot Password
-"auth.forgot_password.title" = "PASSWORT\nZURÜCK-\nSETZEN";
-"auth.forgot_password.subtitle.check_email" = "E-MAIL PRÜFEN";
-"auth.forgot_password.subtitle.enter_email" = "E-MAIL EINGEBEN";
-"auth.forgot_password.field.email" = "E-Mail";
-"auth.forgot_password.code_sent_to" = "RÜCKSETZCODE GESENDET AN:";
-"auth.forgot_password.spam_hint" = "Prüfe deinen Spam-Ordner, falls du die E-Mail nicht findest.";
-"auth.forgot_password.button.enter_code" = "Rücksetzcode eingeben";
-"auth.forgot_password.button.send_again" = "Erneut senden";
-"auth.forgot_password.button.send_code" = "Rücksetzcode senden";
-"auth.forgot_password.error.unexpected" = "Ein unerwarteter Fehler ist aufgetreten.";
-
-// MARK: - Auth — Reset Password
-"auth.reset_password.title" = "NEUES\nPASS-\nWORT";
-"auth.reset_password.title.done" = "FERTIG";
-"auth.reset_password.subtitle.enter_code" = "RÜCKSETZCODE EINGEBEN";
-"auth.reset_password.subtitle.updated" = "PASSWORT AKTUALISIERT";
-"auth.reset_password.success.icon" = "✓";
-"auth.reset_password.success.message" = "Dein Passwort wurde erfolgreich aktualisiert.";
-"auth.reset_password.field.reset_code" = "Rücksetzcode";
-"auth.reset_password.field.new_password" = "Neues Passwort";
-"auth.reset_password.field.confirm_password" = "Passwort bestätigen";
-"auth.reset_password.requirement.min_chars" = "Mindestens 8 Zeichen";
-"auth.reset_password.requirement.passwords_match" = "Passwörter stimmen überein";
-"auth.reset_password.button.reset" = "Passwort zurücksetzen";
-"auth.reset_password.button.back_to_sign_in" = "Zurück zur Anmeldung";
-"auth.reset_password.error.unexpected" = "Ein unerwarteter Fehler ist aufgetreten.";
+"settings.account.button.sign_out" = "Abmelden";
 
 // MARK: - Onboarding
 "onboarding.page1.title" = "BILDER\nHOSTEN";

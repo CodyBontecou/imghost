@@ -4,9 +4,6 @@
    ========================================================= */
 
 // MARK: - Existing reset code entry
-"auth.forgot_password.button.existing_code" = "Ya tengo un código de restablecimiento";
-"auth.forgot_password.request_accepted" = "Si existe una cuenta con este correo, se enviarán instrucciones para restablecer la contraseña.";
-"auth.reset_password.button.back" = "Atrás";
 
 // MARK: - Common Buttons
 "button.ok" = "OK";
@@ -35,76 +32,9 @@
 "label.copied" = "✓";
 
 // MARK: - Auth — Login
-"auth.login.title" = "INICIAR\nSESIÓN";
-"auth.login.subtitle" = "ACCEDE A TUS IMÁGENES";
-"auth.login.field.email" = "Correo electrónico";
-"auth.login.field.password" = "Contraseña";
-"auth.login.button.sign_in" = "Iniciar sesión";
-"auth.login.button.forgot_password" = "¿Olvidaste tu contraseña?";
-"auth.login.button.view_pro_plans" = "Ver planes Pro";
-"auth.login.prompt.no_account" = "¿SIN CUENTA?";
-"auth.login.button.create_account" = "Crear una";
-"auth.login.divider" = "o";
 "auth.login.error.unexpected" = "Ocurrió un error inesperado.";
-"auth.login.error.invalid_apple_credential" = "Credencial de Apple ID inválida.";
-"auth.login.error.no_identity_token" = "No se pudo obtener el token de identidad.";
 "auth.login.error.apple_failed" = "Inicio de sesión con Apple fallido: %@";
-"auth.login.error.apple_failed_generic" = "Inicio de sesión con Apple fallido. Inténtalo de nuevo.";
-"auth.login.error.apple_failed_simple" = "Inicio de sesión con Apple fallido.";
-
-// MARK: - Auth — Register
-"auth.register.title" = "CREAR\nCUENTA";
-"auth.register.subtitle" = "EMPIEZA A SUBIR IMÁGENES";
-"auth.register.field.email" = "Correo electrónico";
-"auth.register.field.password" = "Contraseña";
-"auth.register.field.confirm_password" = "Confirmar contraseña";
-"auth.register.requirement.min_chars" = "Al menos 8 caracteres";
-"auth.register.requirement.passwords_match" = "Las contraseñas coinciden";
-"auth.register.button.create_account" = "Crear cuenta";
-"auth.register.prompt.have_account" = "¿YA TIENES CUENTA?";
-"auth.register.button.sign_in" = "Iniciar sesión";
-"auth.register.error.unexpected" = "Ocurrió un error inesperado.";
-
-// MARK: - Auth — Email Verification
-"auth.verify_email.title" = "VERIFICAR\nEMAIL";
-"auth.verify_email.subtitle" = "REVISA TU BANDEJA DE ENTRADA";
-"auth.verify_email.code_sent_to" = "CÓDIGO ENVIADO A:";
-"auth.verify_email.warning_icon" = "!";
-"auth.verify_email.warning_message" = "Debes verificar tu correo antes de subir imágenes.";
-"auth.verify_email.field.code" = "Código de verificación";
-"auth.verify_email.button.verify" = "Verificar email";
-"auth.verify_email.button.resend" = "Reenviar código";
-"auth.verify_email.button.sign_out" = "Cerrar sesión";
-"auth.verify_email.success.code_sent" = "¡Código de verificación enviado!";
-"auth.verify_email.error.unexpected" = "Ocurrió un error inesperado.";
-
-// MARK: - Auth — Forgot Password
-"auth.forgot_password.title" = "RESTABLECER\nCONTRASEÑA";
-"auth.forgot_password.subtitle.check_email" = "REVISA TU EMAIL";
-"auth.forgot_password.subtitle.enter_email" = "INGRESA TU EMAIL";
-"auth.forgot_password.field.email" = "Correo electrónico";
-"auth.forgot_password.code_sent_to" = "CÓDIGO DE RESTABLECIMIENTO ENVIADO A:";
-"auth.forgot_password.spam_hint" = "Revisa tu carpeta de spam si no lo ves.";
-"auth.forgot_password.button.enter_code" = "Ingresar código de restablecimiento";
-"auth.forgot_password.button.send_again" = "Enviar de nuevo";
-"auth.forgot_password.button.send_code" = "Enviar código de restablecimiento";
-"auth.forgot_password.error.unexpected" = "Ocurrió un error inesperado.";
-
-// MARK: - Auth — Reset Password
-"auth.reset_password.title" = "NUEVA\nCONTRASEÑA";
-"auth.reset_password.title.done" = "LISTO";
-"auth.reset_password.subtitle.enter_code" = "INGRESA EL CÓDIGO DE RESTABLECIMIENTO";
-"auth.reset_password.subtitle.updated" = "CONTRASEÑA ACTUALIZADA";
-"auth.reset_password.success.icon" = "✓";
-"auth.reset_password.success.message" = "Tu contraseña se actualizó correctamente.";
-"auth.reset_password.field.reset_code" = "Código de restablecimiento";
-"auth.reset_password.field.new_password" = "Nueva contraseña";
-"auth.reset_password.field.confirm_password" = "Confirmar contraseña";
-"auth.reset_password.requirement.min_chars" = "Al menos 8 caracteres";
-"auth.reset_password.requirement.passwords_match" = "Las contraseñas coinciden";
-"auth.reset_password.button.reset" = "Restablecer contraseña";
-"auth.reset_password.button.back_to_sign_in" = "Volver al inicio de sesión";
-"auth.reset_password.error.unexpected" = "Ocurrió un error inesperado.";
+"auth.login.error.apple_failed_detailed" = "Inicio de sesión con Apple fallido: %@";
 
 // MARK: - Onboarding
 "onboarding.page1.title" = "ALOJA TUS\nIMÁGENES";
@@ -477,30 +407,11 @@
 "auth.login.app_name" = "IMG\nHOST";
 "auth.login.tagline" = "ALOJAMIENTO DE IMÁGENES SEGURO";
 "auth.login.section.sign_in" = "INICIAR SESIÓN";
-"auth.login.section.hint" = "Ingresa tus credenciales";
-"auth.login.button.create_account" = "CREAR CUENTA";
-"auth.login.button.forgot_password" = "OLVIDÉ MI CONTRASEÑA";
 
 // MARK: - Mac Auth Register
-"auth.register.sheet.title" = "CREAR CUENTA";
-"auth.register.prompt.have_account" = "¿YA TIENES CUENTA? INICIA SESIÓN";
 "auth.login.error.no_apple_credential" = "No se pudieron obtener las credenciales de Apple";
 
-// MARK: - Mac Auth Email Verification
-"auth.verify_email.warning_message" = "Verifica tu email antes de subir imágenes.";
-"auth.verify_email.button.verify" = "VERIFICAR EMAIL";
-"auth.verify_email.button.resend" = "REENVIAR CÓDIGO";
-"auth.verify_email.button.sign_out" = "CERRAR SESIÓN";
-
 // MARK: - Mac Auth Reset Password
-"auth.forgot_password.sheet.title" = "RESTABLECER CONTRASEÑA";
-"auth.reset_password.success.title" = "CONTRASEÑA ACTUALIZADA";
-"auth.reset_password.success.message" = "Ahora puedes iniciar sesión con tu nueva contraseña.";
-"auth.reset_password.success.button.sign_in" = "VOLVER AL INICIO DE SESIÓN";
-"auth.forgot_password.button.send_code" = "ENVIAR CÓDIGO DE RESTABLECIMIENTO";
-"auth.forgot_password.button.enter_code" = "INGRESAR CÓDIGO DE RESTABLECIMIENTO";
-"auth.forgot_password.button.send_again" = "ENVIAR DE NUEVO";
-"auth.reset_password.button.reset" = "RESTABLECER CONTRASEÑA";
 
 // Feedback
 "settings.section.feedback" = "Feedback";

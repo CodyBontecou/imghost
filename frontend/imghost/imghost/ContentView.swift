@@ -30,9 +30,6 @@ struct ContentView: View {
             } else if !authState.isAuthenticated {
                 // Not logged in - show login
                 LoginView()
-            } else if !authState.isEmailVerified {
-                // Logged in but email not verified
-                EmailVerificationView()
             } else if subscriptionState.status == .error {
                 // Transient error checking subscription — show retry, not paywall
                 ZStack {
@@ -70,7 +67,7 @@ struct ContentView: View {
                         Button(action: {
                             authState.logout()
                         }) {
-                            Text("auth.verify_email.button.sign_out")
+                            Text("settings.account.button.sign_out")
                                 .font(.system(size: 11, weight: .medium, design: .monospaced))
                                 .foregroundStyle(Color.brutalTextSecondary)
                                 .tracking(1)
@@ -123,12 +120,12 @@ struct ContentView: View {
         }
         .task {
             // Check subscription status when authenticated
-            if authState.isAuthenticated && authState.isEmailVerified {
+            if authState.isAuthenticated {
                 await subscriptionState.checkStatus()
             }
         }
         .onChange(of: authState.isAuthenticated) { _, isAuthenticated in
-            if isAuthenticated && authState.isEmailVerified {
+            if isAuthenticated {
                 // Check subscription status on login
                 Task {
                     await subscriptionState.checkStatus()

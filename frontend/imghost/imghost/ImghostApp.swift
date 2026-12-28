@@ -34,7 +34,7 @@ struct ImghostApp: App {
                     await StoreKitManager.shared.loadProducts()
 
                     // Check subscription status if authenticated
-                    if authState.isAuthenticated && authState.isEmailVerified {
+                    if authState.isAuthenticated {
                         await subscriptionState.checkStatus()
                     }
                 }
@@ -44,7 +44,7 @@ struct ImghostApp: App {
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .background {
                         AppAnalytics.shared.flush()
-                    } else if phase == .active && authState.isAuthenticated && authState.isEmailVerified {
+                    } else if phase == .active && authState.isAuthenticated {
                         Task { await subscriptionState.checkStatus() }
                     }
                 }
