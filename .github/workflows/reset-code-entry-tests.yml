@@ -51,6 +51,20 @@ jobs:
           if [ '${{ matrix.platform }}' = iOS ]; then
             DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print([v["udid"] for k in d if "iOS" in k for v in d[k] if v["name"].startswith("iPhone")][0])')
             DESTINATION="platform=iOS Simulator,id=$DEVICE"
+            # iOS 18's strong password autofill swallows typed passwords and offers nothing
+            # to dismiss. Turn it off on this throwaway simulator, with the files Detox uses.
+            xcrun simctl bootstatus "$DEVICE" -b >/dev/null
+            xcrun simctl shutdown "$DEVICE"
+            DATA="$HOME/Library/Developer/CoreSimulator/Devices/$DEVICE/data"
+            CHANGED=0
+            for FILE in Containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/UserSettings.plist \
+              Library/UserConfigurationProfiles/EffectiveUserSettings.plist \
+              Library/UserConfigurationProfiles/PublicInfo/PublicEffectiveUserSettings.plist; do
+              if [ -f "$DATA/$FILE" ]; then
+                plutil -replace restrictedBool.allowPasswordAutoFill.value -bool NO "$DATA/$FILE" && CHANGED=$((CHANGED + 1))
+              fi
+            done
+            echo "Password autofill turned off in $CHANGED settings files"
           fi
           xcodebuild -project imghost.xcodeproj -scheme 'ResetCodeEntry-${{ matrix.platform }}' \
             -destination "$DESTINATION" -derivedDataPath "$RUNNER_TEMP/ui" \
