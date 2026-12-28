@@ -17,6 +17,50 @@ function json(data: unknown, status = 200): Response {
   });
 }
 
+const MAX_TRANSACTION_TRANSFERS_PER_WINDOW = 3;
+const TRANSFER_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
+
+/**
+ * Grant an Apple transaction to `userId`. If another account owns it, the
+ * entitlement moves (previous owner is downgraded) subject to a transfer limit.
+ * Returns a Response on refusal, or null on success.
+ */
+async function grantAppleTransaction(
+  db: Database,
+  userId: string,
+  transaction: { originalTransactionId: string; productId: string; expiresDate: number },
+  tier: 'trial' | 'pro' | 'enterprise' | 'ultimate',
+  status: 'active' | 'trialing',
+  trialEndsAt: number | undefined
+): Promise<Response | null> {
+  const owner = await db.getSubscriptionByAppleTransactionId(transaction.originalTransactionId);
+  const previousOwnerId = owner && owner.user_id !== userId ? owner.user_id : undefined;
+
+  if (previousOwnerId) {
+    const recent = await db.countAppleTransactionTransfers(
+      transaction.originalTransactionId,
+      Date.now() - TRANSFER_WINDOW_MS
+    );
+    if (recent >= MAX_TRANSACTION_TRANSFERS_PER_WINDOW) {
+      return json({ error: 'This subscription was moved between accounts too many times recently. Try again later.' }, 429);
+    }
+  }
+
+  const currentSubscription = await db.getSubscriptionByUserId(userId);
+  await db.claimAppleSubscription(
+    userId,
+    tier,
+    status,
+    transaction.originalTransactionId,
+    transaction.productId,
+    transaction.expiresDate,
+    trialEndsAt,
+    !!currentSubscription,
+    previousOwnerId
+  );
+  return null;
+}
+
 /**
  * Get authenticated user from request
  */
@@ -64,14 +108,6 @@ export async function handleVerifyPurchase(request: Request, env: Env): Promise<
     const transaction = result.transaction;
     console.log(`Verified transaction: productId=${transaction.productId}, env=${transaction.environment}, expires=${new Date(transaction.expiresDate).toISOString()}`);
 
-    // Check if this transaction already exists
-    const existingSubscription = await db.getSubscriptionByAppleTransactionId(transaction.originalTransactionId);
-
-    if (existingSubscription && existingSubscription.user_id !== user.id) {
-      // Transaction belongs to a different user
-      return json({ error: 'Transaction already used by another account' }, 409);
-    }
-
     // Determine tier and status
     const isTrialPeriod = result.isTrialPeriod;
     const productTier = appleIAP.getTierFromProductId(transaction.productId);
@@ -79,32 +115,8 @@ export async function handleVerifyPurchase(request: Request, env: Env): Promise<
     const status = isTrialPeriod ? 'trialing' : 'active';
     const trialEndsAt = isTrialPeriod ? transaction.expiresDate : undefined;
 
-    // Check if user already has a subscription
-    const currentSubscription = await db.getSubscriptionByUserId(user.id);
-
-    if (currentSubscription) {
-      // Update existing subscription
-      await db.updateSubscriptionWithApple(
-        user.id,
-        tier,
-        status,
-        transaction.originalTransactionId,
-        transaction.productId,
-        transaction.expiresDate,
-        trialEndsAt
-      );
-    } else {
-      // Create new subscription
-      await db.createAppleSubscription(
-        user.id,
-        tier,
-        status,
-        transaction.originalTransactionId,
-        transaction.productId,
-        transaction.expiresDate,
-        trialEndsAt
-      );
-    }
+    const refused = await grantAppleTransaction(db, user.id, transaction, tier, status, trialEndsAt);
+    if (refused) return refused;
 
     // Get updated user info
     const updatedUser = await db.getUserById(user.id);
@@ -273,32 +285,8 @@ export async function handleRestorePurchases(request: Request, env: Env): Promis
     const status = isTrialPeriod ? 'trialing' : 'active';
     const trialEndsAt = isTrialPeriod ? transaction.expiresDate : undefined;
 
-    // Check if user already has a subscription
-    const currentSubscription = await db.getSubscriptionByUserId(user.id);
-
-    if (currentSubscription) {
-      // Update existing subscription
-      await db.updateSubscriptionWithApple(
-        user.id,
-        tier,
-        status,
-        transaction.originalTransactionId,
-        transaction.productId,
-        transaction.expiresDate,
-        trialEndsAt
-      );
-    } else {
-      // Create new subscription
-      await db.createAppleSubscription(
-        user.id,
-        tier,
-        status,
-        transaction.originalTransactionId,
-        transaction.productId,
-        transaction.expiresDate,
-        trialEndsAt
-      );
-    }
+    const refused = await grantAppleTransaction(db, user.id, transaction, tier, status, trialEndsAt);
+    if (refused) return refused;
 
     // Get updated user info
     const updatedUser = await db.getUserById(user.id);

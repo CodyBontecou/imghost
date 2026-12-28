@@ -479,6 +479,83 @@ export class Database {
     return result || null;
   }
 
+  // Count how many times an Apple transaction moved between accounts since `since`
+  async countAppleTransactionTransfers(transactionId: string, since: number): Promise<number> {
+    const row = await this.db
+      .prepare('SELECT COUNT(*) as count FROM apple_transaction_transfers WHERE apple_original_transaction_id = ? AND transferred_at >= ?')
+      .bind(transactionId, since)
+      .first<{ count: number }>();
+    return row?.count ?? 0;
+  }
+
+  /**
+   * Atomically grant an Apple subscription to `userId`. Any other account that
+   * currently holds the same original transaction id is downgraded to free/expired
+   * and loses the id, in the same batch, so at most one account owns it.
+   */
+  async claimAppleSubscription(
+    userId: string,
+    tier: 'trial' | 'pro' | 'enterprise' | 'ultimate',
+    status: 'active' | 'trialing' | 'expired',
+    appleOriginalTransactionId: string,
+    appleProductId: string,
+    currentPeriodEnd: number,
+    trialEndsAt: number | undefined,
+    hasSubscription: boolean,
+    previousOwnerId?: string
+  ): Promise<void> {
+    const now = Date.now();
+    const stmts: D1PreparedStatement[] = [];
+
+    if (previousOwnerId && previousOwnerId !== userId) {
+      stmts.push(
+        this.db
+          .prepare(
+            `UPDATE subscriptions SET tier = 'free', status = 'expired', apple_original_transaction_id = NULL,
+               apple_product_id = NULL, trial_ends_at = NULL, updated_at = ? WHERE user_id = ?`
+          )
+          .bind(now, previousOwnerId),
+        this.db
+          .prepare('UPDATE users SET subscription_tier = ?, storage_limit_bytes = ? WHERE id = ?')
+          .bind('free', this.getStorageLimitForTier('free'), previousOwnerId),
+        this.db
+          .prepare(
+            'INSERT INTO apple_transaction_transfers (id, apple_original_transaction_id, from_user_id, to_user_id, transferred_at) VALUES (?, ?, ?, ?, ?)'
+          )
+          .bind(crypto.randomUUID(), appleOriginalTransactionId, previousOwnerId, userId, now)
+      );
+    }
+
+    if (hasSubscription) {
+      stmts.push(
+        this.db
+          .prepare(
+            `UPDATE subscriptions
+             SET tier = ?, status = ?, apple_original_transaction_id = ?, apple_product_id = ?,
+                 current_period_end = ?, trial_ends_at = ?, updated_at = ?
+             WHERE user_id = ?`
+          )
+          .bind(tier, status, appleOriginalTransactionId, appleProductId, currentPeriodEnd, trialEndsAt || null, now, userId)
+      );
+    } else {
+      stmts.push(
+        this.db
+          .prepare(
+            `INSERT INTO subscriptions (id, user_id, tier, status, apple_original_transaction_id, apple_product_id, current_period_start, current_period_end, trial_ends_at, cancel_at_period_end, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)`
+          )
+          .bind(crypto.randomUUID(), userId, tier, status, appleOriginalTransactionId, appleProductId, now, currentPeriodEnd, trialEndsAt || null, now, now)
+      );
+    }
+    stmts.push(
+      this.db
+        .prepare('UPDATE users SET subscription_tier = ?, storage_limit_bytes = ? WHERE id = ?')
+        .bind(tier, this.getStorageLimitForTier(tier), userId)
+    );
+
+    await this.db.batch(stmts);
+  }
+
   // Update subscription with Apple IAP details
   async updateSubscriptionWithApple(
     userId: string,
