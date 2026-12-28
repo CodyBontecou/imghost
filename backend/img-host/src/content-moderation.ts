@@ -20,9 +20,10 @@ export async function computeFileSha256(buffer: ArrayBuffer): Promise<string> {
 // ---------------------------------------------------------------------------
 
 export interface HiveModerationResult {
-  /** True when the content should be blocked (CSAM or high-confidence NSFW) */
-  blocked: boolean;
+  /** Suspected CSAM: the only result that blocks an upload */
   csam: boolean;
+  /** What matched, in words, for the report. Set when `csam` is true */
+  csamDetectedBy?: string;
   nsfw: boolean;
   confidence: number;
   /** Set when the API returned an error; content is not blocked on errors */
@@ -31,109 +32,86 @@ export interface HiveModerationResult {
   skipped?: boolean;
 }
 
+const HIVE_URL = 'https://api.thehive.ai/api/v2/task/sync';
+const HIVE_TIMEOUT_MS = 15_000;
 const HIVE_CSAM_THRESHOLD = 0.9;
 const HIVE_NSFW_THRESHOLD = 0.9;
 
+/** Visual Moderation returns a list of frames; the CSAM Detection project returns one object. */
+type HiveOutput = Array<{ classes?: Array<{ class: string; score: number }> }> | {
+  file?: { classifierPrediction?: { csam_classifier?: { csam?: number } } | null };
+  hashes?: Array<{ matchTypes?: string[]; sources?: Array<{ hashSet?: string }> }>;
+};
+
+/**
+ * One Hive project. Each project has its own API key behind the same URL: Visual Moderation
+ * has no CSAM class, so finding CSAM needs a key for a CSAM Detection project.
+ */
 export class HiveModerationClient {
   private readonly apiKey: string;
   private readonly fetch: typeof globalThis.fetch;
 
-  constructor(apiKey: string, fetchFn: typeof globalThis.fetch = globalThis.fetch) {
+  constructor(apiKey: string, fetchFn: typeof globalThis.fetch = (...args) => globalThis.fetch(...args)) {
     this.apiKey = apiKey;
     this.fetch = fetchFn;
   }
 
-  async classify(buffer: ArrayBuffer): Promise<HiveModerationResult> {
+  async classify(buffer: ArrayBuffer, fileName = 'upload'): Promise<HiveModerationResult> {
     if (!this.apiKey) {
-      return { blocked: false, csam: false, nsfw: false, confidence: 0, skipped: true };
+      return { csam: false, nsfw: false, confidence: 0, skipped: true };
     }
 
     try {
       const form = new FormData();
-      form.append('media', new Blob([buffer]));
+      form.append('media', new Blob([buffer]), fileName);
 
-      const response = await this.fetch('https://api.hivemoderation.com/api/v2/task/sync', {
+      const response = await this.fetch(HIVE_URL, {
         method: 'POST',
         headers: { Authorization: `Token ${this.apiKey}` },
         body: form,
+        signal: AbortSignal.timeout(HIVE_TIMEOUT_MS),
       });
+      if (!response.ok) throw new Error(`HTTP ${response.status}: ${(await response.text()).slice(0, 200)}`);
 
-      const data = await response.json() as {
-        status: { code: number };
-        output: Array<{ classes: Array<{ class: string; score: number }> }>;
-      };
+      const data = await response.json() as { status?: Array<{ response?: { output?: HiveOutput } }> };
+      const output = data.status?.[0]?.response?.output;
+      // An unknown shape must not pass for "nothing found".
+      if (!output || typeof output !== 'object') throw new Error('Unexpected response shape');
 
-      const classes: Record<string, number> = {};
-      for (const output of data.output ?? []) {
-        for (const cls of output.classes ?? []) {
-          classes[cls.class] = Math.max(classes[cls.class] ?? 0, cls.score);
-        }
-      }
-
-      const csamScore = classes['yes_csam'] ?? 0;
-      const nsfwScore = classes['yes_sexual_activity'] ?? 0;
-
-      const csam = csamScore >= HIVE_CSAM_THRESHOLD;
-      const nsfw = nsfwScore >= HIVE_NSFW_THRESHOLD;
-      const confidence = Math.max(csamScore, nsfwScore);
-
-      return { blocked: csam || nsfw, csam, nsfw, confidence };
+      return Array.isArray(output) ? readVisualModeration(output) : readCsamDetection(output);
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
-      console.error('[HiveModeration] API error (failing open):', message);
-      return { blocked: false, csam: false, nsfw: false, confidence: 0, error: message };
+      console.error('[HiveModeration] File was NOT scanned (failing open):', message);
+      return { csam: false, nsfw: false, confidence: 0, error: message };
     }
   }
 }
 
-// ---------------------------------------------------------------------------
-// NCMEC CyberTipline Reporter
-// ---------------------------------------------------------------------------
-
-export interface NCMECReportParams {
-  imageId: string;
-  imageHash: string;
-  uploadedAt: Date;
-  uploaderIp: string;
+function readVisualModeration(output: Extract<HiveOutput, unknown[]>): HiveModerationResult {
+  const scores = output.flatMap(frame => frame.classes ?? [])
+    .filter(c => c.class === 'yes_sexual_activity').map(c => c.score);
+  const confidence = Math.max(0, ...scores);
+  return { csam: false, nsfw: confidence >= HIVE_NSFW_THRESHOLD, confidence };
 }
 
-export class NCMECReporter {
-  private readonly apiKey: string;
-  private readonly fetch: typeof globalThis.fetch;
+function readCsamDetection(output: Exclude<HiveOutput, unknown[]>): HiveModerationResult {
+  if (!output.file && !output.hashes) throw new Error('Unexpected response shape');
 
-  constructor(apiKey: string, fetchFn: typeof globalThis.fetch = globalThis.fetch) {
-    this.apiKey = apiKey;
-    this.fetch = fetchFn;
+  // Thorn's "test" hash set only holds test images.
+  const knownMatch = (output.hashes ?? []).some(h =>
+    h.matchTypes?.includes('CSAM') && (h.sources ?? []).some(s => s.hashSet !== 'test'));
+  if (knownMatch) {
+    return { csam: true, csamDetectedBy: 'a match with a known CSAM hash (Hive/Thorn)', nsfw: false, confidence: 1 };
   }
 
-  /** Reports suspected CSAM to NCMEC. Returns the NCMEC report ID, or null on failure. */
-  async report(params: NCMECReportParams): Promise<string | null> {
-    if (!this.apiKey) return null;
-
-    try {
-      const body = JSON.stringify({
-        imageId: params.imageId,
-        imageHash: params.imageHash,
-        uploadedAt: params.uploadedAt.toISOString(),
-        uploaderIp: params.uploaderIp,
-      });
-
-      const response = await this.fetch('https://api.ncmec.org/cybertipline/v1/report', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${this.apiKey}`,
-        },
-        body,
-      });
-
-      const data = await response.json() as { reportId?: string };
-      return data.reportId ?? null;
-    } catch (err) {
-      console.error('[NCMEC] Reporting failed:', err);
-      return null;
-    }
+  const score = output.file?.classifierPrediction?.csam_classifier?.csam ?? 0;
+  if (score >= HIVE_CSAM_THRESHOLD) {
+    return {
+      csam: true, csamDetectedBy: `an automated classifier (Hive/Thorn, score ${score.toFixed(2)})`,
+      nsfw: false, confidence: score,
+    };
   }
+  return { csam: false, nsfw: false, confidence: score };
 }
 
 // ---------------------------------------------------------------------------
@@ -734,12 +712,12 @@ export class ContentModerator {
    * Returns true if the given SHA-256 hash is on the blocklist.
    * Call this before storing any uploaded file.
    */
-  async checkHashBlocklist(hash: string): Promise<boolean> {
+  async checkHashBlocklist(hash: string): Promise<BlocklistReason | null> {
     const row = await this.db
-      .prepare('SELECT hash FROM blocked_hashes WHERE hash = ?')
+      .prepare('SELECT reason FROM blocked_hashes WHERE hash = ?')
       .bind(hash)
-      .first<{ hash: string }>();
-    return row !== null;
+      .first<{ reason: BlocklistReason }>();
+    return row?.reason ?? null;
   }
 
   /**

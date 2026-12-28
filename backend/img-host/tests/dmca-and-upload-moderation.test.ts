@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { ContentModerator, HiveModerationClient, computeFileSha256 } from '../src/content-moderation';
+import { ContentModerator, computeFileSha256 } from '../src/content-moderation';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -77,7 +77,7 @@ describe('Upload hash blocklist enforcement', () => {
     const buf = new TextEncoder().encode('safe content').buffer as ArrayBuffer;
     const hash = await computeFileSha256(buf);
     const blocked = await moderator.checkHashBlocklist(hash);
-    expect(blocked).toBe(false);
+    expect(blocked).toBeNull();
   });
 
   it('rejects upload when hash matches a blocklist entry', async () => {
@@ -86,7 +86,7 @@ describe('Upload hash blocklist enforcement', () => {
     mockDb.seed('blocked_hashes', [{ hash, reason: 'csam', blocked_at: Date.now() }]);
 
     const blocked = await moderator.checkHashBlocklist(hash);
-    expect(blocked).toBe(true);
+    expect(blocked).toBe('csam');
   });
 
   it('hash changes when file content changes', async () => {
@@ -94,64 +94,6 @@ describe('Upload hash blocklist enforcement', () => {
     const a = await computeFileSha256(new TextEncoder().encode('version1').buffer as ArrayBuffer);
     const b = await computeFileSha256(new TextEncoder().encode('version2').buffer as ArrayBuffer);
     expect(a).not.toBe(b);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// Hive moderation CSAM → immediate block + blocklist
-// ---------------------------------------------------------------------------
-
-describe('Hive moderation CSAM flow', () => {
-  it('adds hash to blocklist when CSAM is detected', async () => {
-    const mockFetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        status: { code: 200 },
-        output: [{ classes: [{ class: 'yes_csam', score: 0.97 }] }],
-      }),
-    });
-
-    const mockDb = new MockD1Database();
-    const moderator = new ContentModerator(mockDb as any);
-    const client = new HiveModerationClient('test-key', mockFetch as any);
-
-    const buf = new TextEncoder().encode('csam-content').buffer as ArrayBuffer;
-    const hash = await computeFileSha256(buf);
-
-    const result = await client.classify(buf);
-
-    if (result.csam) {
-      await moderator.addToHashBlocklist(hash, 'csam');
-    }
-
-    const rows = mockDb.rows('blocked_hashes');
-    expect(result.csam).toBe(true);
-    expect(rows.some(r => r.hash === hash && r.reason === 'csam')).toBe(true);
-  });
-
-  it('does not add hash to blocklist when content is safe', async () => {
-    const mockFetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        status: { code: 200 },
-        output: [{ classes: [{ class: 'general', score: 0.99 }] }],
-      }),
-    });
-
-    const mockDb = new MockD1Database();
-    const moderator = new ContentModerator(mockDb as any);
-    const client = new HiveModerationClient('test-key', mockFetch as any);
-
-    const buf = new TextEncoder().encode('safe-content').buffer as ArrayBuffer;
-    const result = await client.classify(buf);
-
-    if (result.csam) {
-      await moderator.addToHashBlocklist(await computeFileSha256(buf), 'csam');
-    }
-
-    const rows = mockDb.rows('blocked_hashes');
-    expect(result.csam).toBe(false);
-    expect(rows).toHaveLength(0);
   });
 });
 
@@ -200,6 +142,6 @@ describe('DMCA takedown flow', () => {
     });
 
     const isBlocked = await moderator.checkHashBlocklist(hash);
-    expect(isBlocked).toBe(true);
+    expect(isBlocked).toBe('copyright');
   });
 });

@@ -11,6 +11,11 @@ routes = [
 binding = "IMAGES"
 bucket_name = "images"
 
+# Files blocked as suspected CSAM, kept for law enforcement. Must stay private: no custom domain, no r2.dev URL.
+[[r2_buckets]]
+binding = "EVIDENCE"
+bucket_name = "imghost-evidence"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "imghost"

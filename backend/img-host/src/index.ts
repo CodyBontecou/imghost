@@ -5,7 +5,8 @@ import { ExportService } from './export';
 import { Analytics } from './analytics';
 import { RateLimiter, getIpRateLimitConfig } from './rate-limiter';
 import { stripLocation } from './strip-location';
-import { ContentModerator, HiveModerationClient, NCMECReporter, computeFileSha256 } from './content-moderation';
+import { ContentModerator, HiveModerationClient, computeFileSha256 } from './content-moderation';
+import { recordCsamUpload, retryCsamReports, sendCsamReport } from './ncmec';
 import {
   parseTransformParams,
   isTransformableContentType,
@@ -94,8 +95,15 @@ export interface Env {
   AWS_REGION?: string;
   /** Hive Moderation API key for AI-powered content scanning (CSAM, NSFW) */
   HIVE_API_KEY?: string;
-  /** NCMEC CyberTipline API key — mandatory reporting for CSAM detections */
-  NCMEC_API_KEY?: string;
+  /** Key of a separate Hive "CSAM Detection" project; without it nothing is checked for CSAM */
+  HIVE_CSAM_API_KEY?: string;
+  /** CyberTipline credentials issued by NCMEC, and the options in src/ncmec.ts */
+  NCMEC_USERNAME?: string;
+  NCMEC_PASSWORD?: string;
+  NCMEC_REPORTER_EMAIL?: string;
+  NCMEC_API_URL?: string;
+  /** Private bucket holding blocked files for law enforcement; never served */
+  EVIDENCE?: R2Bucket;
   /** Shared secret for privileged DMCA takedown API access */
   DMCA_API_KEY?: string;
   /** Comma/whitespace-separated public IPs whose browser analytics hits should be ignored */
@@ -155,7 +163,7 @@ function json(data: unknown, status = 200, headers?: Record<string, string>, ori
   });
 }
 
-async function handleUpload(request: Request, env: Env): Promise<Response> {
+async function handleUpload(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const db = new Database(env.DB);
   const analytics = new Analytics(env.DB);
   const rateLimiter = new RateLimiter(env.DB);
@@ -301,45 +309,48 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
 
   // Hash the file and check against the blocklist (catches re-uploads of removed content)
   const fileHash = locationRemoved ? await computeFileSha256(fileBuffer) : originalHash;
-  const isBlocked = await moderator.checkHashBlocklist(fileHash)
-    || (locationRemoved && await moderator.checkHashBlocklist(originalHash));
-  if (isBlocked) {
+  const blockedReason = await moderator.checkHashBlocklist(fileHash)
+    ?? (locationRemoved ? await moderator.checkHashBlocklist(originalHash) : null);
+
+  // Blocks the upload first, then keeps the untouched file and reports it (18 USC 2258A).
+  const rejectCsam = async (detectedBy: string): Promise<Response> => {
+    await moderator.addToHashBlocklist(fileHash, 'csam');
+    try {
+      const reportId = await recordCsamUpload(env, {
+        userId: user.id,
+        accountEmail: user.is_anonymous === 1 ? null : user.email,
+        fileHash: originalHash,
+        fileName: file.name,
+        contentType: normalizedType,
+        uploaderIp: getClientIp(request),
+        uploadedAt: Date.now(),
+        detectedBy,
+      }, () => file.arrayBuffer());
+      if (reportId) ctx.waitUntil(sendCsamReport(env, reportId));
+    } catch (error) {
+      console.error('[NCMEC] Upload was blocked but could NOT be recorded for reporting:', { fileHash, error: String(error) });
+    }
+    return json({ error: 'File rejected', code: 'blocked_content', reason: 'This content has been removed' }, 451);
+  };
+
+  if (blockedReason === 'csam') {
+    return rejectCsam('a match with a file blocked earlier as suspected CSAM');
+  }
+  if (blockedReason) {
     console.warn('Blocked hash upload attempt:', { userId: user.id, fileHash });
     return json({ error: 'File rejected', code: 'blocked_content', reason: 'This content has been removed' }, 451);
   }
 
   // AI-powered content moderation via Hive (CSAM, NSFW) — only images
-  if (file.type.startsWith('image/') && env.HIVE_API_KEY) {
-    const hiveClient = new HiveModerationClient(env.HIVE_API_KEY);
-    const hiveResult = await hiveClient.classify(fileBuffer);
+  let nsfwConfidence: number | null = null;
+  if (file.type.startsWith('image/')) {
+    const results = await Promise.all([env.HIVE_CSAM_API_KEY, env.HIVE_API_KEY]
+      .filter((key): key is string => !!key)
+      .map(key => new HiveModerationClient(key).classify(fileBuffer, `upload.${getExtension(file.name)}`)));
 
-    if (hiveResult.csam) {
-      // Add hash to blocklist immediately so re-uploads are caught instantly
-      await moderator.addToHashBlocklist(fileHash, 'csam');
-
-      // Report to NCMEC (mandatory for US service providers — 18 USC §2258A)
-      if (env.NCMEC_API_KEY) {
-        const ncmec = new NCMECReporter(env.NCMEC_API_KEY);
-        const clientIp = getClientIp(request);
-        const reportId = await ncmec.report({
-          imageId: fileHash,
-          imageHash: fileHash,
-          uploadedAt: new Date(),
-          uploaderIp: clientIp,
-        });
-        console.error('CSAM detected — NCMEC report filed:', { fileHash, reportId });
-      }
-
-      return json({ error: 'File rejected', code: 'blocked_content' }, 451);
-    }
-
-    if (hiveResult.blocked && hiveResult.nsfw) {
-      // Flag for review but allow upload (NSFW is not illegal by itself)
-      await moderator.flagContent('pending_upload', 'nsfw', hiveResult.confidence, 'system', {
-        fileHash,
-        hive_confidence: hiveResult.confidence,
-      });
-    }
+    const csam = results.find(result => result.csam);
+    if (csam) return rejectCsam(csam.csamDetectedBy!);
+    nsfwConfidence = results.find(result => result.nsfw)?.confidence ?? null;
   }
 
   // Validate file size against absolute maximum (500MB paid plan limit)
@@ -402,6 +413,11 @@ async function handleUpload(request: Request, env: Env): Promise<Response> {
         { reason: flag.reason }
       );
     }
+  }
+
+  // NSFW is not illegal by itself: flag it for review, but keep the upload
+  if (nsfwConfidence !== null) {
+    await moderator.flagContent(image.id, 'nsfw', nsfwConfidence, 'system', { fileHash });
   }
 
   // Log API usage
@@ -1582,7 +1598,7 @@ const worker = {
 
       // POST /upload
       if (method === 'POST' && path === '/upload') {
-        return withCors(await handleUpload(request, env));
+        return withCors(await handleUpload(request, env, ctx));
       }
 
       // POST /api/abuse-report - Submit abuse report
@@ -1645,6 +1661,7 @@ const worker = {
   // Runs daily at 2 AM UTC (configured in wrangler.toml)
   async scheduled(_event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil(runExpiredImageCleanup(env));
+    ctx.waitUntil(retryCsamReports(env));
   },
 };
 

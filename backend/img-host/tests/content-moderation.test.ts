@@ -1,5 +1,5 @@
 /**
- * Content Moderation Tests — hash blocklist, Hive moderation, NCMEC reporting, DMCA
+ * Content Moderation Tests — hash blocklist, Hive moderation, DMCA (NCMEC reporting: ncmec.test.ts)
  *
  * Run with: npm test
  */
@@ -8,7 +8,6 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
   ContentModerator,
   HiveModerationClient,
-  NCMECReporter,
   type HiveModerationResult,
 } from '../src/content-moderation';
 
@@ -96,13 +95,13 @@ describe('Hash Blocklist', () => {
 
   it('returns false for an unknown hash', async () => {
     const blocked = await moderator.checkHashBlocklist('abc123');
-    expect(blocked).toBe(false);
+    expect(blocked).toBeNull();
   });
 
   it('returns true for a hash that has been blocked', async () => {
     mockDb.seed('blocked_hashes', [{ hash: 'deadbeef', reason: 'csam', blocked_at: Date.now() }]);
     const blocked = await moderator.checkHashBlocklist('deadbeef');
-    expect(blocked).toBe(true);
+    expect(blocked).toBeTruthy();
   });
 
   it('adds a new hash to the blocklist', async () => {
@@ -124,136 +123,58 @@ describe('Hash Blocklist', () => {
 // ---------------------------------------------------------------------------
 
 describe('HiveModerationClient', () => {
-  it('returns a safe result when the API signals no issues', async () => {
-    const mockFetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        status: { code: 200 },
-        output: [
-          {
-            time: 0.1,
-            classes: [
-              { class: 'yes_sexual_activity', score: 0.01 },
-              { class: 'general', score: 0.99 },
-            ],
-          },
-        ],
-      }),
-    });
+  // Shapes from docs.thehive.ai (visual-moderation-api, csam-detection-combined-api-reference)
+  const reply = (output: unknown) => vi.fn(async () =>
+    Response.json({ status: [{ status: { code: 200, message: 'SUCCESS' }, response: { input: {}, output } }] }));
+  const hash = (hashSet: string) => ({
+    hashType: 'saferhashv0', matchTypes: ['CSAM'], reasons: ['matched'], sources: [{ hashSet, matches: [{ sourceId: 1 }] }],
+  });
+  const classify = (fetchFn: any, key = 'key') => new HiveModerationClient(key, fetchFn).classify(new ArrayBuffer(8), 'a.jpg');
 
-    const client = new HiveModerationClient('test-api-key', mockFetch as any);
-    const result = await client.classify(new ArrayBuffer(8));
+  it('sends the file to the documented endpoint', async () => {
+    const fetchFn = reply([{ time: 0, classes: [] }]);
+    expect((await classify(fetchFn)).error).toBeUndefined();
+    const [url, init] = fetchFn.mock.calls[0] as any;
+    expect(url).toBe('https://api.thehive.ai/api/v2/task/sync');
+    expect(init.headers.Authorization).toBe('Token key');
+    expect(init.body.get('media').size).toBe(8);
+  });
 
-    expect(result.blocked).toBe(false);
+  it('finds a known CSAM hash', async () => {
+    const result = await classify(reply({ file: { reasons: ['matched'], classifierPrediction: null }, hashes: [hash('ncmec')] }));
+    expect(result).toMatchObject({ csam: true, csamDetectedBy: expect.stringContaining('known CSAM hash') });
+  });
+
+  it("ignores Thorn's test hash set", async () => {
+    const result = await classify(reply({ file: { reasons: ['matched'], classifierPrediction: null }, hashes: [hash('test')] }));
     expect(result.csam).toBe(false);
   });
 
-  it('blocks and flags csam when confidence exceeds threshold', async () => {
-    const mockFetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        status: { code: 200 },
-        output: [
-          {
-            time: 0.1,
-            classes: [
-              { class: 'yes_csam', score: 0.97 },
-              { class: 'general', score: 0.03 },
-            ],
-          },
-        ],
-      }),
-    });
-
-    const client = new HiveModerationClient('test-api-key', mockFetch as any);
-    const result = await client.classify(new ArrayBuffer(8));
-
-    expect(result.blocked).toBe(true);
-    expect(result.csam).toBe(true);
-    expect(result.confidence).toBeGreaterThan(0.9);
+  it.each([[0.98, true], [0.5, false]])('classifier score %s → csam %s', async (csam, expected) => {
+    const result = await classify(reply({
+      file: { reasons: [], classifierPrediction: { csam_classifier: { pornography: 0.01, csam, other: 0.01 } } }, hashes: [],
+    }));
+    expect(result.csam).toBe(expected);
   });
 
-  it('blocks nsfw content above threshold', async () => {
-    const mockFetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        status: { code: 200 },
-        output: [
-          {
-            time: 0.1,
-            classes: [
-              { class: 'yes_sexual_activity', score: 0.91 },
-            ],
-          },
-        ],
-      }),
-    });
-
-    const client = new HiveModerationClient('test-api-key', mockFetch as any);
-    const result = await client.classify(new ArrayBuffer(8));
-
-    expect(result.blocked).toBe(true);
-    expect(result.nsfw).toBe(true);
+  it('marks high-confidence NSFW, taking the highest frame', async () => {
+    const frame = (score: number) => ({ time: 0, classes: [{ class: 'yes_sexual_activity', score }] });
+    expect(await classify(reply([frame(0.1), frame(0.93)]))).toMatchObject({ nsfw: true, csam: false, confidence: 0.93 });
+    expect(await classify(reply([frame(0.4)]))).toMatchObject({ nsfw: false });
   });
 
-  it('returns safe result and logs on API error (fail open)', async () => {
-    const mockFetch = vi.fn().mockRejectedValue(new Error('network timeout'));
-
-    const client = new HiveModerationClient('test-api-key', mockFetch as any);
-    const result = await client.classify(new ArrayBuffer(8));
-
-    // Fail open — do not block on transient API errors
-    expect(result.blocked).toBe(false);
-    expect(result.error).toBeDefined();
+  it.each([
+    ['network failure', vi.fn().mockRejectedValue(new Error('timeout'))],
+    ['refused key', vi.fn(async () => Response.json({ return_code: 403 }, { status: 403 }))],
+    ['unknown shape', vi.fn(async () => Response.json({ output: [{ classes: [{ class: 'yes_csam', score: 1 }] }] }))],
+  ])('reports an error instead of "clean" on %s', async (_name, fetchFn) => {
+    expect((await classify(fetchFn)).error).toBeTruthy();
   });
 
-  it('returns safe result when API key is not configured', async () => {
-    const client = new HiveModerationClient('', fetch);
-    const result = await client.classify(new ArrayBuffer(8));
-
-    expect(result.blocked).toBe(false);
-    expect(result.skipped).toBe(true);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// NCMEC Reporter
-// ---------------------------------------------------------------------------
-
-describe('NCMECReporter', () => {
-  it('calls the NCMEC report endpoint with the correct payload', async () => {
-    const mockFetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ reportId: 'XYZ' }) });
-
-    const reporter = new NCMECReporter('ncmec-key', mockFetch as any);
-    const reportId = await reporter.report({
-      imageId: 'img-001',
-      imageHash: 'deadbeef',
-      uploadedAt: new Date('2024-01-01T00:00:00Z'),
-      uploaderIp: '1.2.3.4',
-    });
-
-    expect(mockFetch).toHaveBeenCalledOnce();
-    const [url, opts] = mockFetch.mock.calls[0];
-    expect(url).toContain('ncmec');
-    const body = JSON.parse(opts.body);
-    expect(body.imageId).toBe('img-001');
-    expect(reportId).toBe('XYZ');
-  });
-
-  it('does not throw when NCMEC API is unavailable', async () => {
-    const mockFetch = vi.fn().mockRejectedValue(new Error('connection refused'));
-
-    const reporter = new NCMECReporter('ncmec-key', mockFetch as any);
-    await expect(
-      reporter.report({ imageId: 'img-001', imageHash: 'abc', uploadedAt: new Date(), uploaderIp: '1.2.3.4' })
-    ).resolves.toBeNull();
-  });
-
-  it('is a no-op when no API key is configured', async () => {
-    const mockFetch = vi.fn();
-    const reporter = new NCMECReporter('', mockFetch as any);
-    await reporter.report({ imageId: 'x', imageHash: 'y', uploadedAt: new Date(), uploaderIp: 'z' });
-    expect(mockFetch).not.toHaveBeenCalled();
+  it('is skipped without a key', async () => {
+    const fetchFn = vi.fn();
+    expect((await classify(fetchFn, '')).skipped).toBe(true);
+    expect(fetchFn).not.toHaveBeenCalled();
   });
 });
 
@@ -308,7 +229,7 @@ describe('DMCA Takedown', () => {
     });
 
     const blocked = await moderator.checkHashBlocklist('sha256-of-file');
-    expect(blocked).toBe(true);
+    expect(blocked).toBeTruthy();
   });
 });
 
