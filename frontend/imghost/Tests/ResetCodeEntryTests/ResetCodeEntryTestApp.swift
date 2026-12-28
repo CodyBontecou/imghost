@@ -33,6 +33,12 @@ struct ResetCodeEntryTestApp: App {
         #if os(macOS)
         Window("Synthetic transport", id: "fixture") {
             ResetCodeEntryDiagnostics(fixture: fixture)
+                .onAppear {
+                    // On a small screen the login window would cover this one's button.
+                    DispatchQueue.main.async {
+                        NSApp.windows.first { $0.title == "Synthetic transport" }?.level = .floating
+                    }
+                }
         }
         .defaultSize(width: 360, height: 100)
         .defaultPosition(.topLeading)
