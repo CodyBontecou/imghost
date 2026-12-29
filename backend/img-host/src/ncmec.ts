@@ -6,6 +6,12 @@ const PRODUCTION_URL = 'https://report.cybertip.org/ispws';
 const REQUEST_TIMEOUT_MS = 30_000;
 /** Leaves a report alone while an attempt may still be running. */
 const RETRY_AFTER_MS = 10 * 60_000;
+/** Must match the hourly entry under [triggers] in wrangler.toml. */
+export const RETRY_CRON = '30 * * * *';
+/** Reports per run, least recently tried first, so a long outage cannot outlast the job. */
+const RETRY_BATCH = 20;
+/** Slightly under a day, so the hourly job lands on the same hour each day. */
+const ALERT_EVERY_MS = 23.5 * 3_600_000;
 
 export interface NcmecEnv {
   DB: D1Database;
@@ -255,28 +261,38 @@ async function confirmFinished(client: CyberTiplineClient, reportId: string): Pr
   }
 }
 
-/** Daily: tries every unreported upload again and emails the owner if any is still stuck. */
+/**
+ * Hourly: tries unreported uploads again and emails the owner about any that failed at least twice,
+ * at most once a day per report.
+ */
 export async function retryCsamReports(env: NcmecEnv, fetchFn?: typeof globalThis.fetch): Promise<void> {
   const { results } = await env.DB.prepare(
-    `SELECT id FROM csam_reports WHERE status != 'reported' AND (last_attempt_at IS NULL OR last_attempt_at < ?)`
-  ).bind(Date.now() - RETRY_AFTER_MS).all<{ id: string }>();
+    `SELECT id FROM csam_reports WHERE status != 'reported' AND (last_attempt_at IS NULL OR last_attempt_at < ?)
+     ORDER BY last_attempt_at LIMIT ?`
+  ).bind(Date.now() - RETRY_AFTER_MS, RETRY_BATCH).all<{ id: string }>();
+  for (const { id } of results) await sendCsamReport(env, id, fetchFn);
 
-  let stuck = 0;
-  for (const { id } of results) {
-    if (!await sendCsamReport(env, id, fetchFn)) stuck++;
-  }
-  if (stuck === 0) return;
+  const now = Date.now();
+  const stuck = await env.DB.prepare(
+    `SELECT COUNT(*) AS total, COALESCE(SUM(alerted_at IS NULL OR alerted_at < ?), 0) AS due
+     FROM csam_reports WHERE status != 'reported' AND attempts > 1`
+  ).bind(now - ALERT_EVERY_MS).first<{ total: number; due: number }>();
+  if (!stuck || stuck.due === 0) return;
 
   if (!env.NCMEC_REPORTER_EMAIL || !env.AWS_ACCESS_KEY_ID || !env.AWS_SECRET_ACCESS_KEY) {
-    console.error('[NCMEC] Reports are stuck and no owner email is configured:', { stuck });
+    console.error('[NCMEC] Reports are stuck and no owner email is configured:', { stuck: stuck.total });
     return;
   }
   await sendEmailSES(
     env.NCMEC_REPORTER_EMAIL,
-    `imghost: ${stuck} CyberTipline report(s) not sent`,
-    `${stuck} blocked upload(s) could not be reported to NCMEC. They will be tried again tomorrow.\n\n`
-      + 'The reason is in the last_error column of the csam_reports table.',
+    `imghost: ${stuck.total} CyberTipline report(s) not sent`,
+    `${stuck.total} blocked upload(s) could not be reported to NCMEC. They are tried again every hour.\n\n`
+      + 'The reason is in the last_error column of the csam_reports table. To report by hand meanwhile: '
+      + 'https://report.cybertip.org/cybertip/login',
     env.EMAIL_FROM || 'noreply@isolated.tech',
     env.AWS_ACCESS_KEY_ID, env.AWS_SECRET_ACCESS_KEY, env.AWS_REGION || 'us-east-1',
   );
+  // Only after the email went out, so a failed email is tried again next hour.
+  await env.DB.prepare(`UPDATE csam_reports SET alerted_at = ? WHERE status != 'reported' AND attempts > 1`)
+    .bind(now).run();
 }

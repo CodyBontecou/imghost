@@ -6,7 +6,7 @@ import { Analytics } from './analytics';
 import { RateLimiter, getIpRateLimitConfig } from './rate-limiter';
 import { stripLocation } from './strip-location';
 import { ContentModerator, HiveModerationClient, computeFileSha256 } from './content-moderation';
-import { recordCsamUpload, retryCsamReports, sendCsamReport } from './ncmec';
+import { RETRY_CRON, recordCsamUpload, retryCsamReports, sendCsamReport } from './ncmec';
 import {
   parseTransformParams,
   isTransformableContentType,
@@ -115,7 +115,7 @@ export interface Env {
 }
 
 const MAX_FILE_SIZE = 500 * 1024 * 1024;        // 500MB max (Cloudflare Workers limit)
-export const ANONYMOUS_UPLOAD_ERROR = 'Subscribe to upload now. Email registration is optional and only needed for access on other devices.';
+const ANONYMOUS_UPLOAD_ERROR = 'Subscribe to upload now. Email registration is optional and only needed for access on other devices.';
 
 export function isAnonymousFreeTierUser(user: { is_anonymous?: number | null; subscription_tier: string }): boolean {
   return user.is_anonymous === 1 && user.subscription_tier === 'free';
@@ -1658,10 +1658,9 @@ const worker = {
     }
   },
 
-  // Runs daily at 2 AM UTC (configured in wrangler.toml)
-  async scheduled(_event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
-    ctx.waitUntil(runExpiredImageCleanup(env));
-    ctx.waitUntil(retryCsamReports(env));
+  // Schedules are in wrangler.toml: hourly report retries, daily cleanup
+  async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(event.cron === RETRY_CRON ? retryCsamReports(env) : runExpiredImageCleanup(env));
   },
 };
 

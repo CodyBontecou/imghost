@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import worker, { ANONYMOUS_UPLOAD_ERROR, isAnonymousFreeTierUser } from '../src/index';
+import worker, { isAnonymousFreeTierUser } from '../src/index';
 
 function createMockD1(user: Record<string, unknown> | null) {
   return {
@@ -65,7 +65,7 @@ describe('anonymous upload gating', () => {
 
     expect(response.status).toBe(403);
     expect(body).toEqual({
-      error: ANONYMOUS_UPLOAD_ERROR,
+      error: 'Subscribe to upload now. Email registration is optional and only needed for access on other devices.',
       code: 'subscription_required',
       subscription_required: true,
       upgrade_required: true,

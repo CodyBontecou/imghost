@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS csam_reports (
   attempts        INTEGER NOT NULL DEFAULT 0,
   last_attempt_at INTEGER,
   last_error      TEXT,
+  alerted_at      INTEGER,          -- when the owner was last emailed that this report is stuck
   reported_at     INTEGER,
   UNIQUE (user_id, file_hash)       -- an app retrying the same upload is one report
 );
