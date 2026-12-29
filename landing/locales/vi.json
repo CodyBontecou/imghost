@@ -6,6 +6,7 @@
   "landing.imghost_turns_a_photo_or": "imghost biến ảnh hoặc ảnh chụp màn hình trên iPhone thành một URL lưu trữ gọn gàng. Sao chép dạng URL gốc, Markdown, HTML, BBCode, Obsidian hoặc định dạng liên kết tùy chỉnh.",
   "landing.download_on_app_store": "Tải về trên App Store",
   "landing.support": "Hỗ trợ",
+  "landing.at_a_glance": "Tổng quan",
   "landing.share_sheet_uploads_direct_links": "Tải lên từ bảng chia sẻ. Liên kết trực tiếp. Xuất hàng loạt. Thanh toán qua App Store.",
   "landing.formats": "Định dạng",
   "landing.raw_url_markdown_html_bbcode": "URL gốc, Markdown, HTML, BBCode, Obsidian hoặc mẫu tùy chỉnh.",
@@ -104,6 +105,7 @@
   "landing.is_there_a_web_uploader": "Có thể tải lên từ web không?",
   "landing.not_as_the_main_flow": "Đó không phải cách dùng chính. Bảng điều khiển web dành cho tài khoản đã có, xem thư viện/lịch sử và sao chép liên kết. Việc tải lên được thiết kế cho bảng chia sẻ trên iPhone và ứng dụng gốc.",
   "landing.what_platforms_are_supported": "Hỗ trợ những nền tảng nào?",
+  "landing.iphone_ipad_and_mac_versions": "iPhone và iPad (iOS 17.6 trở lên) và Mac (macOS 14 trở lên). Một gói đăng ký dùng được cho tất cả.",
   "landing.how_is_this_different_from": "Khác gì so với Imgur, iCloud hay Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur là nền tảng nội dung đa phương tiện công khai. iCloud và Dropbox là bộ công cụ đồng bộ/chia sẻ tệp. imghost tập trung hơn: tải lên từ bảng chia sẻ của hệ thống và nhận ngay liên kết trực tiếp sẵn để nhúng.",
   "landing.install_imghost_from_the_app": "Cài đặt imghost từ App Store. Bắt đầu với 7 ngày dùng thử Pro, rồi chỉ tiếp tục trả theo tháng hoặc năm nếu ứng dụng xứng đáng có chỗ trong bảng chia sẻ của bạn."

@@ -6,6 +6,7 @@
   "landing.imghost_turns_a_photo_or": "imghost, iPhone'unuzdaki bir fotoğrafı veya ekran görüntüsünü temiz, barındırılan bir URL'ye dönüştürür. Ham, Markdown, HTML, BBCode, Obsidian veya özel bağlantı biçimlerinde kopyalayın.",
   "landing.download_on_app_store": "App Store'dan indirin",
   "landing.support": "Destek",
+  "landing.at_a_glance": "Bir bakışta",
   "landing.share_sheet_uploads_direct_links": "Paylaşım Sayfası'ndan yükleme. Doğrudan bağlantılar. Toplu dışa aktarma. App Store faturalandırması.",
   "landing.formats": "Biçimler",
   "landing.raw_url_markdown_html_bbcode": "Ham URL, Markdown, HTML, BBCode, Obsidian veya özel şablonlar.",
@@ -104,6 +105,7 @@
   "landing.is_there_a_web_uploader": "Web'den yükleme var mı?",
   "landing.not_as_the_main_flow": "Ana akış olarak yok. Web panosu mevcut hesaplar, galeri/geçmiş ve bağlantı kopyalama içindir. Yükleme, iPhone Paylaşım Sayfası ve yerel istemciler için tasarlanmıştır.",
   "landing.what_platforms_are_supported": "Hangi platformlar destekleniyor?",
+  "landing.iphone_ipad_and_mac_versions": "iPhone ve iPad (iOS 17.6 veya sonrası) ile Mac (macOS 14 veya sonrası). Tek abonelik hepsini kapsar.",
   "landing.how_is_this_different_from": "Imgur, iCloud veya Dropbox'tan farkı ne?",
   "landing.imgur_is_a_public_media": "Imgur herkese açık bir medya platformudur. iCloud ve Dropbox dosya eşzamanlama/paylaşma paketleridir. imghost'un odağı daha dardır: yerel paylaşım sayfasından yükleyin ve gömmeye hazır doğrudan bağlantıyı hemen alın.",
   "landing.install_imghost_from_the_app": "imghost'u App Store'dan yükleyin. 7 günlük Pro denemesiyle başlayın; paylaşım sayfanızda yer etmeyi hak ederse aylık veya yıllık abonelikle devam edin."
