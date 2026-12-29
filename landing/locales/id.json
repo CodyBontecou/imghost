@@ -6,6 +6,7 @@
   "landing.imghost_turns_a_photo_or": "imghost mengubah foto atau tangkapan layar di iPhone Anda menjadi URL hosting yang bersih. Salin format tautan mentah, Markdown, HTML, BBCode, Obsidian, atau kustom.",
   "landing.download_on_app_store": "Unduh di App Store",
   "landing.support": "Dukungan",
+  "landing.at_a_glance": "Sekilas",
   "landing.share_sheet_uploads_direct_links": "Unggah lewat Lembar Berbagi. Tautan langsung. Ekspor massal. Penagihan App Store.",
   "landing.formats": "Format",
   "landing.raw_url_markdown_html_bbcode": "URL mentah, Markdown, HTML, BBCode, Obsidian, atau templat kustom.",
@@ -104,6 +105,7 @@
   "landing.is_there_a_web_uploader": "Apakah ada pengunggah web?",
   "landing.not_as_the_main_flow": "Bukan sebagai alur utama. Dasbor web ditujukan untuk akun yang sudah ada, galeri/riwayat, dan menyalin tautan. Pengunggahan dirancang untuk Lembar Berbagi iPhone dan klien native.",
   "landing.what_platforms_are_supported": "Platform apa saja yang didukung?",
+  "landing.iphone_ipad_and_mac_versions": "iPhone dan iPad (iOS 17.6 atau lebih baru) serta Mac (macOS 14 atau lebih baru). Satu langganan mencakup semuanya.",
   "landing.how_is_this_different_from": "Apa bedanya dengan Imgur, iCloud, atau Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur adalah platform media publik. iCloud dan Dropbox adalah rangkaian sinkronisasi/berbagi file. imghost lebih terfokus: unggah dari lembar berbagi native dan langsung dapatkan tautan yang siap disematkan.",
   "landing.install_imghost_from_the_app": "Instal imghost dari App Store. Mulai dengan uji coba Pro 7 hari, lalu lanjutkan penagihan bulanan atau tahunan hanya jika imghost memang layak ada di lembar berbagi Anda."

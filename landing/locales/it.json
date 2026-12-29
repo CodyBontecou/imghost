@@ -6,6 +6,7 @@
   "landing.imghost_turns_a_photo_or": "imghost trasforma una foto o un'istantanea schermo sul tuo iPhone in un URL ospitato e pulito. Copia link in formato raw, Markdown, HTML, BBCode, Obsidian o personalizzato.",
   "landing.download_on_app_store": "Scarica su App Store",
   "landing.support": "Supporto",
+  "landing.at_a_glance": "In breve",
   "landing.share_sheet_uploads_direct_links": "Caricamenti dal foglio di condivisione. Link diretti. Esportazione in blocco. Fatturazione App Store.",
   "landing.formats": "Formati",
   "landing.raw_url_markdown_html_bbcode": "URL raw, Markdown, HTML, BBCode, Obsidian o modelli personalizzati.",
@@ -104,6 +105,7 @@
   "landing.is_there_a_web_uploader": "Si può caricare dal web?",
   "landing.not_as_the_main_flow": "Non come modalità principale. La dashboard web serve per gli account esistenti, la galleria e la cronologia e la copia dei link. Il caricamento è pensato per il foglio di condivisione di iPhone e le app native.",
   "landing.what_platforms_are_supported": "Quali piattaforme sono supportate?",
+  "landing.iphone_ipad_and_mac_versions": "iPhone e iPad (iOS 17.6 o versioni successive) e Mac (macOS 14 o versioni successive). Un solo abbonamento vale per tutti.",
   "landing.how_is_this_different_from": "In cosa è diverso da Imgur, iCloud o Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur è una piattaforma pubblica di contenuti multimediali. iCloud e Dropbox sono suite per sincronizzare e condividere file. imghost fa una cosa più mirata: carichi dal foglio di condivisione nativo e ottieni subito un link diretto pronto da incorporare.",
   "landing.install_imghost_from_the_app": "Installa imghost da App Store. Inizia con la prova Pro di 7 giorni, poi mantieni l'abbonamento mensile o annuale solo se si merita un posto nel tuo foglio di condivisione."

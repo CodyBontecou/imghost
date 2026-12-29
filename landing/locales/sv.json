@@ -6,6 +6,7 @@
   "landing.imghost_turns_a_photo_or": "imghost förvandlar en bild eller skärmavbild på din iPhone till en ren, hostad URL. Kopiera som ren URL, Markdown, HTML, BBCode, Obsidian eller i egna länkformat.",
   "landing.download_on_app_store": "Hämta i App Store",
   "landing.support": "Support",
+  "landing.at_a_glance": "Snabb överblick",
   "landing.share_sheet_uploads_direct_links": "Uppladdning via delningsbladet. Direktlänkar. Massexport. Betalning via App Store.",
   "landing.formats": "Format",
   "landing.raw_url_markdown_html_bbcode": "Ren URL, Markdown, HTML, BBCode, Obsidian eller egna mallar.",
@@ -104,6 +105,7 @@
   "landing.is_there_a_web_uploader": "Går det att ladda upp via webben?",
   "landing.not_as_the_main_flow": "Inte som huvudflöde. Webböversikten är till för befintliga konton, galleri/historik och kopiering av länkar. Uppladdning är utformad för delningsbladet på iPhone och inbyggda klienter.",
   "landing.what_platforms_are_supported": "Vilka plattformar stöds?",
+  "landing.iphone_ipad_and_mac_versions": "iPhone och iPad (iOS 17.6 eller senare) och Mac (macOS 14 eller senare). En prenumeration täcker alla.",
   "landing.how_is_this_different_from": "Hur skiljer sig detta från Imgur, iCloud eller Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur är en offentlig medieplattform. iCloud och Dropbox är sviter för filsynkronisering och fildelning. imghost är mer avgränsad: ladda upp från det inbyggda delningsbladet och få direkt en länk som är redo att bäddas in.",
   "landing.install_imghost_from_the_app": "Installera imghost från App Store. Börja med 7 dagars provperiod av Pro och behåll sedan månads- eller årsbetalningen bara om appen förtjänar en plats i ditt delningsblad."

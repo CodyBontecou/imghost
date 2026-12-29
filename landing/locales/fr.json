@@ -6,6 +6,7 @@
   "landing.imghost_turns_a_photo_or": "imghost transforme une photo ou une capture d’écran de votre iPhone en une URL hébergée et propre. Copiez-la au format brut, Markdown, HTML, BBCode, Obsidian ou personnalisé.",
   "landing.download_on_app_store": "Télécharger dans l’App Store",
   "landing.support": "Assistance",
+  "landing.at_a_glance": "En un coup d’œil",
   "landing.share_sheet_uploads_direct_links": "Envois via la feuille de partage. Liens directs. Exportation groupée. Facturation App Store.",
   "landing.formats": "Formats",
   "landing.raw_url_markdown_html_bbcode": "URL brute, Markdown, HTML, BBCode, Obsidian ou modèles personnalisés.",
@@ -104,6 +105,7 @@
   "landing.is_there_a_web_uploader": "Peut-on envoyer des fichiers depuis le web ?",
   "landing.not_as_the_main_flow": "Pas comme méthode principale. Le tableau de bord web sert aux comptes existants, à la galerie et à l’historique, et à la copie des liens. L’envoi est conçu pour la feuille de partage iPhone et les clients natifs.",
   "landing.what_platforms_are_supported": "Quelles plateformes sont prises en charge ?",
+  "landing.iphone_ipad_and_mac_versions": "iPhone et iPad (iOS 17.6 ou ultérieur) et Mac (macOS 14 ou ultérieur). Un seul abonnement les couvre tous.",
   "landing.how_is_this_different_from": "Quelle différence avec Imgur, iCloud ou Dropbox ?",
   "landing.imgur_is_a_public_media": "Imgur est une plateforme publique de médias. iCloud et Dropbox sont des suites de synchronisation et de partage de fichiers. imghost est plus ciblé : envoyez depuis la feuille de partage native et obtenez aussitôt un lien direct prêt à intégrer.",
   "landing.install_imghost_from_the_app": "Installez imghost depuis l’App Store. Commencez par l’essai Pro de 7 jours, puis ne gardez l’abonnement mensuel ou annuel que si imghost mérite sa place dans votre feuille de partage."

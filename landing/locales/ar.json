@@ -6,6 +6,7 @@
   "landing.imghost_turns_a_photo_or": "يحوّل imghost أي صورة أو لقطة شاشة على iPhone إلى رابط مستضاف نظيف. انسخه خامًا أو بتنسيق Markdown أو HTML أو BBCode أو Obsidian أو بتنسيق مخصص.",
   "landing.download_on_app_store": "نزّله من App Store",
   "landing.support": "الدعم",
+  "landing.at_a_glance": "لمحة سريعة",
   "landing.share_sheet_uploads_direct_links": "رفع من ورقة المشاركة. روابط مباشرة. تصدير جماعي. فوترة عبر App Store.",
   "landing.formats": "التنسيقات",
   "landing.raw_url_markdown_html_bbcode": "رابط خام أو Markdown أو HTML أو BBCode أو Obsidian أو قوالب مخصصة.",
@@ -104,6 +105,7 @@
   "landing.is_there_a_web_uploader": "هل يمكن الرفع عبر الويب؟",
   "landing.not_as_the_main_flow": "ليس بوصفه الطريقة الأساسية. لوحة التحكم على الويب مخصصة للحسابات الموجودة وعرض المعرض والسجل ونسخ الروابط. أما الرفع فمصمم لورقة المشاركة في iPhone والتطبيقات الأصلية.",
   "landing.what_platforms_are_supported": "ما المنصات المدعومة؟",
+  "landing.iphone_ipad_and_mac_versions": "iPhone وiPad (iOS 17.6 أو أحدث) وMac (macOS 14 أو أحدث). اشتراك واحد يشملها جميعًا.",
   "landing.how_is_this_different_from": "ما الفرق بينه وبين Imgur أو iCloud أو Dropbox؟",
   "landing.imgur_is_a_public_media": "Imgur منصة وسائط عامة، وiCloud وDropbox حزم لمزامنة الملفات ومشاركتها. أما imghost فأضيق نطاقًا: ارفع من ورقة مشاركة النظام واحصل فورًا على رابط مباشر جاهز للتضمين.",
   "landing.install_imghost_from_the_app": "ثبّت imghost من App Store. ابدأ بتجربة Pro لمدة 7 أيام، ثم أبقِ على الفوترة الشهرية أو السنوية فقط إذا استحق مكانًا في ورقة المشاركة لديك."

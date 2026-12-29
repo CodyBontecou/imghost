@@ -6,6 +6,7 @@
   "landing.imghost_turns_a_photo_or": "imghost forvandler et foto eller skærmbillede på din iPhone til en ren hostet URL. Kopiér rå, Markdown-, HTML-, BBCode-, Obsidian- eller tilpassede linkformater.",
   "landing.download_on_app_store": "Hent i App Store",
   "landing.support": "Support",
+  "landing.at_a_glance": "Kort fortalt",
   "landing.share_sheet_uploads_direct_links": "Upload fra delingsarket. Direkte links. Masseeksport. Betaling via App Store.",
   "landing.formats": "Formater",
   "landing.raw_url_markdown_html_bbcode": "Rå URL, Markdown, HTML, BBCode, Obsidian eller tilpassede skabeloner.",
@@ -104,6 +105,7 @@
   "landing.is_there_a_web_uploader": "Kan man uploade via nettet?",
   "landing.not_as_the_main_flow": "Ikke som den primære metode. Weboversigten er til eksisterende konti, galleri/historik og kopiering af links. Upload er designet til iPhones delingsark og indbyggede klienter.",
   "landing.what_platforms_are_supported": "Hvilke platforme understøttes?",
+  "landing.iphone_ipad_and_mac_versions": "iPhone og iPad (iOS 17.6 eller nyere) og Mac (macOS 14 eller nyere). Ét abonnement dækker dem alle.",
   "landing.how_is_this_different_from": "Hvordan adskiller det sig fra Imgur, iCloud eller Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur er en offentlig medieplatform. iCloud og Dropbox er pakker til filsynkronisering og -deling. imghost er mere snæver: Upload fra det indbyggede delingsark, og få straks et direkte link, der er klar til indlejring.",
   "landing.install_imghost_from_the_app": "Installer imghost fra App Store. Start med 7 dages Pro-prøveperiode, og behold kun den månedlige eller årlige betaling, hvis appen gør sig fortjent til en plads i dit delingsark."
