@@ -6,6 +6,7 @@
   "landing.imghost_turns_a_photo_or": "imghost maakt van een foto of schermafbeelding op je iPhone een nette gehoste URL. Kopieer als directe URL, Markdown, HTML, BBCode, Obsidian of in een eigen linkindeling.",
   "landing.download_on_app_store": "Download in de App Store",
   "landing.support": "Support",
+  "landing.at_a_glance": "In één oogopslag",
   "landing.share_sheet_uploads_direct_links": "Uploaden via het deelmenu. Directe links. Bulkexport. Betalen via de App Store.",
   "landing.formats": "Indelingen",
   "landing.raw_url_markdown_html_bbcode": "Directe URL, Markdown, HTML, BBCode, Obsidian of eigen sjablonen.",
@@ -104,6 +105,7 @@
   "landing.is_there_a_web_uploader": "Kan ik ook via het web uploaden?",
   "landing.not_as_the_main_flow": "Niet als hoofdroute. Het webdashboard is voor bestaande accounts, galerij/geschiedenis en het kopiëren van links. Uploaden is ontworpen voor het iPhone-deelmenu en native apps.",
   "landing.what_platforms_are_supported": "Welke platforms worden ondersteund?",
+  "landing.iphone_ipad_and_mac_versions": "iPhone en iPad (iOS 17.6 of nieuwer) en Mac (macOS 14 of nieuwer). Eén abonnement geldt voor allemaal.",
   "landing.how_is_this_different_from": "Wat is het verschil met Imgur, iCloud of Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur is een openbaar mediaplatform. iCloud en Dropbox zijn pakketten voor het synchroniseren en delen van bestanden. imghost doet minder: uploaden via het systeemeigen deelmenu en meteen een directe link krijgen die je kunt insluiten.",
   "landing.install_imghost_from_the_app": "Installeer imghost uit de App Store. Begin met 7 dagen Pro proberen en houd daarna alleen een maand- of jaarabonnement aan als de app een plek in je deelmenu verdient."

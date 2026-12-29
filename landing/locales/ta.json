@@ -6,6 +6,7 @@
   "landing.imghost_turns_a_photo_or": "imghost உங்கள் iPhone-இல் உள்ள புகைப்படம் அல்லது ஸ்கிரீன்ஷாட்டை ஒரு சுத்தமான ஹோஸ்ட் செய்யப்பட்ட URL ஆக மாற்றுகிறது. Raw, Markdown, HTML, BBCode, Obsidian அல்லது தனிப்பயன் இணைப்பு வடிவங்களில் நகலெடுக்கலாம்.",
   "landing.download_on_app_store": "App Store-இல் பதிவிறக்குக",
   "landing.support": "ஆதரவு",
+  "landing.at_a_glance": "ஒரு பார்வையில்",
   "landing.share_sheet_uploads_direct_links": "பகிர்வுத் தாள் பதிவேற்றங்கள். நேரடி இணைப்புகள். மொத்த ஏற்றுமதி. App Store பில்லிங்.",
   "landing.formats": "வடிவங்கள்",
   "landing.raw_url_markdown_html_bbcode": "Raw URL, Markdown, HTML, BBCode, Obsidian அல்லது தனிப்பயன் வார்ப்புருக்கள்.",
@@ -104,6 +105,7 @@
   "landing.is_there_a_web_uploader": "வலை வழியாகப் பதிவேற்ற முடியுமா?",
   "landing.not_as_the_main_flow": "அது முதன்மை வழிமுறை அல்ல. வலை டாஷ்போர்டு ஏற்கெனவே உள்ள கணக்குகள், கேலரி/வரலாறு, இணைப்புகளை நகலெடுத்தல் ஆகியவற்றுக்கானது. பதிவேற்றம் iPhone பகிர்வுத் தாள் மற்றும் நேட்டிவ் ஆப்ஸ்களுக்காக வடிவமைக்கப்பட்டது.",
   "landing.what_platforms_are_supported": "எந்தத் தளங்கள் ஆதரிக்கப்படுகின்றன?",
+  "landing.iphone_ipad_and_mac_versions": "iPhone மற்றும் iPad (iOS 17.6 அல்லது அதற்குப் பிந்தையது), Mac (macOS 14 அல்லது அதற்குப் பிந்தையது). ஒரே சந்தா இவை அனைத்திற்கும் பொருந்தும்.",
   "landing.how_is_this_different_from": "இது Imgur, iCloud அல்லது Dropbox-இலிருந்து எப்படி வேறுபடுகிறது?",
   "landing.imgur_is_a_public_media": "Imgur ஒரு பொது மீடியா தளம். iCloud, Dropbox ஆகியவை கோப்பு ஒத்திசைவு/பகிர்வுத் தொகுப்புகள். imghost-இன் நோக்கம் குறுகியது: நேட்டிவ் பகிர்வுத் தாளிலிருந்து பதிவேற்றி, உட்பொதிக்கத் தயாரான நேரடி இணைப்பை உடனே பெறுங்கள்.",
   "landing.install_imghost_from_the_app": "App Store-இலிருந்து imghost-ஐ நிறுவுங்கள். 7 நாள் Pro சோதனையுடன் தொடங்குங்கள்; உங்கள் பகிர்வுத் தாளில் இடம்பிடிக்கத் தகுதியானது என்றால் மட்டும் மாதாந்திர அல்லது ஆண்டுச் சந்தாவைத் தொடருங்கள்."
