@@ -121,9 +121,10 @@ function generateDeleteToken(): string {
   return crypto.randomUUID();
 }
 
-function getExtension(filename: string): string {
+export function getExtension(filename: string): string {
   const parts = filename.split('.');
-  return parts.length > 1 ? parts.pop()!.toLowerCase() : 'png';
+  const ext = parts.length > 1 ? parts.pop()!.toLowerCase() : 'png';
+  return /^[a-z0-9]{1,10}$/.test(ext) ? ext : 'png';
 }
 
 function getClientIp(request: Request): string {
