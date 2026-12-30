@@ -11,14 +11,19 @@ routes = [
 binding = "IMAGES"
 bucket_name = "images"
 
+# Files blocked as suspected CSAM, kept for law enforcement. Must stay private: no custom domain, no r2.dev URL.
+[[r2_buckets]]
+binding = "EVIDENCE"
+bucket_name = "imghost-evidence"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "imghost"
 database_id = "904188b3-4cdf-43fc-bd19-c12c616e0d8e"
 
 [triggers]
-# Run expired image cleanup daily at 2 AM UTC
-crons = ["0 2 * * *"]
+# Daily at 2 AM UTC: expired image cleanup. Hourly: retry unsent CyberTipline reports (RETRY_CRON in src/ncmec.ts).
+crons = ["0 2 * * *", "30 * * * *"]
 
 [vars]
 APPLE_CLIENT_ID = "com.codybontecou.imghost"

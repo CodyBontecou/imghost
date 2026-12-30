@@ -115,7 +115,7 @@ describe('POST /upload', () => {
 
   it('still blocks a photo that was removed before coordinates were stripped', async () => {
     const original = await computeFileSha256(fixture('geotagged.jpg'));
-    vi.spyOn(ContentModerator.prototype, 'checkHashBlocklist').mockImplementation(async hash => hash === original);
+    vi.spyOn(ContentModerator.prototype, 'checkHashBlocklist').mockImplementation(async hash => (hash === original ? 'copyright' : null));
     const target = env();
     expect((await upload(target)).status).toBe(451);
     expect(target.IMAGES.put).not.toHaveBeenCalled();
