@@ -414,6 +414,7 @@
 // Feedback
 "settings.section.feedback" = "피드백";
 "settings.feedback.button.send" = "피드백 보내기";
+"settings.legal.report_abuse" = "악용 신고";
 "settings.feedback.mac.description" = "기기 진단 정보가 미리 입력된 상태로 기본 이메일 앱을 엽니다.";
 "settings.feedback.diagnostics.title" = "진단 정보";
 "settings.feedback.diagnostics.description" = "다음 정보가 자동으로 포함됩니다:";

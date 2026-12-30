@@ -414,6 +414,7 @@
 // Feedback
 "settings.section.feedback" = "Feedback";
 "settings.feedback.button.send" = "Feedback sturen";
+"settings.legal.report_abuse" = "Misbruik melden";
 "settings.feedback.mac.description" = "Opent je standaard e-mailapp met de diagnostische gegevens al ingevuld.";
 "settings.feedback.diagnostics.title" = "Diagnostische gegevens";
 "settings.feedback.diagnostics.description" = "De volgende gegevens worden automatisch meegestuurd:";

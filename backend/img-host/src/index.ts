@@ -6,6 +6,7 @@ import { Analytics } from './analytics';
 import { RateLimiter, getIpRateLimitConfig } from './rate-limiter';
 import { stripLocation } from './strip-location';
 import { ContentModerator, HiveModerationClient, computeFileSha256 } from './content-moderation';
+import { handleAbuseReport, handleModeration, sendAbuseAlerts } from './abuse';
 import { RETRY_CRON, recordCsamUpload, retryCsamReports, sendCsamReport } from './ncmec';
 import {
   parseTransformParams,
@@ -948,55 +949,6 @@ async function handleGetImages(request: Request, env: Env): Promise<Response> {
   });
 }
 
-async function handleAbuseReport(request: Request, env: Env): Promise<Response> {
-  const db = new Database(env.DB);
-  const moderator = new ContentModerator(env.DB);
-  const clientIp = getClientIp(request);
-
-  // Get optional user auth (abuse reports can be anonymous)
-  const authenticatedUser = await resolveAuthenticatedUser(request, env, db);
-  const reporterUserId = authenticatedUser?.id || null;
-
-  try {
-    const body = await request.json() as {
-      image_id: string;
-      reason: 'nsfw' | 'copyright' | 'malware' | 'spam' | 'other';
-      description?: string;
-    };
-
-    const { image_id, reason, description } = body;
-
-    if (!image_id || !reason) {
-      return json({ error: 'image_id and reason are required' }, 400);
-    }
-
-    // Get image to find the reported user
-    const image = await db.getImageById(image_id);
-    if (!image) {
-      return json({ error: 'Image not found' }, 404);
-    }
-
-    // Submit abuse report
-    const report = await moderator.submitAbuseReport(
-      image_id,
-      image.user_id,
-      reporterUserId,
-      clientIp,
-      reason,
-      description || null
-    );
-
-    return json({
-      report_id: report.id,
-      status: report.status,
-      message: 'Thank you for your report. We will review it shortly.',
-    }, 201);
-  } catch (error) {
-    console.error('Abuse report error:', error);
-    return json({ error: 'Invalid request body' }, 400);
-  }
-}
-
 async function handleDmcaTakedown(request: Request, env: Env): Promise<Response> {
   const db = new Database(env.DB);
   const moderator = new ContentModerator(env.DB);
@@ -1373,7 +1325,7 @@ async function runExpiredImageCleanup(env: Env): Promise<void> {
   console.log(`[cleanup] Deleted ${deleted} expired images (${failed} R2 failures)`);
 }
 
-const PUBLIC_PAGE_PATHS = new Set(['/', '/privacy', '/terms', '/blog', '/health']);
+const PUBLIC_PAGE_PATHS = new Set(['/', '/privacy', '/terms', '/report', '/blog', '/health']);
 
 /** Public pages and files: GETs with no side effects, so HEAD can mirror them. */
 function isPublicReadPath(path: string): boolean {
@@ -1443,6 +1395,11 @@ const worker = {
       // GET /terms or /terms.html - Serve terms of service
       if (method === 'GET' && (path === '/terms' || path === '/terms.html')) {
         return await handleStaticPage(env, 'terms.html');
+      }
+
+      // GET /report or /report.html - Serve the abuse report form
+      if (method === 'GET' && (path === '/report' || path === '/report.html')) {
+        return await handleStaticPage(env, 'report.html');
       }
 
       // GET /blog/... - Serve blog index, posts, and post-local assets
@@ -1591,7 +1548,13 @@ const worker = {
 
       // POST /api/abuse-report - Submit abuse report
       if (method === 'POST' && path === '/api/abuse-report') {
-        return withCors(await handleAbuseReport(request, env));
+        const reporter = await resolveAuthenticatedUser(request, env, new Database(env.DB));
+        return withCors(await handleAbuseReport(request, env, ctx, reporter?.id ?? null, getClientIp(request)));
+      }
+
+      // GET/POST /moderate/<report id> - The owner's page behind the link in an abuse report email
+      if ((method === 'GET' || method === 'POST') && path.startsWith('/moderate/')) {
+        return await handleModeration(request, env, ctx, path.slice('/moderate/'.length));
       }
 
       // POST /api/dmca-takedown - Submit DMCA takedown request
@@ -1646,9 +1609,14 @@ const worker = {
     }
   },
 
-  // Schedules are in wrangler.toml: hourly report retries, daily cleanup
+  // Schedules are in wrangler.toml: hourly unsent reports and abuse emails, daily cleanup
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
-    ctx.waitUntil(event.cron === RETRY_CRON ? retryCsamReports(env) : runExpiredImageCleanup(env));
+    if (event.cron === RETRY_CRON) {
+      ctx.waitUntil(retryCsamReports(env));
+      ctx.waitUntil(sendAbuseAlerts(env));
+    } else {
+      ctx.waitUntil(runExpiredImageCleanup(env));
+    }
   },
 };
 

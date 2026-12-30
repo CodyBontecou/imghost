@@ -156,6 +156,7 @@
 "settings.section.legal" = "Legal";
 "settings.legal.terms" = "Terms of Use (EULA)";
 "settings.legal.privacy" = "Privacy Policy";
+"settings.legal.report_abuse" = "Report abuse";
 "settings.button.sign_out" = "Sign Out";
 
 // MARK: - Settings — Alerts

@@ -48,7 +48,7 @@ function setup(overrides: Record<string, unknown> = {}) {
   const { d1, sqlite } = createSqliteD1();
   // schema.sql has the rate limit and suspension tables that a from-scratch migration run lacks
   sqlite.exec(readFileSync(new URL('../schema.sql', import.meta.url), 'utf8'));
-  applyMigrations(sqlite, name => /^00(12|19)_/.test(name));
+  applyMigrations(sqlite, name => /^00(12|19|20)_/.test(name));
   for (const id of ['u1', 'u2']) {
     sqlite.prepare('INSERT INTO users (id, email, password_hash, created_at, api_token) VALUES (?, ?, ?, ?, ?)')
       .run(id, `${id}@example.com`, 'x', 1, id);

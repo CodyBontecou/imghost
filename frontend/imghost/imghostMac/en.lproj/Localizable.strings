@@ -295,6 +295,7 @@
 // Feedback
 "settings.section.feedback" = "Feedback";
 "settings.feedback.button.send" = "Send Feedback";
+"settings.legal.report_abuse" = "Report abuse";
 "settings.feedback.mac.description" = "Opens your default email client with device diagnostics pre-filled.";
 "settings.feedback.diagnostics.title" = "Diagnostics";
 "settings.feedback.diagnostics.description" = "The following info will be included automatically:";

@@ -155,6 +155,7 @@
 "settings.section.legal" = "法律信息";
 "settings.legal.terms" = "使用条款 (EULA)";
 "settings.legal.privacy" = "隐私政策";
+"settings.legal.report_abuse" = "举报滥用";
 "settings.button.sign_out" = "退出登录";
 "settings.alert.ok" = "好";
 "settings.alert.clear_history.title" = "清除历史";

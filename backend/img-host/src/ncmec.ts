@@ -38,6 +38,10 @@ export interface CsamUpload {
   uploaderIp: string;
   uploadedAt: number;
   detectedBy: string;
+  /** Where the file was public. Leave out when it was blocked during the upload. */
+  fileUrl?: string;
+  /** A person at imghost looked at the file. */
+  viewed?: boolean;
 }
 
 interface CsamReportRow {
@@ -50,6 +54,8 @@ interface CsamReportRow {
   uploader_ip: string | null;
   uploaded_at: number;
   detected_by: string;
+  file_url: string | null;
+  viewed: number;
   evidence_key: string | null;
   status: 'pending' | 'finishing' | 'reported';
   ncmec_report_id: string | null;
@@ -159,8 +165,10 @@ export function buildReportXml(row: CsamReportRow, reporterEmail: string, fileIn
     '</incidentSummary>',
     `<reporter><reportingPerson>${el('email', reporterEmail)}</reportingPerson></reporter>`,
     `<personOrUserReported>${person}${el('espIdentifier', row.user_id)}${el('espService', 'imghost')}${ipEvent(row)}</personOrUserReported>`,
-    el('additionalInfo', `Upload blocked before it was stored or published. Detected by ${row.detected_by}; `
-      + `not viewed by a person. SHA-256 of the uploaded file: ${row.file_hash}.`
+    el('additionalInfo', (row.file_url
+      ? `The file was public at ${row.file_url} and has been taken offline. `
+      : 'Upload blocked before it was stored or published. ')
+      + `Detected by ${row.detected_by}; ${row.viewed ? 'viewed' : 'not viewed'} by a person at imghost. SHA-256 of the uploaded file: ${row.file_hash}.`
       + (fileIncluded ? '' : ' The file itself could not be kept and is not attached.')),
   );
 }
@@ -171,9 +179,9 @@ export function buildFileDetailsXml(row: CsamReportRow, reportId: string, fileId
     el('fileId', fileId),
     el('originalFileName', truncate(row.file_name, 2056)),
     el('uploadedToEspTimestamp', new Date(row.uploaded_at).toISOString()),
-    el('fileViewedByEsp', 'false'),
+    el('fileViewedByEsp', String(row.viewed === 1)),
     el('exifViewedByEsp', 'false'),
-    el('publiclyAvailable', 'false'),
+    el('publiclyAvailable', String(row.file_url !== null)),
     el('fileRelevance', 'Reported'),
     `<originalFileHash hashType="SHA256">${escapeXml(row.file_hash)}</originalFileHash>`,
     ipEvent(row),
@@ -188,11 +196,12 @@ export async function recordCsamUpload(env: NcmecEnv, upload: CsamUpload, file: 
   const id = crypto.randomUUID();
   const inserted = await env.DB.prepare(
     `INSERT OR IGNORE INTO csam_reports
-       (id, user_id, account_email, file_hash, file_name, content_type, uploader_ip, uploaded_at, detected_by)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       (id, user_id, account_email, file_hash, file_name, content_type, uploader_ip, uploaded_at, detected_by, file_url, viewed)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   ).bind(
     id, upload.userId, upload.accountEmail, upload.fileHash, upload.fileName, upload.contentType,
     upload.uploaderIp === 'unknown' ? null : upload.uploaderIp, upload.uploadedAt, upload.detectedBy,
+    upload.fileUrl ?? null, upload.viewed ? 1 : 0,
   ).run();
   if (inserted.meta.changes === 0) return null;
 

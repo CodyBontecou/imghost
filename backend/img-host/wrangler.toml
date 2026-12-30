@@ -22,7 +22,7 @@ database_name = "imghost"
 database_id = "904188b3-4cdf-43fc-bd19-c12c616e0d8e"
 
 [triggers]
-# Daily at 2 AM UTC: expired image cleanup. Hourly: retry unsent CyberTipline reports (RETRY_CRON in src/ncmec.ts).
+# Daily at 2 AM UTC: expired image cleanup. Hourly: unsent CyberTipline reports and abuse report emails (RETRY_CRON in src/ncmec.ts).
 crons = ["0 2 * * *", "30 * * * *"]
 
 [vars]

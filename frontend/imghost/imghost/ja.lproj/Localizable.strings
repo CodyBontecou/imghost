@@ -147,6 +147,7 @@
 "settings.section.legal" = "法的情報";
 "settings.legal.terms" = "利用規約 (EULA)";
 "settings.legal.privacy" = "プライバシーポリシー";
+"settings.legal.report_abuse" = "不正利用を報告";
 "settings.button.sign_out" = "サインアウト";
 "settings.alert.ok" = "OK";
 "settings.alert.clear_history.title" = "履歴をクリア";

@@ -147,6 +147,7 @@
 "settings.section.legal" = "법적 정보";
 "settings.legal.terms" = "이용약관 (EULA)";
 "settings.legal.privacy" = "개인정보 처리방침";
+"settings.legal.report_abuse" = "악용 신고";
 "settings.button.sign_out" = "로그아웃";
 "settings.alert.ok" = "OK";
 "settings.alert.clear_history.title" = "기록 지우기";
