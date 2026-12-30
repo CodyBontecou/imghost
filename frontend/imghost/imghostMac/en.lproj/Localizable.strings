@@ -141,6 +141,7 @@
 "settings.section.subscription" = "Subscription";
 "settings.subscription.days_remaining" = "%d days remaining";
 "settings.subscription.button.manage" = "MANAGE SUBSCRIPTION";
+"free_plan.remaining" = "%d of %d free uploads left";
 "settings.subscription.button.upgrade" = "UPGRADE TO PRO";
 "settings.badge.free" = "FREE";
 "settings.badge.trial" = "TRIAL";

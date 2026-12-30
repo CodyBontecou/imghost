@@ -31,7 +31,10 @@ import {
   handleVerifyPurchase,
   handleSubscriptionStatus,
   handleRestorePurchases,
-  checkSubscriptionAccess
+  checkSubscriptionAccess,
+  getFreeAllowance,
+  FREE_DAILY_UPLOADS,
+  FREE_MAX_FILE_SIZE
 } from './subscription-handlers';
 import type { ExportJobResponse } from './types';
 import { appAnalyticsCorsHeaders, handleAppAnalyticsIngest } from './app-analytics';
@@ -91,6 +94,8 @@ export interface Env {
   EMAIL_FROM?: string;
   BASE_URL?: string;
   APPLE_BUNDLE_ID?: string;
+  /** Files an account without a plan may keep. 0 or unset turns the free plan off. */
+  FREE_UPLOAD_LIMIT?: string;
   AWS_ACCESS_KEY_ID?: string;
   AWS_SECRET_ACCESS_KEY?: string;
   AWS_REGION?: string;
@@ -188,16 +193,21 @@ async function handleUpload(request: Request, env: Env, ctx: ExecutionContext): 
   }
 
   const subscriptionCheck = await checkSubscriptionAccess(user.id, db);
-  if (!subscriptionCheck.hasAccess) {
-    return json({
-      error: 'Subscription required',
-      code: 'subscription_required',
-      subscription_required: true,
-      upgrade_required: true,
-      reason: subscriptionCheck.reason,
-      current_tier: subscriptionCheck.tier,
-      current_status: subscriptionCheck.status,
-    }, 403);
+  const isFreeUpload = !subscriptionCheck.hasAccess;
+  if (isFreeUpload) {
+    const free = getFreeAllowance(env, (await db.getStorageUsage(user.id)).image_count);
+    if (free.remaining === 0) {
+      return json({
+        error: free.limit > 0 ? 'Free plan is full' : 'Subscription required',
+        code: free.limit > 0 ? 'free_limit_reached' : 'subscription_required',
+        subscription_required: true,
+        upgrade_required: true,
+        free_upload_limit: free.limit,
+        reason: subscriptionCheck.reason,
+        current_tier: subscriptionCheck.tier,
+        current_status: subscriptionCheck.status,
+      }, 403);
+    }
   }
 
   // Check if user is suspended
@@ -352,8 +362,32 @@ async function handleUpload(request: Request, env: Env, ctx: ExecutionContext): 
     return json({ error: 'File exceeds 500MB limit', code: 'file_too_large' }, 400);
   }
 
-  // Check storage limit
-  const hasSpace = await db.checkStorageLimit(user.id, file.size);
+  // The free plan is limited by number of files, file size and uploads per day
+  if (isFreeUpload) {
+    if (file.size > FREE_MAX_FILE_SIZE) {
+      return json({
+        error: 'Free plan files must be under 50MB',
+        code: 'free_file_too_large',
+        upgrade_required: true,
+        limit_bytes: FREE_MAX_FILE_SIZE,
+      }, 413);
+    }
+    const daily = await rateLimiter.checkUserRateLimit(
+      user.id, 'free_upload', { windowMs: 24 * 60 * 60 * 1000, maxRequests: FREE_DAILY_UPLOADS }
+    );
+    if (!daily.allowed) {
+      return json({
+        error: 'Daily upload limit reached for the free plan',
+        code: 'free_daily_limit',
+        upgrade_required: true,
+        limit: FREE_DAILY_UPLOADS,
+        resets_at: new Date(daily.reset).toISOString(),
+      }, 429);
+    }
+  }
+
+  // Check storage limit (paid plans)
+  const hasSpace = isFreeUpload || await db.checkStorageLimit(user.id, file.size);
   if (!hasSpace) {
     const usage = await db.getStorageUsage(user.id);
     return json({
@@ -891,7 +925,8 @@ async function handleGetUser(request: Request, env: Env): Promise<Response> {
     has_subscription_access: subscriptionAccess.hasAccess,
     email_verified: currentUser.email_verified === 1,
     is_anonymous: currentUser.is_anonymous === 1,
-    storage_limit_bytes: currentUser.storage_limit_bytes,
+    storage_limit_bytes: (!subscriptionAccess.hasAccess && getFreeAllowance(env, usage.image_count).storageBytes)
+      || currentUser.storage_limit_bytes,
     storage_used_bytes: usage.total_bytes_used,
     image_count: usage.image_count,
     trial_ends_at: subscription?.trial_ends_at ? new Date(subscription.trial_ends_at).toISOString() : undefined,

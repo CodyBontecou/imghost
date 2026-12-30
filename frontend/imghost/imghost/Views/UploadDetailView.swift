@@ -219,6 +219,7 @@ struct UploadDetailView: View {
                 try await UploadService.shared.delete(record: record)
                 try HistoryService.shared.delete(id: record.id)
                 await MainActor.run {
+                    SubscriptionState.shared.noteDeleted()
                     onDelete()
                     dismiss()
                 }

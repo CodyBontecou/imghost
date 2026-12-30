@@ -389,6 +389,7 @@ struct MenuBarPopoverView: View {
             uploadProgress = 0
             uploadFileName = nil
             lastCopiedId = record.id
+            SubscriptionState.shared.noteUploaded()
             showStatus(String(localized: "menubar.status.uploaded_link_copied"))
             loadRecentUploads()
 
@@ -435,6 +436,7 @@ struct MenuBarPopoverView: View {
             uploadProgress = 0
             uploadFileName = nil
             lastCopiedId = record.id
+            SubscriptionState.shared.noteUploaded()
             showStatus(String(localized: "menubar.status.uploaded_link_copied"))
             loadRecentUploads()
 

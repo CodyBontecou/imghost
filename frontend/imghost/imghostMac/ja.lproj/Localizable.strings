@@ -118,6 +118,7 @@
 "settings.section.storage" = "ストレージ";
 "settings.storage.separator" = "/";
 "settings.storage.percent_format" = "%.2f%%";
+"free_plan.remaining" = "無料アップロード 残り%d件(全%d件)";
 "settings.subscription.button.upgrade" = "Proにアップグレード";
 "settings.subscription.button.subscribe" = "Proに登録";
 "settings.section.upload" = "アップロード";

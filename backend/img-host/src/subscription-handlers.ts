@@ -8,6 +8,24 @@ interface Env {
   JWT_SECRET: string;
   APPLE_BUNDLE_ID?: string;
   APPLE_ALLOW_SANDBOX?: string;
+  FREE_UPLOAD_LIMIT?: string;
+}
+
+/** Largest file the free plan accepts. */
+export const FREE_MAX_FILE_SIZE = 50 * 1024 * 1024;
+/** Uploads per day on the free plan. Deleting frees a slot, so this caps endless replacing. */
+export const FREE_DAILY_UPLOADS = 20;
+
+/** How many files an account without a plan may keep. 0 (or unset) turns the free plan off. */
+export function getFreeUploadLimit(env: { FREE_UPLOAD_LIMIT?: string }): number {
+  const limit = Number(env.FREE_UPLOAD_LIMIT ?? 0);
+  return Number.isInteger(limit) && limit > 0 ? limit : 0;
+}
+
+/** Free plan allowance for an account with `storedCount` files. */
+export function getFreeAllowance(env: { FREE_UPLOAD_LIMIT?: string }, storedCount: number) {
+  const limit = getFreeUploadLimit(env);
+  return { limit, remaining: Math.max(0, limit - storedCount), storageBytes: limit * FREE_MAX_FILE_SIZE };
 }
 
 function json(data: unknown, status = 200): Response {
@@ -160,6 +178,7 @@ export async function handleSubscriptionStatus(request: Request, env: Env): Prom
   try {
     const subscription = await db.getSubscriptionByUserId(user.id);
     const usage = await db.getStorageUsage(user.id);
+    const free = getFreeAllowance(env, usage.image_count);
 
     if (!subscription) {
       return json({
@@ -167,9 +186,11 @@ export async function handleSubscriptionStatus(request: Request, env: Env): Prom
         tier: 'trial',
         has_access: false,
         will_renew: false,
+        free_upload_limit: free.limit,
+        free_uploads_remaining: free.remaining,
         user: {
           subscription_tier: user.subscription_tier,
-          storage_limit_bytes: user.storage_limit_bytes,
+          storage_limit_bytes: free.storageBytes || user.storage_limit_bytes,
           storage_used_bytes: usage.total_bytes_used,
           image_count: usage.image_count,
         },
@@ -202,9 +223,11 @@ export async function handleSubscriptionStatus(request: Request, env: Env): Prom
         : undefined,
       trial_days_remaining: trialDaysRemaining,
       will_renew: hasAccess && !subscription.cancel_at_period_end,
+      free_upload_limit: free.limit,
+      free_uploads_remaining: free.remaining,
       user: {
         subscription_tier: user.subscription_tier,
-        storage_limit_bytes: user.storage_limit_bytes,
+        storage_limit_bytes: (!hasAccess && free.storageBytes) || user.storage_limit_bytes,
         storage_used_bytes: usage.total_bytes_used,
         image_count: usage.image_count,
       },

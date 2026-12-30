@@ -118,6 +118,7 @@
 "settings.section.storage" = "저장소";
 "settings.storage.separator" = "/";
 "settings.storage.percent_format" = "%.2f%%";
+"free_plan.remaining" = "무료 업로드 %d개 남음(총 %d개)";
 "settings.subscription.button.upgrade" = "Pro로 업그레이드";
 "settings.subscription.button.subscribe" = "Pro 구독하기";
 "settings.section.upload" = "업로드";

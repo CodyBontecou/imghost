@@ -126,6 +126,7 @@
 "settings.section.storage" = "Storage";
 "settings.storage.separator" = "/";
 "settings.storage.percent_format" = "%.2f%%";
+"free_plan.remaining" = "%d of %d free uploads left";
 "settings.subscription.button.upgrade" = "Upgrade to Pro";
 "settings.subscription.button.subscribe" = "Subscribe to Pro";
 "settings.section.upload" = "Upload";
@@ -294,7 +295,6 @@
 "subscription.expires_on" = "Expires on %@";
 "subscription.access_until" = "Access until %@";
 "subscription.expired_message" = "Your subscription has expired";
-"subscription.free.limits" = "1 GB storage · permanent links";
 "subscription.free.upgrade_hint" = "Upgrade for more storage — from 10 GB up to 1 TB.";
 
 // MARK: - Free Tier Upload Banners
