@@ -1,0 +1,5 @@
+• Probeer het gratis: bewaar tot 10 uploads zonder abonnement.
+• Plak een afbeelding van het klembord om die te uploaden.
+• Nieuwe Opdrachten-actie: Uploaden naar imghost.
+• Foto's en video's worden zonder gps-locatie bewaard.
+• API-sleutel in Instellingen, voor scripts en plug-ins.

@@ -15,9 +15,9 @@ imghost is a fast image hosting and file sharing app for iOS, iPadOS, and macOS.
 
 ### iPhone
 
-| Host your images | Share from anywhere | Get direct links |
+| Photo in, link out | Copied for you | Find it again |
 |---|---|---|
-| ![imghost iPhone App Store screenshot: Host your images](screenshots/app-store/iphone-host-your-images.png) | ![imghost iPhone App Store screenshot: Share Extension](screenshots/app-store/iphone-share-extension.png) | ![imghost iPhone App Store screenshot: Direct Links](screenshots/app-store/iphone-direct-links.png) |
+| ![An uploaded photo with its link](frontend/imghost/fastlane/screenshots/en-US/01_iphone_67_photo_in_link_out.png) | ![Upload finished, link copied](frontend/imghost/fastlane/screenshots/en-US/02_iphone_67_copied_for_you.png) | ![All uploads in the media tab](frontend/imghost/fastlane/screenshots/en-US/05_iphone_67_all_in_one_place.png) |
 
 ## Features
 
@@ -121,7 +121,7 @@ frontend/imghost/
 landing/
   index.html                    # Static marketing page served by the Worker/R2
 
-screenshots/app-store/          # README and App Store screenshots
+screenshots/                    # Real app captures and render.py, which builds the App Store images
 ```
 
 ## Build Targets

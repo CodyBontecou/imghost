@@ -1,0 +1,5 @@
+• Kostenlos testen: bis zu 10 Uploads ohne Abo behalten.
+• Bild aus der Zwischenablage einfügen und hochladen.
+• Neue Kurzbefehl-Aktion: Auf imghost hochladen.
+• Fotos und Videos werden ohne GPS-Standort gespeichert.
+• API-Schlüssel in den Einstellungen, für Skripte und Plugins.
