@@ -96,6 +96,7 @@ afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 it('sends no upload to Hive without a CSAM Detection key', async () => {
   network({ csam: 0.98 });
   const t = setup({ HIVE_CSAM_API_KEY: undefined, HIVE_API_KEY: 'visual moderation' });
+  t.sqlite.exec('ALTER TABLE images ADD COLUMN expires_at INTEGER'); // schema.sql is older than this column
   expect((await t.upload()).status).toBe(200);
   expect(fetch).not.toHaveBeenCalled();
 });
