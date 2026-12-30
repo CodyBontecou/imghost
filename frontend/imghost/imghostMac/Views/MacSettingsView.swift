@@ -165,6 +165,12 @@ struct MacSettingsView: View {
                         .font(.system(size: 16, weight: .bold))
                         .foregroundStyle(Color.white)
 
+                    if let summary = subscriptionState.freePlanSummary {
+                        Text(verbatim: summary)
+                            .font(.system(size: 12))
+                            .foregroundStyle(Color.brutalTextSecondary)
+                    }
+
                     if let days = subscriptionState.trialDaysRemaining,
                        subscriptionState.status == .trialing {
                         Text(verbatim: String(format: String(localized: "settings.subscription.days_remaining"), days))

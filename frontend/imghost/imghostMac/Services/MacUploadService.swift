@@ -87,6 +87,10 @@ final class MacUploadService: NSObject {
             throw Self.parse403Error(data: data)
         }
 
+        // Free plan limits: file size and uploads per day
+        if httpResponse.statusCode == 413 { throw ImghostError.freeTierFileSizeExceeded }
+        if httpResponse.statusCode == 429 { throw ImghostError.freeTierDailyLimitReached }
+
         guard httpResponse.statusCode == 200 else {
             let message = String(data: data, encoding: .utf8)
             throw ImghostError.uploadFailed(statusCode: httpResponse.statusCode, message: message)
@@ -144,6 +148,10 @@ final class MacUploadService: NSObject {
         if httpResponse.statusCode == 403 {
             throw Self.parse403Error(data: data)
         }
+
+        // Free plan limits: file size and uploads per day
+        if httpResponse.statusCode == 413 { throw ImghostError.freeTierFileSizeExceeded }
+        if httpResponse.statusCode == 429 { throw ImghostError.freeTierDailyLimitReached }
 
         guard httpResponse.statusCode == 200 else {
             let message = String(data: data, encoding: .utf8)

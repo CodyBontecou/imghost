@@ -467,6 +467,7 @@ struct MacMediaView: View {
                 try historyService.delete(id: record.id)
                 await MainActor.run {
                     records.removeAll { $0.id == record.id }
+                    subscriptionState.noteDeleted()
                     if selectedRecord?.id == record.id {
                         selectedRecord = nil
                     }
@@ -599,6 +600,7 @@ struct MacMediaView: View {
                 // Copy links & show banner
                 let successful = results.filter { $0.record != nil }
                 let failed = results.filter { $0.error != nil }
+                subscriptionState.noteUploaded(successful.count)
 
                 if !successful.isEmpty {
                     // Copy all links to clipboard
@@ -698,6 +700,7 @@ struct MacMediaView: View {
 
                 let successful = results.filter { $0.record != nil }
                 let failed = results.filter { $0.error != nil }
+                subscriptionState.noteUploaded(successful.count)
 
                 if !successful.isEmpty {
                     let links = successful.compactMap { result -> String? in

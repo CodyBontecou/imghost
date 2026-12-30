@@ -118,6 +118,7 @@
 "settings.section.storage" = "Opslag";
 "settings.storage.separator" = "/";
 "settings.storage.percent_format" = "%.2f%%";
+"free_plan.remaining" = "Nog %d van %d gratis uploads over";
 "settings.subscription.button.upgrade" = "Upgraden naar Pro";
 "settings.subscription.button.subscribe" = "Abonneren op Pro";
 "settings.section.upload" = "Upload";

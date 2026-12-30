@@ -52,8 +52,21 @@ final class SubscriptionState: ObservableObject {
     /// Access must be granted by the backend for a current subscription or trial.
     @Published private var hasSubscriptionAccess = false
 
+    @Published private var storedUploadCount = 0
+
+    /// Files an account without a plan may keep, set by the backend. 0 means there is no free plan.
+    @Published private(set) var freeUploadLimit = 0
+
+    var freeUploadsRemaining: Int { max(0, freeUploadLimit - storedUploadCount) }
+
+    /// "7 of 10 free uploads left", or nil when it doesn't apply.
+    var freePlanSummary: String? {
+        guard isFree, freeUploadLimit > 0 else { return nil }
+        return String(format: String(localized: "free_plan.remaining"), freeUploadsRemaining, freeUploadLimit)
+    }
+
     /// Images already on the server stay the user's, with or without a plan.
-    @Published private(set) var hasStoredUploads = false
+    var hasStoredUploads: Bool { storedUploadCount > 0 }
 
     var hasAccess: Bool {
         switch status {
@@ -67,7 +80,7 @@ final class SubscriptionState: ObservableObject {
     var isFree: Bool { !hasAccess }
 
     var shouldShowPaywall: Bool {
-        !hasAccess && status != .loading && status != .error
+        !hasAccess && freeUploadsRemaining == 0 && status != .loading && status != .error
     }
 
     /// Only people with nothing stored are held at the paywall. Everyone else keeps their library,
@@ -75,6 +88,22 @@ final class SubscriptionState: ObservableObject {
     var shouldBlockApp: Bool { shouldShowPaywall && !hasStoredUploads }
 
     var shouldNudgeUpgrade: Bool { false }
+
+    /// Keep the free allowance current between status checks.
+    func noteUploaded(_ count: Int = 1) {
+        storedUploadCount += count
+    }
+
+    func noteDeleted() {
+        // Without a free plan, deleting the last image would swap the library for the paywall mid-use.
+        guard freeUploadLimit > 0 else { return }
+        storedUploadCount = max(0, storedUploadCount - 1)
+    }
+
+    /// The backend refused an upload because the free plan is full, e.g. after uploads on another device.
+    func noteFreePlanFull() {
+        storedUploadCount = max(storedUploadCount, freeUploadLimit)
+    }
 
     /// Check subscription status from backend (with retry for transient errors)
     func checkStatus() async {
@@ -117,8 +146,9 @@ final class SubscriptionState: ObservableObject {
         tier = response.tier
         hasSubscriptionAccess = response.hasAccess && response.tier != "free"
         if let user = response.user {
-            hasStoredUploads = user.imageCount > 0
+            storedUploadCount = user.imageCount
         }
+        freeUploadLimit = response.freeUploadLimit ?? 0
 
         switch response.status {
         case "active":
@@ -166,7 +196,8 @@ final class SubscriptionState: ObservableObject {
     func reset() {
         status = .loading
         hasSubscriptionAccess = false
-        hasStoredUploads = false
+        storedUploadCount = 0
+        freeUploadLimit = 0
         tier = "free"
         trialDaysRemaining = nil
         currentPeriodEnd = nil
@@ -203,6 +234,7 @@ struct SubscriptionStatusResponse: Codable {
     let trialEndsAt: String?
     let trialDaysRemaining: Int?
     let willRenew: Bool
+    let freeUploadLimit: Int?
     let user: SubscriptionUserInfo?
 
     enum CodingKeys: String, CodingKey {
@@ -214,6 +246,7 @@ struct SubscriptionStatusResponse: Codable {
         case trialEndsAt = "trial_ends_at"
         case trialDaysRemaining = "trial_days_remaining"
         case willRenew = "will_renew"
+        case freeUploadLimit = "free_upload_limit"
         case user
     }
 
@@ -227,6 +260,7 @@ struct SubscriptionStatusResponse: Codable {
         trialEndsAt = try container.decodeIfPresent(String.self, forKey: .trialEndsAt)
         trialDaysRemaining = try container.decodeIfPresent(Int.self, forKey: .trialDaysRemaining)
         willRenew = try container.decodeIfPresent(Bool.self, forKey: .willRenew) ?? false
+        freeUploadLimit = try container.decodeIfPresent(Int.self, forKey: .freeUploadLimit)
         user = try container.decodeIfPresent(SubscriptionUserInfo.self, forKey: .user)
     }
 }

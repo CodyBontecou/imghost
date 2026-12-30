@@ -1,0 +1,5 @@
+• Experimente grátis: guarde até 10 arquivos sem assinatura.
+• Cole uma imagem da área de transferência para enviá-la.
+• Nova ação do app Atalhos: Enviar para o imghost.
+• Fotos e vídeos são guardados sem a localização GPS.
+• Chave de API nos ajustes, para scripts e plugins.

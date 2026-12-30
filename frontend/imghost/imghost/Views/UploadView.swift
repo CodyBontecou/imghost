@@ -17,6 +17,8 @@ struct UploadView: View {
     @State private var errorMessage: String?
     @State private var uploadedRecord: UploadRecord?
     @State private var showCopiedFeedback = false
+    @State private var showPaywall = false
+    @State private var freePlanIsFull = false
 
     // Confirm before upload
     @State private var showUploadConfirm = false
@@ -105,6 +107,26 @@ struct UploadView: View {
                 }
             } message: {
                 Text(verbatim: String(format: String(localized: "upload.confirm.resolution"), UploadQualityService.shared.currentQuality.displayName))
+            }
+            .sheet(isPresented: $showPaywall) {
+                NavigationStack {
+                    PaywallView(allowDismiss: true)
+                        .environmentObject(subscriptionState)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarLeading) {
+                                Button { showPaywall = false } label: {
+                                    Image(systemName: "xmark").foregroundColor(.white)
+                                }
+                            }
+                        }
+                }
+                .preferredColorScheme(.dark)
+            }
+            .onChange(of: subscriptionState.hasAccess) { _, hasAccess in
+                if hasAccess { showPaywall = false }
+            }
+            .onDisappear {
+                if uploadState == .success { reset() }
             }
         }
     }
@@ -200,6 +222,22 @@ struct UploadView: View {
                 allowsMultipleSelection: false
             ) { result in
                 handleFileImport(result)
+            }
+
+            if let summary = subscriptionState.freePlanSummary {
+                Button {
+                    showPaywall = true
+                } label: {
+                    VStack(spacing: 4) {
+                        Text(summary)
+                            .brutalTypography(.bodySmall, color: .brutalTextSecondary)
+                        Text("settings.subscription.button.upgrade")
+                            .brutalTypography(.bodySmall)
+                            .underline()
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("free-plan-summary")
             }
 
             Spacer()
@@ -582,6 +620,7 @@ struct UploadView: View {
         } catch {
             AppAnalytics.shared.trackUploadFailed(source: source, error: error, filename: filename, byteCount: byteCount)
             await MainActor.run {
+                if case ImghostError.subscriptionRequired = error { freePlanIsFull = true }
                 errorMessage = error.localizedDescription
                 uploadState = .error
             }
@@ -677,6 +716,11 @@ struct UploadView: View {
     }
 
     private func reset() {
+        // Counted here, not when the upload finishes: using up the last free upload replaces this
+        // screen with the paywall, and the new link has to be seen first.
+        if uploadedRecord != nil { subscriptionState.noteUploaded() }
+        if freePlanIsFull { subscriptionState.noteFreePlanFull() }
+        freePlanIsFull = false
         selectedItem = nil
         selectedFileURL = nil
         uploadState = .idle

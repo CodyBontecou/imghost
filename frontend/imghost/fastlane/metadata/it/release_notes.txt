@@ -1,0 +1,5 @@
+• Provalo gratis: conserva fino a 10 file senza abbonamento.
+• Incolla un'immagine dagli appunti per caricarla.
+• Nuova azione di Comandi Rapidi: Carica su imghost.
+• Foto e video vengono salvati senza la posizione GPS.
+• Chiave API nelle impostazioni, per script e plugin.

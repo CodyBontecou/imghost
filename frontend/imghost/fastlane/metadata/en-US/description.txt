@@ -1,40 +1,29 @@
-Upload, host, and share your images instantly. imghost is fast image hosting, photo sharing, and cloud storage in one simple app. Get direct links to your photos in seconds — full quality by default, no ads, no friction.
+Turn a photo, screenshot or video into a link you can paste anywhere.
 
-SHARE FROM ANYWHERE
-Use the Share Extension to upload images from any app. Select photos, tap Share, choose imghost, and get a link copied to your clipboard instantly. It works from Photos, Safari, Messages, or any app with sharing support.
+START FREE
+Keep up to 10 uploads for free, up to 50 MB each. No subscription, no ads.
 
-DRAG & DROP
-On Mac, simply drag and drop files into imghost to upload them instantly. No extra steps, no waiting.
+SHARE FROM ANY APP
+In Photos, Safari or any app with a share button, tap Share and choose imghost. The link is copied for you.
 
-DIRECT LINKS
-Every upload gets a direct URL you can paste anywhere — forums, messages, emails, social media, or documentation. No landing pages or interstitial ads. Just your image.
+YOUR WAY IN
+• Pick from your library or Files, or paste from the clipboard
+• Shortcuts action to upload from your own automations
+• Drag and drop, menu bar and share menu on Mac
 
-FAST & SECURE
-• Cloud-hosted on a global CDN for fast delivery
-• Unlisted links — there is no public gallery or feed, and anyone you give a link to can open it
-• Encrypted in transit and at rest
-• No third-party tracking SDKs, no ads, no data selling
-
-FLEXIBLE UPLOADS
-• Upload photos, screenshots, and images up to 500MB
-• Supports JPEG, PNG, GIF, WebP, HEIC, and video formats
-• Original quality by default, or choose a smaller size to save storage space
-• Multi-select support for batch uploads
-
-STAY ORGANIZED
-• Full upload history with thumbnails
-• Copy links anytime from your media library
-• Customizable link formats (direct URL, Markdown, Obsidian, HTML, BBCode, or your own template)
-• Export all your images as a ZIP archive
-
-PRO SUBSCRIPTION
-Hosting requires an active subscription or trial. Eligible subscribers can start with a 7-day free trial, then choose:
-• Pro Monthly — $2.99/month
-• Pro Annual — $24.99/year (save 30%)
-
-Both plans include 10GB storage, 500MB file size limit, and all features.
+LINKS THAT FIT
+Copy a direct URL, Markdown, HTML, BBCode, or your own template. Links open the file itself, with no landing page.
 
 PRIVACY
-imghost respects your privacy. We don't sell your data or show ads. We collect limited, privacy-safe product analytics to improve onboarding, uploads, subscriptions, and reliability. Your images are not listed anywhere. Anyone who has a link can open that image, so only share links with people you want to see it. Read our full privacy policy at https://imghost.isolated.tech/privacy
+• GPS location is removed from photos and videos before they are stored
+• No public gallery: only people with a link can open a file, and anyone with the link can
+• No ads, no third-party tracking, no data selling. We collect limited usage statistics to improve the app.
 
-Terms of Use: https://imghost.isolated.tech/terms
+ORIGINAL QUALITY
+Files stay as they are by default, or choose a smaller size. JPEG, PNG, GIF, WebP, HEIC and common video formats.
+
+NEED MORE ROOM?
+Plans with 10 GB, 100 GB or 1 TB, files up to 500 MB, and ZIP export. From $2.99 a month in the US, with a 7-day free trial for eligible customers. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends.
+
+Terms: https://imghost.isolated.tech/terms
+Privacy: https://imghost.isolated.tech/privacy

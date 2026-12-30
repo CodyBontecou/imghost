@@ -1,0 +1,5 @@
+• Essayez gratuitement : gardez jusqu’à 10 fichiers sans abonnement.
+• Collez une image du presse-papiers pour l’envoyer.
+• Nouvelle action Raccourcis : Envoyer sur imghost.
+• Les photos et vidéos sont stockées sans leur position GPS.
+• Clé API dans les réglages, pour les scripts et plugins.

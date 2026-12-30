@@ -118,6 +118,7 @@
 "settings.section.storage" = "Stockage";
 "settings.storage.separator" = "/";
 "settings.storage.percent_format" = "%.2f%%";
+"free_plan.remaining" = "%d envois gratuits restants sur %d";
 "settings.subscription.button.upgrade" = "Passer à Pro";
 "settings.subscription.button.subscribe" = "S'abonner à Pro";
 "settings.section.upload" = "Envoi";

@@ -123,6 +123,7 @@
 "settings.section.storage" = "Almacenamiento";
 "settings.storage.separator" = "/";
 "settings.storage.percent_format" = "%.2f%%";
+"free_plan.remaining" = "Quedan %d de %d subidas gratuitas";
 "settings.subscription.button.upgrade" = "Actualizar a Pro";
 "settings.subscription.button.subscribe" = "Suscribirse a Pro";
 "settings.section.upload" = "Subida";
@@ -307,7 +308,6 @@
 "paywall.billing.monthly" = "Mensual";
 "paywall.billing.yearly" = "Anual";
 "subscription.badge.free" = "GRATIS";
-"subscription.free.limits" = "1 GB de almacenamiento · enlaces permanentes";
 "subscription.free.upgrade_hint" = "Mejora tu plan para tener más almacenamiento: de 10 GB a 1 TB.";
 "upload.free_tier.ttl_notice" = "Este archivo se eliminará automáticamente en 7 días.";
 "detail.expires_in_days" = "Caduca en %d días";
