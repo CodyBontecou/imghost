@@ -414,6 +414,7 @@
 // Feedback
 "settings.section.feedback" = "Commentaires";
 "settings.feedback.button.send" = "Envoyer un commentaire";
+"settings.legal.report_abuse" = "Signaler un abus";
 "settings.feedback.mac.description" = "Ouvre votre app de messagerie par défaut avec les données de diagnostic préremplies.";
 "settings.feedback.diagnostics.title" = "Diagnostic";
 "settings.feedback.diagnostics.description" = "Les informations suivantes seront incluses automatiquement :";

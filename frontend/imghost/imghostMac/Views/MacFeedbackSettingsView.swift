@@ -41,6 +41,21 @@ struct MacFeedbackSettingsView: View {
                             .overlay(Rectangle().stroke(Color.brutalBorder, lineWidth: 1))
                         }
                         .buttonStyle(.plain)
+
+                        Button(action: { MacURLOpener.open("https://imghost.isolated.tech/report") }) {
+                            HStack(spacing: 8) {
+                                Image(systemName: "flag")
+                                    .font(.system(size: 12))
+                                Text("settings.legal.report_abuse")
+                                    .font(.system(size: 11, weight: .medium, design: .monospaced))
+                                    .tracking(1)
+                            }
+                            .foregroundStyle(Color.white)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 8)
+                            .overlay(Rectangle().stroke(Color.brutalBorder, lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
                     }
 
                     // Diagnostics block

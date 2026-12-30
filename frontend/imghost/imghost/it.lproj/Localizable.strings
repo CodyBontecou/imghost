@@ -147,6 +147,7 @@
 "settings.section.legal" = "Legale";
 "settings.legal.terms" = "Termini di utilizzo (EULA)";
 "settings.legal.privacy" = "Informativa sulla privacy";
+"settings.legal.report_abuse" = "Segnala un abuso";
 "settings.button.sign_out" = "Esci";
 "settings.alert.ok" = "OK";
 "settings.alert.clear_history.title" = "Cancella cronologia";

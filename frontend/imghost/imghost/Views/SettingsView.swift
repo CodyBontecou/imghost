@@ -523,6 +523,25 @@ struct SettingsView: View {
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
+
+                                Rectangle()
+                                    .fill(Color.brutalBorder)
+                                    .frame(height: 1)
+
+                                Link(destination: URL(string: "https://imghost.isolated.tech/report")!) {
+                                    HStack {
+                                        Text("settings.legal.report_abuse")
+                                            .brutalTypography(.bodyMedium)
+                                        Spacer()
+                                        Image(systemName: "arrow.up.right")
+                                            .font(.system(size: 12))
+                                            .foregroundColor(.brutalTextSecondary)
+                                    }
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 14)
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
                             }
                         }
                         .padding(.horizontal, 24)

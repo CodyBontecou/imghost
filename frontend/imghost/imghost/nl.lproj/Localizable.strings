@@ -147,6 +147,7 @@
 "settings.section.legal" = "Juridisch";
 "settings.legal.terms" = "Gebruiksvoorwaarden (EULA)";
 "settings.legal.privacy" = "Privacybeleid";
+"settings.legal.report_abuse" = "Misbruik melden";
 "settings.button.sign_out" = "Uitloggen";
 "settings.alert.ok" = "OK";
 "settings.alert.clear_history.title" = "Geschiedenis wissen";

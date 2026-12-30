@@ -1,4 +1,4 @@
--- Migration 0019: one row per suspected-CSAM upload that was blocked, kept until NCMEC accepts the report.
+-- Migration 0019: one row per file blocked as suspected CSAM, kept until NCMEC accepts the report.
 -- The file itself is kept in the private EVIDENCE bucket under `evidence_key`.
 CREATE TABLE IF NOT EXISTS csam_reports (
   id              TEXT    NOT NULL PRIMARY KEY,
@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS csam_reports (
   uploader_ip     TEXT,
   uploaded_at     INTEGER NOT NULL,
   detected_by     TEXT    NOT NULL,
+  file_url        TEXT,             -- where the file was public; NULL when it was blocked during the upload
+  viewed          INTEGER NOT NULL DEFAULT 0, -- 1 when a person at imghost looked at the file
   evidence_key    TEXT,             -- NULL when the file could not be kept
   -- pending: nothing usable at NCMEC yet. finishing: everything sent, only /finish is unconfirmed.
   status          TEXT    NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'finishing', 'reported')),

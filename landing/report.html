@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report abuse — imghost</title>
+    <meta name="description" content="Report a file hosted on imghost that is illegal or breaks our rules.">
+    <link rel="canonical" href="https://imghost.isolated.tech/report">
+    <meta name="robots" content="index, follow">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brutal-bg: #000000;
+            --brutal-surface: #141414;
+            --brutal-surface-elevated: #1F1F1F;
+            --brutal-border: #333333;
+            --brutal-text-primary: #FFFFFF;
+            --brutal-text-secondary: #999999;
+            --brutal-text-tertiary: #666666;
+            --font-mono: 'JetBrains Mono', monospace;
+            --tracking-wide: 0.15em;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--brutal-bg);
+            color: var(--brutal-text-primary);
+            font-family: var(--font-mono);
+            line-height: 1.8;
+        }
+
+        ::selection {
+            background: var(--brutal-text-primary);
+            color: var(--brutal-bg);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--brutal-bg);
+            border-bottom: 1px solid var(--brutal-border);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--brutal-text-primary);
+            letter-spacing: var(--tracking-wide);
+            text-transform: uppercase;
+        }
+
+        .back-link {
+            font-size: 12px;
+            color: var(--brutal-text-tertiary);
+            text-decoration: none;
+            letter-spacing: var(--tracking-wide);
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--brutal-text-primary);
+        }
+
+        /* Content */
+        .legal-content {
+            padding: 120px 0 80px;
+        }
+
+        .legal-header {
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--brutal-border);
+        }
+
+        .legal-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: var(--tracking-wide);
+            margin-bottom: 16px;
+        }
+
+        .legal-updated {
+            font-size: 12px;
+            color: var(--brutal-text-tertiary);
+            letter-spacing: var(--tracking-wide);
+        }
+
+        .legal-section {
+            margin-bottom: 48px;
+        }
+
+        .legal-section h2 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: var(--tracking-wide);
+            color: var(--brutal-text-primary);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--brutal-border);
+        }
+
+        .legal-section p {
+            font-size: 14px;
+            color: var(--brutal-text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .legal-section ul {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        .legal-section li {
+            font-size: 14px;
+            color: var(--brutal-text-secondary);
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .legal-section li::before {
+            content: ">";
+            position: absolute;
+            left: 0;
+            color: var(--brutal-text-tertiary);
+        }
+
+        .legal-section a {
+            color: var(--brutal-text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--brutal-border);
+        }
+
+        .legal-section a:hover {
+            border-color: var(--brutal-text-primary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            border-top: 1px solid var(--brutal-border);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--brutal-text-tertiary);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: var(--tracking-wide);
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--brutal-text-primary);
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            color: var(--brutal-text-tertiary);
+            letter-spacing: var(--tracking-wide);
+        }
+
+        @media (max-width: 640px) {
+            .legal-title {
+                font-size: 24px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+            }
+        }
+
+        /* Report form */
+        .report-form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .report-form .hint {
+            font-weight: 400;
+            color: var(--brutal-text-secondary);
+        }
+
+        .report-form input,
+        .report-form select,
+        .report-form textarea {
+            display: block;
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px;
+            background: var(--brutal-surface);
+            color: var(--brutal-text-primary);
+            border: 1px solid #767676;
+            border-radius: 0;
+            font: 400 16px/1.5 var(--font-mono);
+        }
+
+        .report-form :focus-visible {
+            outline: 2px solid var(--brutal-text-primary);
+            outline-offset: 2px;
+        }
+
+        .report-form button {
+            padding: 14px 24px;
+            background: var(--brutal-text-primary);
+            color: var(--brutal-bg);
+            border: 0;
+            font: 700 14px var(--font-mono);
+            cursor: pointer;
+        }
+
+        .report-form button:disabled {
+            opacity: 0.5;
+        }
+
+        .report-status {
+            margin-top: 24px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="/" class="logo">
+                <img src="/logo.png" alt="imghost" class="logo-icon">
+                <span class="logo-text">imghost</span>
+            </a>
+            <a href="/" class="back-link">&larr; Back</a>
+        </div>
+    </nav>
+
+    <main class="legal-content">
+        <div class="container">
+            <header class="legal-header">
+                <h1 class="legal-title">Report abuse</h1>
+                <p class="legal-updated">For files hosted on imghost.isolated.tech</p>
+            </header>
+
+            <section class="legal-section">
+                <p>Tell us about a file that is illegal or breaks our <a href="/terms.html">terms</a>. You don't need an account. We get an email as soon as you send it.</p>
+                <p>Is a child in danger right now? Call your local emergency number first. You can also report child sexual abuse material directly to <a href="https://report.cybertip.org/">NCMEC's CyberTipline</a>. Never send us the images themselves, only the link.</p>
+            </section>
+
+            <form class="report-form" id="report-form">
+                <label>Link to the file
+                    <input name="url" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://imghost.isolated.tech/..." required>
+                </label>
+                <label>What is wrong with it?
+                    <select name="reason" required>
+                        <option value="">Choose a reason</option>
+                        <option value="csam">Child sexual abuse material</option>
+                        <option value="nsfw">Sexual content shared without consent</option>
+                        <option value="copyright">Copyright</option>
+                        <option value="malware">Malware or phishing</option>
+                        <option value="spam">Spam or scam</option>
+                        <option value="other">Something else</option>
+                    </select>
+                </label>
+                <label>Anything we should know <span class="hint">(optional)</span>
+                    <textarea name="description" rows="5" maxlength="2000"></textarea>
+                </label>
+                <label>Your email <span class="hint">(optional, only if you want an answer)</span>
+                    <input name="contact_email" type="email" autocomplete="email" maxlength="254">
+                </label>
+                <button type="submit">Send report</button>
+                <p class="report-status" id="report-status" role="status"></p>
+                <noscript><p class="report-status">This form needs JavaScript. You can also email <a href="mailto:cody@isolated.tech?subject=imghost%20abuse%20report">cody@isolated.tech</a> with the link.</p></noscript>
+            </form>
+        </div>
+    </main>
+    <script>
+        (function () {
+            const form = document.getElementById('report-form');
+            const status = document.getElementById('report-status');
+            const problems = {
+                404: 'We found no file at that link. Check that it starts with https://imghost.isolated.tech/ and points to one file. It may also be gone already.',
+                429: 'Too many reports from your network. Try again in an hour, or email cody@isolated.tech.',
+            };
+            form.elements.url.value = new URLSearchParams(location.search).get('url') || '';
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const button = form.querySelector('button');
+                button.disabled = true;
+                status.textContent = 'Sending...';
+                try {
+                    const response = await fetch('/api/abuse-report', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+                    });
+                    if (response.ok) form.reset();
+                    status.textContent = response.ok
+                        ? 'Thank you. We have your report and will look at it.'
+                        : problems[response.status] || 'That did not work. Try again, or email cody@isolated.tech with the link.';
+                } catch {
+                    status.textContent = 'No connection. Your report was not sent. Try again.';
+                }
+                button.disabled = false;
+            });
+        })();
+    </script>
+
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <ul class="footer-links">
+                    <li><a href="/blog/">Blog</a></li>
+                    <li><a href="/privacy.html">Privacy</a></li>
+                    <li><a href="/terms.html">Terms</a></li>
+                    <li><a href="/report">Report abuse</a></li>
+                    <li><a href="mailto:cody@isolated.tech">Support</a></li>
+                </ul>
+                <div class="footer-copy">&copy; 2026 imghost. Built with brutality.<br>Operated by ISOTECH LLC</div>
+            </div>
+        </div>
+    </footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.isolated.tech': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

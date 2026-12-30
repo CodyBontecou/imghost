@@ -1,7 +1,7 @@
 // Content moderation utilities for abuse prevention
 
 export type FlagType = 'nsfw' | 'copyright' | 'malware' | 'suspicious';
-export type AbuseReason = 'nsfw' | 'copyright' | 'malware' | 'spam' | 'other';
+export type AbuseReason = 'csam' | 'nsfw' | 'copyright' | 'malware' | 'spam' | 'other';
 export type BlocklistReason = 'csam' | 'copyright' | 'malware';
 
 // ---------------------------------------------------------------------------

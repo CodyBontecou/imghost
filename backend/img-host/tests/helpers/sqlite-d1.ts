@@ -56,9 +56,9 @@ export function applyMigrations(sqlite: DatabaseSync, filter: (name: string) => 
     try {
       sqlite.exec(readFileSync(join(MIGRATIONS_DIR, f), 'utf8'));
     } catch (e) {
-      // 0004 predates the schema fixed up in 0011 and errors on a from-scratch database; it is
-      // unrelated to subscriptions. Any other migration failing is a real error.
-      if (!f.startsWith('0004_')) throw e;
+      // 0004 predates the schema fixed up in 0011 and errors on a from-scratch database; 0020 alters a
+      // table from it. Both are unrelated to subscriptions. Any other migration failing is a real error.
+      if (!/^00(04|20)_/.test(f)) throw e;
     }
   }
 }
