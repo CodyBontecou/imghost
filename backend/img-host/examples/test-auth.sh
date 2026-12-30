@@ -31,15 +31,14 @@ REGISTER_RESPONSE=$(curl -s -X POST "$BASE_URL/auth/register" \
 
 echo "Response: $REGISTER_RESPONSE"
 
-if echo "$REGISTER_RESPONSE" | grep -q "access_token"; then
-  echo -e "${GREEN}✓ Registration successful${NC}"
-  ACCESS_TOKEN=$(echo "$REGISTER_RESPONSE" | grep -o '"access_token":"[^"]*' | cut -d'"' -f4)
-  REFRESH_TOKEN=$(echo "$REGISTER_RESPONSE" | grep -o '"refresh_token":"[^"]*' | cut -d'"' -f4)
-  API_TOKEN=$(echo "$REGISTER_RESPONSE" | grep -o '"api_token":"[^"]*' | cut -d'"' -f4)
+if echo "$REGISTER_RESPONSE" | grep -q '"verification_required":true'; then
+  echo -e "${GREEN}✓ Registration successful (no tokens until the email is verified)${NC}"
   USER_ID=$(echo "$REGISTER_RESPONSE" | grep -o '"user_id":"[^"]*' | cut -d'"' -f4)
-  echo "Access Token: ${ACCESS_TOKEN:0:50}..."
-  echo "Refresh Token: ${REFRESH_TOKEN:0:50}..."
-  echo "API Token: $API_TOKEN"
+  read -r -p "Enter the verification code emailed to $TEST_EMAIL: " VERIFY_CODE
+  curl -s -X POST "$BASE_URL/auth/verify-email" \
+    -H "Content-Type: application/json" \
+    -d "{\"token\":\"$VERIFY_CODE\"}"
+  echo ""
 else
   echo -e "${RED}✗ Registration failed${NC}"
   exit 1
@@ -59,6 +58,8 @@ if echo "$LOGIN_RESPONSE" | grep -q "access_token"; then
   echo -e "${GREEN}✓ Login successful${NC}"
   ACCESS_TOKEN=$(echo "$LOGIN_RESPONSE" | grep -o '"access_token":"[^"]*' | cut -d'"' -f4)
   NEW_REFRESH_TOKEN=$(echo "$LOGIN_RESPONSE" | grep -o '"refresh_token":"[^"]*' | cut -d'"' -f4)
+  REFRESH_TOKEN="$NEW_REFRESH_TOKEN"
+  API_TOKEN=$(echo "$LOGIN_RESPONSE" | grep -o '"api_token":"[^"]*' | cut -d'"' -f4)
 else
   echo -e "${RED}✗ Login failed${NC}"
   exit 1

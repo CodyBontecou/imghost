@@ -112,6 +112,7 @@ Content-Type: application/json
   "email": "user@example.com",
   "password": "secure-password"
 }
+# Returns no tokens. Verify the email (POST /auth/verify-email), then log in.
 ```
 
 #### Login

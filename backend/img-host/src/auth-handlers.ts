@@ -231,6 +231,12 @@ export async function handleLoginV2(request: Request, env: Env): Promise<Respons
       return json({ error: 'Invalid credentials' }, 401);
     }
 
+    // No tokens until the email is verified (checked after the password so
+    // this does not reveal which emails are registered).
+    if (user.email_verified !== 1) {
+      return json({ error: 'Email verification required', code: 'email_not_verified', email_verified: false }, 403);
+    }
+
     // Create JWT tokens
     const jwtSecret = env.JWT_SECRET || 'default-secret-change-in-production';
 

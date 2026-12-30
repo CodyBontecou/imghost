@@ -164,9 +164,11 @@ Response:
 {
   "user_id": "uuid",
   "email": "user@example.com",
-  "api_token": "uuid",
-  "subscription_tier": "free"
+  "subscription_tier": "free",
+  "email_verified": false,
+  "verification_required": true
 }
+# No tokens until the email is verified (POST /auth/verify-email), then log in.
 ```
 
 #### Login
