@@ -88,6 +88,7 @@ beforeEach(async () => {
   const apple = await db.createAppleUser('relay@privaterelay.appleid.com', 'apple-sub', 'pro');
   const other = await db.createUser('other@example.com', await Auth.hashPassword(oldPassword), 'other-api', 'free');
   for (const user of [ordinary, apple, other]) {
+    await db.markEmailAsVerified(user.id); // password login requires a verified email
     await db.createSubscription(user.id, user.subscription_tier, 'active');
     await db.createRefreshToken(user.id, `refresh-${user.id}`, 3600000);
     sqlite.prepare('INSERT INTO images (id, user_id, r2_key, filename, size_bytes, content_type, created_at, delete_token) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')

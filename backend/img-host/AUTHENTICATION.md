@@ -46,18 +46,17 @@ Create a new user account.
 **Response (201 Created):**
 ```json
 {
-  "access_token": "eyJhbGc...",
-  "refresh_token": "base64-encoded-token",
-  "api_token": "uuid-token",
-  "expires_in": 3600,
-  "token_type": "Bearer",
   "user_id": "uuid",
   "email": "user@example.com",
   "subscription_tier": "free",
   "email_verified": false,
+  "is_anonymous": false,
+  "verification_required": true,
   "message": "Registration successful. Please check your email to verify your account."
 }
 ```
+
+No tokens are issued at registration. Verify the email with the emailed code (`POST /auth/verify-email`), then call `POST /auth/login`. Until then, `/auth/login` returns `403` with `code: "email_not_verified"` and no tokens.
 
 **Rate Limit:** 5 requests per hour per IP
 

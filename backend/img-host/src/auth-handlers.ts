@@ -129,34 +129,14 @@ export async function handleRegisterV2(request: Request, env: Env): Promise<Resp
     return json({ error: 'Failed to send verification email. Please try again.' }, 500);
   }
 
-  // Create JWT tokens
-  const jwtSecret = env.JWT_SECRET || 'default-secret-change-in-production';
-
-  const accessToken = await Auth.createJWT(
-    {
-      sub: user.id,
-      email: user.email,
-      tier: user.subscription_tier,
-      type: 'access'
-    },
-    3600, // 1 hour
-    jwtSecret
-  );
-
-  const refreshToken = Auth.generateSecureToken();
-  await db.createRefreshToken(user.id, refreshToken, 30 * 24 * 60 * 60 * 1000); // 30 days
-
+  // Tokens are withheld until the email is verified; the client signs in afterwards.
   return json({
-    access_token: accessToken,
-    refresh_token: refreshToken,
-    api_token: apiToken, // For backward compatibility
-    expires_in: 3600,
-    token_type: 'Bearer',
     user_id: user.id,
     email: user.email,
     subscription_tier: user.subscription_tier,
     email_verified: false,
     is_anonymous: false,
+    verification_required: true,
     message: 'Registration successful. Please check your email to verify your account.'
   }, 201);
 }
@@ -249,6 +229,12 @@ export async function handleLoginV2(request: Request, env: Env): Promise<Respons
     const isValid = await Auth.verifyPassword(password, user.password_hash);
     if (!isValid) {
       return json({ error: 'Invalid credentials' }, 401);
+    }
+
+    // No tokens until the email is verified (checked after the password so
+    // this does not reveal which emails are registered).
+    if (user.email_verified !== 1) {
+      return json({ error: 'Email verification required', code: 'email_not_verified', email_verified: false }, 403);
     }
 
     // Create JWT tokens

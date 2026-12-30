@@ -23,34 +23,37 @@ REGISTER_RESPONSE=$(curl -s -X POST "$BASE_URL/auth/register" \
   }')
 
 echo "$REGISTER_RESPONSE" | jq '.'
-API_TOKEN=$(echo "$REGISTER_RESPONSE" | jq -r '.api_token')
 
-if [ "$API_TOKEN" != "null" ] && [ -n "$API_TOKEN" ]; then
-  echo "✓ Registration successful!"
-  echo "API Token: $API_TOKEN"
+if [ "$(echo "$REGISTER_RESPONSE" | jq -r '.verification_required')" = "true" ]; then
+  echo "✓ Registration successful! Enter the code emailed to demo@example.com:"
+  read -r VERIFY_CODE
+  curl -s -X POST "$BASE_URL/auth/verify-email" \
+    -H "Content-Type: application/json" \
+    -d "{\"token\":\"$VERIFY_CODE\"}" | jq '.'
 else
   echo "✗ Registration failed or user already exists"
-  echo ""
-  echo "2. Login with existing user"
-  echo "---------------------------"
-  echo "POST $BASE_URL/auth/login"
-  LOGIN_RESPONSE=$(curl -s -X POST "$BASE_URL/auth/login" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "email": "demo@example.com",
-      "password": "securepassword123"
-    }')
+fi
 
-  echo "$LOGIN_RESPONSE" | jq '.'
-  API_TOKEN=$(echo "$LOGIN_RESPONSE" | jq -r '.api_token')
+echo ""
+echo "2. Login"
+echo "--------"
+echo "POST $BASE_URL/auth/login"
+LOGIN_RESPONSE=$(curl -s -X POST "$BASE_URL/auth/login" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "demo@example.com",
+    "password": "securepassword123"
+  }')
 
-  if [ "$API_TOKEN" != "null" ] && [ -n "$API_TOKEN" ]; then
-    echo "✓ Login successful!"
-    echo "API Token: $API_TOKEN"
-  else
-    echo "✗ Login failed"
-    exit 1
-  fi
+echo "$LOGIN_RESPONSE" | jq '.'
+API_TOKEN=$(echo "$LOGIN_RESPONSE" | jq -r '.api_token')
+
+if [ "$API_TOKEN" != "null" ] && [ -n "$API_TOKEN" ]; then
+  echo "✓ Login successful!"
+  echo "API Token: $API_TOKEN"
+else
+  echo "✗ Login failed (is the email verified?)"
+  exit 1
 fi
 
 echo ""
