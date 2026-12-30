@@ -129,34 +129,14 @@ export async function handleRegisterV2(request: Request, env: Env): Promise<Resp
     return json({ error: 'Failed to send verification email. Please try again.' }, 500);
   }
 
-  // Create JWT tokens
-  const jwtSecret = env.JWT_SECRET || 'default-secret-change-in-production';
-
-  const accessToken = await Auth.createJWT(
-    {
-      sub: user.id,
-      email: user.email,
-      tier: user.subscription_tier,
-      type: 'access'
-    },
-    3600, // 1 hour
-    jwtSecret
-  );
-
-  const refreshToken = Auth.generateSecureToken();
-  await db.createRefreshToken(user.id, refreshToken, 30 * 24 * 60 * 60 * 1000); // 30 days
-
+  // Tokens are withheld until the email is verified; the client signs in afterwards.
   return json({
-    access_token: accessToken,
-    refresh_token: refreshToken,
-    api_token: apiToken, // For backward compatibility
-    expires_in: 3600,
-    token_type: 'Bearer',
     user_id: user.id,
     email: user.email,
     subscription_tier: user.subscription_tier,
     email_verified: false,
     is_anonymous: false,
+    verification_required: true,
     message: 'Registration successful. Please check your email to verify your account.'
   }, 201);
 }
