@@ -1,3 +1,4 @@
+import { generatePublicId } from './ids';
 // Database utilities and types for D1
 
 export interface User {
@@ -280,7 +281,7 @@ export class Database {
     deleteToken: string,
     expiresAt: number | null = null
   ): Promise<Image> {
-    const id = crypto.randomUUID().slice(0, 8);
+    const id = generatePublicId();
     const createdAt = Date.now();
 
     await this.db

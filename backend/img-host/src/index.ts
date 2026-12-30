@@ -1,3 +1,4 @@
+import { generatePublicId } from './ids';
 import { Database } from './database';
 import { Auth } from './auth';
 import { extractAuthCredential, resolveAuthenticatedUser } from './request-auth';
@@ -126,7 +127,7 @@ export function isAnonymousFreeTierUser(user: { is_anonymous?: number | null; su
 }
 
 function generateId(): string {
-  return crypto.randomUUID().slice(0, 8);
+  return generatePublicId();
 }
 
 function generateDeleteToken(): string {
