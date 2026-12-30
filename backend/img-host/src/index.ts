@@ -93,9 +93,7 @@ export interface Env {
   AWS_ACCESS_KEY_ID?: string;
   AWS_SECRET_ACCESS_KEY?: string;
   AWS_REGION?: string;
-  /** Hive Moderation API key for AI-powered content scanning (CSAM, NSFW) */
-  HIVE_API_KEY?: string;
-  /** Key of a separate Hive "CSAM Detection" project; without it nothing is checked for CSAM */
+  /** Key of a Hive "CSAM Detection" project; without it nothing is scanned or sent to Hive */
   HIVE_CSAM_API_KEY?: string;
   /** CyberTipline credentials issued by NCMEC, and the options in src/ncmec.ts */
   NCMEC_USERNAME?: string;
@@ -341,16 +339,11 @@ async function handleUpload(request: Request, env: Env, ctx: ExecutionContext): 
     return json({ error: 'File rejected', code: 'blocked_content', reason: 'This content has been removed' }, 451);
   }
 
-  // AI-powered content moderation via Hive (CSAM, NSFW) — only images
-  let nsfwConfidence: number | null = null;
-  if (file.type.startsWith('image/')) {
-    const results = await Promise.all([env.HIVE_CSAM_API_KEY, env.HIVE_API_KEY]
-      .filter((key): key is string => !!key)
-      .map(key => new HiveModerationClient(key).classify(fileBuffer, `upload.${getExtension(file.name)}`)));
-
-    const csam = results.find(result => result.csam);
-    if (csam) return rejectCsam(csam.csamDetectedBy!);
-    nsfwConfidence = results.find(result => result.nsfw)?.confidence ?? null;
+  // Only images, and only when a CSAM Detection key is set: nothing is sent to Hive otherwise
+  if (env.HIVE_CSAM_API_KEY && file.type.startsWith('image/')) {
+    const result = await new HiveModerationClient(env.HIVE_CSAM_API_KEY)
+      .classify(fileBuffer, `upload.${getExtension(file.name)}`);
+    if (result.csam) return rejectCsam(result.csamDetectedBy!);
   }
 
   // Validate file size against absolute maximum (500MB paid plan limit)
@@ -413,11 +406,6 @@ async function handleUpload(request: Request, env: Env, ctx: ExecutionContext): 
         { reason: flag.reason }
       );
     }
-  }
-
-  // NSFW is not illegal by itself: flag it for review, but keep the upload
-  if (nsfwConfidence !== null) {
-    await moderator.flagContent(image.id, 'nsfw', nsfwConfidence, 'system', { fileHash });
   }
 
   // Log API usage

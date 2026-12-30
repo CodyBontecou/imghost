@@ -123,7 +123,7 @@ describe('Hash Blocklist', () => {
 // ---------------------------------------------------------------------------
 
 describe('HiveModerationClient', () => {
-  // Shapes from docs.thehive.ai (visual-moderation-api, csam-detection-combined-api-reference)
+  // Shapes from docs.thehive.ai (csam-detection-combined-api-reference)
   const reply = (output: unknown) => vi.fn(async () =>
     Response.json({ status: [{ status: { code: 200, message: 'SUCCESS' }, response: { input: {}, output } }] }));
   const hash = (hashSet: string) => ({
@@ -132,7 +132,7 @@ describe('HiveModerationClient', () => {
   const classify = (fetchFn: any, key = 'key') => new HiveModerationClient(key, fetchFn).classify(new ArrayBuffer(8), 'a.jpg');
 
   it('sends the file to the documented endpoint', async () => {
-    const fetchFn = reply([{ time: 0, classes: [] }]);
+    const fetchFn = reply({ file: null, hashes: [] });
     expect((await classify(fetchFn)).error).toBeUndefined();
     const [url, init] = fetchFn.mock.calls[0] as any;
     expect(url).toBe('https://api.thehive.ai/api/v2/task/sync');
@@ -155,12 +155,6 @@ describe('HiveModerationClient', () => {
       file: { reasons: [], classifierPrediction: { csam_classifier: { pornography: 0.01, csam, other: 0.01 } } }, hashes: [],
     }));
     expect(result.csam).toBe(expected);
-  });
-
-  it('marks high-confidence NSFW, taking the highest frame', async () => {
-    const frame = (score: number) => ({ time: 0, classes: [{ class: 'yes_sexual_activity', score }] });
-    expect(await classify(reply([frame(0.1), frame(0.93)]))).toMatchObject({ nsfw: true, csam: false, confidence: 0.93 });
-    expect(await classify(reply([frame(0.4)]))).toMatchObject({ nsfw: false });
   });
 
   it.each([

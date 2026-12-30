@@ -24,7 +24,6 @@ export interface HiveModerationResult {
   csam: boolean;
   /** What matched, in words, for the report. Set when `csam` is true */
   csamDetectedBy?: string;
-  nsfw: boolean;
   confidence: number;
   /** Set when the API returned an error; content is not blocked on errors */
   error?: string;
@@ -35,18 +34,13 @@ export interface HiveModerationResult {
 const HIVE_URL = 'https://api.thehive.ai/api/v2/task/sync';
 const HIVE_TIMEOUT_MS = 15_000;
 const HIVE_CSAM_THRESHOLD = 0.9;
-const HIVE_NSFW_THRESHOLD = 0.9;
 
-/** Visual Moderation returns a list of frames; the CSAM Detection project returns one object. */
-type HiveOutput = Array<{ classes?: Array<{ class: string; score: number }> }> | {
+interface HiveOutput {
   file?: { classifierPrediction?: { csam_classifier?: { csam?: number } } | null };
   hashes?: Array<{ matchTypes?: string[]; sources?: Array<{ hashSet?: string }> }>;
-};
+}
 
-/**
- * One Hive project. Each project has its own API key behind the same URL: Visual Moderation
- * has no CSAM class, so finding CSAM needs a key for a CSAM Detection project.
- */
+/** Hive's CSAM Detection project. Its key is separate from Hive's other projects, which have no CSAM class. */
 export class HiveModerationClient {
   private readonly apiKey: string;
   private readonly fetch: typeof globalThis.fetch;
@@ -58,7 +52,7 @@ export class HiveModerationClient {
 
   async classify(buffer: ArrayBuffer, fileName = 'upload'): Promise<HiveModerationResult> {
     if (!this.apiKey) {
-      return { csam: false, nsfw: false, confidence: 0, skipped: true };
+      return { csam: false, confidence: 0, skipped: true };
     }
 
     try {
@@ -78,40 +72,33 @@ export class HiveModerationClient {
       // An unknown shape must not pass for "nothing found".
       if (!output || typeof output !== 'object') throw new Error('Unexpected response shape');
 
-      return Array.isArray(output) ? readVisualModeration(output) : readCsamDetection(output);
+      return readCsamDetection(output);
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       console.error('[HiveModeration] File was NOT scanned (failing open):', message);
-      return { csam: false, nsfw: false, confidence: 0, error: message };
+      return { csam: false, confidence: 0, error: message };
     }
   }
 }
 
-function readVisualModeration(output: Extract<HiveOutput, unknown[]>): HiveModerationResult {
-  const scores = output.flatMap(frame => frame.classes ?? [])
-    .filter(c => c.class === 'yes_sexual_activity').map(c => c.score);
-  const confidence = Math.max(0, ...scores);
-  return { csam: false, nsfw: confidence >= HIVE_NSFW_THRESHOLD, confidence };
-}
-
-function readCsamDetection(output: Exclude<HiveOutput, unknown[]>): HiveModerationResult {
+function readCsamDetection(output: HiveOutput): HiveModerationResult {
   if (!output.file && !output.hashes) throw new Error('Unexpected response shape');
 
   // Thorn's "test" hash set only holds test images.
   const knownMatch = (output.hashes ?? []).some(h =>
     h.matchTypes?.includes('CSAM') && (h.sources ?? []).some(s => s.hashSet !== 'test'));
   if (knownMatch) {
-    return { csam: true, csamDetectedBy: 'a match with a known CSAM hash (Hive/Thorn)', nsfw: false, confidence: 1 };
+    return { csam: true, csamDetectedBy: 'a match with a known CSAM hash (Hive/Thorn)', confidence: 1 };
   }
 
   const score = output.file?.classifierPrediction?.csam_classifier?.csam ?? 0;
   if (score >= HIVE_CSAM_THRESHOLD) {
     return {
       csam: true, csamDetectedBy: `an automated classifier (Hive/Thorn, score ${score.toFixed(2)})`,
-      nsfw: false, confidence: score,
+      confidence: score,
     };
   }
-  return { csam: false, nsfw: false, confidence: score };
+  return { csam: false, confidence: score };
 }
 
 // ---------------------------------------------------------------------------

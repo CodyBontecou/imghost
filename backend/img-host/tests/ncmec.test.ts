@@ -93,6 +93,13 @@ beforeEach(() => {
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
+it('sends no upload to Hive without a CSAM Detection key', async () => {
+  network({ csam: 0.98 });
+  const t = setup({ HIVE_CSAM_API_KEY: undefined, HIVE_API_KEY: 'visual moderation' });
+  expect((await t.upload()).status).toBe(200);
+  expect(fetch).not.toHaveBeenCalled();
+});
+
 describe('an upload detected as CSAM', () => {
   it('is blocked, kept privately and reported with the file', async () => {
     const net = network({ csam: 0.98 });
