@@ -2539,6 +2539,16 @@
         // VIEWS MODULE
         // ============================================
         const Views = (() => {
+            // Escape untrusted values before placing them in HTML text or attributes.
+            function esc(value) {
+                return String(value == null ? '' : value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
             function landing() {
                 const template = document.getElementById('landing-template');
                 return template.innerHTML;
@@ -2653,18 +2663,18 @@
                     content = `
                         <div class="image-grid">
                             ${images.map(img => `
-                                <div class="image-card" data-id="${img.id}" data-url="${img.url}">
-                                    <img src="${img.url}" alt="${img.filename}" loading="lazy">
+                                <div class="image-card" data-id="${esc(img.id)}" data-url="${esc(img.url)}">
+                                    <img src="${esc(img.url)}" alt="${esc(img.filename)}" loading="lazy">
                                     <div class="image-overlay">
                                         <div class="copy-dropdown">
-                                            <button class="image-action" onclick="Views.toggleCopyMenu(event, '${img.id}')">Copy URL</button>
-                                            <div class="copy-menu" id="copy-menu-${img.id}">
-                                                <button class="copy-menu-item" onclick="Views.copyUrl('${img.url}', 'direct')">Direct URL</button>
-                                                <button class="copy-menu-item" onclick="Views.copyUrl('${img.url}', 'markdown')">Markdown</button>
-                                                <button class="copy-menu-item" onclick="Views.copyUrl('${img.url}', 'html')">HTML</button>
+                                            <button class="image-action" data-action="toggle-copy-menu">Copy URL</button>
+                                            <div class="copy-menu">
+                                                <button class="copy-menu-item" data-action="copy-url" data-format="direct">Direct URL</button>
+                                                <button class="copy-menu-item" data-action="copy-url" data-format="markdown">Markdown</button>
+                                                <button class="copy-menu-item" data-action="copy-url" data-format="html">HTML</button>
                                             </div>
                                         </div>
-                                        <button class="image-action delete" onclick="Views.confirmDelete('${img.id}')">Delete</button>
+                                        <button class="image-action delete" data-action="delete-image">Delete</button>
                                     </div>
                                 </div>
                             `).join('')}
@@ -2694,20 +2704,34 @@
                 `;
             }
 
-            function toggleCopyMenu(event, id) {
+            let pendingDeleteId = null;
+
+            function toggleCopyMenu(event, card) {
                 event.stopPropagation();
+                const menu = card.querySelector('.copy-menu');
+                const wasOpen = menu.classList.contains('show');
                 // Close all other menus
                 document.querySelectorAll('.copy-menu.show').forEach(m => m.classList.remove('show'));
-                const menu = document.getElementById(`copy-menu-${id}`);
-                menu.classList.toggle('show');
+                if (!wasOpen) menu.classList.add('show');
             }
+
+            // Delegated handlers: image values are read from data attributes, never from inline code.
+            document.addEventListener('click', (event) => {
+                const target = event.target.closest && event.target.closest('[data-action]');
+                const card = target && target.closest('.image-card');
+                if (!target || !card) return;
+                const action = target.dataset.action;
+                if (action === 'toggle-copy-menu') toggleCopyMenu(event, card);
+                else if (action === 'copy-url') copyUrl(card.dataset.url, target.dataset.format);
+                else if (action === 'delete-image') confirmDelete(card.dataset.id);
+            });
 
             function copyUrl(url, format) {
                 let text = url;
                 if (format === 'markdown') {
                     text = `![image](${url})`;
                 } else if (format === 'html') {
-                    text = `<img src="${url}" alt="image">`;
+                    text = `<img src="${esc(url)}" alt="image">`;
                 }
                 navigator.clipboard.writeText(text);
                 Components.showToast('Copied to clipboard!');
@@ -2715,12 +2739,13 @@
             }
 
             function confirmDelete(id) {
+                pendingDeleteId = id;
                 Components.showModal(
                     'Delete Image',
                     'Are you sure you want to delete this image? This action cannot be undone.',
                     [
                         { label: 'Cancel', onclick: 'Components.closeModal()' },
-                        { label: 'Delete', class: 'btn-danger', onclick: `Views.deleteImage('${id}')` }
+                        { label: 'Delete', class: 'btn-danger', onclick: 'Views.deleteImage(Views.pendingDeleteId)' }
                     ]
                 );
             }
@@ -2806,7 +2831,7 @@
                             <h2 class="settings-section-title">Account</h2>
                             <div class="settings-row">
                                 <span class="settings-label">Email</span>
-                                <span class="settings-value">${user.email}</span>
+                                <span class="settings-value">${esc(user.email)}</span>
                             </div>
                             <div class="settings-row">
                                 <span class="settings-label">Email Verified</span>
@@ -2862,6 +2887,7 @@
                 settings,
                 prepareAppleSignIn,
                 handleAppleSignIn,
+                get pendingDeleteId() { return pendingDeleteId; },
                 toggleCopyMenu,
                 copyUrl,
                 confirmDelete,
