@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "Van webes feltöltő?",
   "landing.not_as_the_main_flow": "Nem ez a fő folyamat. A webes irányítópult a meglévő fiókokhoz, a galériához/előzményekhez és linkek másolásához való. A feltöltés az iPhone megosztási lapjára és a natív kliensekre lett tervezve.",
   "landing.what_platforms_are_supported": "Mely platformok támogatottak?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone és iPad (iOS 17.6 vagy újabb), valamint Mac (macOS 14 vagy újabb). Egyetlen előfizetés mindegyikre érvényes.",
+  "landing.iphone_ipad_and_mac_versions": "iPhone és iPad (iOS 17.6 vagy újabb), valamint Mac (macOS 14 vagy újabb). A Mac-alkalmazás csak a Startert kínálja; a többi csomag iPhone-on és iPaden érhető el.",
   "landing.how_is_this_different_from": "Miben más ez, mint az Imgur, az iCloud vagy a Dropbox?",
   "landing.imgur_is_a_public_media": "Az Imgur nyilvános médiaplatform. Az iCloud és a Dropbox fájlszinkronizáló és -megosztó csomagok. Az imghost szűkebb célú: tölts fel a natív megosztási lapról, és azonnal kapj közvetlen, beágyazásra kész linket.",
   "landing.install_imghost_from_the_app": "Telepítsd az imghostot az App Store-ból. Kezdd a 7 napos próbával, ha jogosult vagy, és csak akkor tartsd meg a Startert, Prót vagy Ultimate-et, ha kiérdemli a helyét a megosztás menüben."

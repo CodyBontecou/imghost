@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "Чи є завантаження через веб?",
   "landing.not_as_the_main_flow": "Не як основний спосіб. Вебпанель призначена для наявних облікових записів, галереї та історії й копіювання посилань. Завантаження розраховане на меню «Поширити» на iPhone та нативні клієнти.",
   "landing.what_platforms_are_supported": "Які платформи підтримуються?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone та iPad (iOS 17.6 або новіша) і Mac (macOS 14 або новіша). Одна підписка діє на всіх.",
+  "landing.iphone_ipad_and_mac_versions": "iPhone та iPad (iOS 17.6 або новіша) і Mac (macOS 14 або новіша). У застосунку для Mac доступний лише Starter; інші плани доступні на iPhone та iPad.",
   "landing.how_is_this_different_from": "Чим це відрізняється від Imgur, iCloud чи Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur — публічна медіаплатформа. iCloud і Dropbox — набори для синхронізації та поширення файлів. imghost вузькоспеціалізований: завантажуйте з нативного меню «Поширити» й одразу отримуйте пряме посилання, готове для вбудовування.",
   "landing.install_imghost_from_the_app": "Встановіть imghost з App Store. Почніть із 7-денного пробного періоду, якщо він вам доступний, і залишайте Starter, Pro або Ultimate, лише якщо він заслужить місце у вашому меню «Поділитися»."

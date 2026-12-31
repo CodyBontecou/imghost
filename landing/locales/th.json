@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "อัปโหลดผ่านเว็บได้ไหม?",
   "landing.not_as_the_main_flow": "ไม่ใช่ช่องทางหลัก แดชบอร์ดบนเว็บมีไว้สำหรับบัญชีที่มีอยู่ ดูแกลเลอรี/ประวัติ และคัดลอกลิงก์ ส่วนการอัปโหลดออกแบบมาสำหรับแผ่นแชร์บน iPhone และแอปเนทีฟ",
   "landing.what_platforms_are_supported": "รองรับแพลตฟอร์มใดบ้าง?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone และ iPad (iOS 17.6 ขึ้นไป) และ Mac (macOS 14 ขึ้นไป) การสมัครสมาชิกครั้งเดียวครอบคลุมทุกอุปกรณ์",
+  "landing.iphone_ipad_and_mac_versions": "iPhone และ iPad (iOS 17.6 ขึ้นไป) และ Mac (macOS 14 ขึ้นไป) แอป Mac มีให้เลือกเฉพาะ Starter ส่วนแพ็กเกจอื่นใช้ได้บน iPhone และ iPad",
   "landing.how_is_this_different_from": "ต่างจาก Imgur, iCloud หรือ Dropbox อย่างไร?",
   "landing.imgur_is_a_public_media": "Imgur เป็นแพลตฟอร์มสื่อสาธารณะ ส่วน iCloud และ Dropbox เป็นชุดบริการซิงค์/แชร์ไฟล์ imghost เน้นแคบกว่า: อัปโหลดจากแผ่นแชร์ของระบบแล้วได้ลิงก์โดยตรงที่พร้อมฝังทันที",
   "landing.install_imghost_from_the_app": "ติดตั้ง imghost จาก App Store เริ่มด้วยการทดลองใช้ 7 วันหากมีสิทธิ์ แล้วใช้ Starter, Pro หรือ Ultimate ต่อเมื่อมันคู่ควรกับที่ในเมนูแชร์ของคุณ"

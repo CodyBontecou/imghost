@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "هل يمكن الرفع عبر الويب؟",
   "landing.not_as_the_main_flow": "ليس بوصفه الطريقة الأساسية. لوحة التحكم على الويب مخصصة للحسابات الموجودة وعرض المعرض والسجل ونسخ الروابط. أما الرفع فمصمم لورقة المشاركة في iPhone والتطبيقات الأصلية.",
   "landing.what_platforms_are_supported": "ما المنصات المدعومة؟",
-  "landing.iphone_ipad_and_mac_versions": "iPhone وiPad (iOS 17.6 أو أحدث) وMac (macOS 14 أو أحدث). اشتراك واحد يشملها جميعًا.",
+  "landing.iphone_ipad_and_mac_versions": "iPhone وiPad (iOS 17.6 أو أحدث) وMac (macOS 14 أو أحدث). تطبيق Mac يقدّم خطة Starter فقط؛ الخطط الأخرى متاحة على iPhone وiPad.",
   "landing.how_is_this_different_from": "ما الفرق بينه وبين Imgur أو iCloud أو Dropbox؟",
   "landing.imgur_is_a_public_media": "Imgur منصة وسائط عامة، وiCloud وDropbox حزم لمزامنة الملفات ومشاركتها. أما imghost فأضيق نطاقًا: ارفع من ورقة مشاركة النظام واحصل فورًا على رابط مباشر جاهز للتضمين.",
   "landing.install_imghost_from_the_app": "ثبّت imghost من App Store. ابدأ بالتجربة لمدة 7 أيام إن كنت مؤهلًا، ثم أبقِ Starter أو Pro أو Ultimate فقط إذا استحق مكانًا في قائمة المشاركة لديك."
