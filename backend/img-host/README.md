@@ -171,28 +171,25 @@ GET /health
 
 ## Subscription Tiers
 
-### Free Tier
-- 100MB storage
-- 10MB max file size
-- 100 images maximum
+### Free
+- Up to 10 stored files (`FREE_UPLOAD_LIMIT`)
+- 50 MB max file size
 - API access
 
-### Pro Tier
-- 10GB storage
-- 50MB max file size
-- Unlimited images
-- Custom domains
-- Analytics
-- API access
+### Starter
+- 10 GB storage
+- 500 MB max file size
+- ZIP export
 
-### Enterprise Tier
-- 100GB storage
-- 100MB max file size
-- Unlimited images
-- Custom domains
-- Analytics
-- API access
-- Priority support
+### Pro
+- 100 GB storage
+- 500 MB max file size
+- ZIP export
+
+### Ultimate
+- 1 TB storage
+- 500 MB max file size
+- ZIP export
 
 ## Project Structure
 

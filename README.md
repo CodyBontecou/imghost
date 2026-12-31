@@ -49,20 +49,17 @@ The backend is a Cloudflare Worker backed by R2 object storage and D1 metadata. 
 
 The code is open source and free to self-host under the AGPL.
 
-The hosted imghost service requires an active App Store subscription or subscription trial. There is no free hosting plan. Current App Store products are:
+The hosted service is free for up to 10 files of up to 50 MB each. Paid plans add storage, files up to 500 MB and ZIP export. Current App Store products are:
 
-| Plan | Price | Includes |
-|------|-------|----------|
-| Pro Monthly | $2.99/month after a 7-day trial | 10 GB storage, 500 MB uploads, exports, API access, and all native app features |
-| Pro Annual | $24.99/year after a 7-day trial | Same Pro features with annual savings |
+| Plan | Monthly | Annual | Storage |
+|------|---------|--------|---------|
+| Starter | $2.99/month | $24.99/year | 10 GB |
+| Pro | $7.99/month | $69.99/year | 100 GB |
+| Ultimate | $24.99/month | $219.99/year | 1 TB |
 
 Self-hosted deployments can change tiers, quotas, and billing logic in the Worker migrations and subscription handlers.
 
 Monthly and annual subscriptions offer a 7-day free trial to eligible customers through App Store introductory offers. Apple determines eligibility; the paywall shows the trial CTA and post-trial price only when StoreKit confirms eligibility for that selected product. Starting a trial requires confirming the subscription with Apple.
-
-The app gates access until the backend confirms a current subscription or subscription trial. Uploads and exports enforce the same policy for app, share extension, and API requests. Existing free accounts can subscribe or restore purchases; their stored images are not deleted by this change.
-
-Rollout requires deploying the Worker, publishing `landing/index.html` and `landing/terms.html` to their R2 objects, and releasing updated iOS and macOS builds. No database migration is required. Production deployment requires explicit approval because existing free accounts will lose upload access.
 
 ## Tech Stack
 
