@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "有網頁版上傳工具嗎？",
   "landing.not_as_the_main_flow": "網頁並非主要上傳方式。網頁控制台供現有帳號使用，可瀏覽圖庫／記錄及拷貝連結。上傳功能是為 iPhone 分享表單與原生用戶端設計的。",
   "landing.what_platforms_are_supported": "支援哪些平台？",
-  "landing.iphone_ipad_and_mac_versions": "iPhone 與 iPad（iOS 17.6 或以上版本）以及 Mac（macOS 14 或以上版本）。一份訂閱即可涵蓋全部。",
+  "landing.iphone_ipad_and_mac_versions": "iPhone 與 iPad（iOS 17.6 或以上版本）以及 Mac（macOS 14 或以上版本）。Mac App 僅提供 Starter；其他方案可在 iPhone 和 iPad 上使用。",
   "landing.how_is_this_different_from": "這和 Imgur、iCloud 或 Dropbox 有什麼不同？",
   "landing.imgur_is_a_public_media": "Imgur 是公開的媒體平台。iCloud 與 Dropbox 是檔案同步／分享套件。imghost 的用途更專一：從原生分享表單上傳，立即取得可直接嵌入的連結。",
   "landing.install_imghost_from_the_app": "從 App Store 安裝 imghost。若符合資格，先從 7 天試用開始，只有在它值得佔有你分享選單的一席之地時，才繼續使用 Starter、Pro 或 Ultimate。"

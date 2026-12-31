@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "Voiko tiedostoja lähettää verkossa?",
   "landing.not_as_the_main_flow": "Ei pääasiallisena tapana. Verkon hallintapaneeli on olemassa oleville tileille, galleriaan ja historiaan sekä linkkien kopiointiin. Lähettäminen on suunniteltu iPhonen jakovalikolle ja natiiveille apeille.",
   "landing.what_platforms_are_supported": "Mitä alustoja tuetaan?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone ja iPad (iOS 17.6 tai uudempi) sekä Mac (macOS 14 tai uudempi). Yksi tilaus kattaa ne kaikki.",
+  "landing.iphone_ipad_and_mac_versions": "iPhone ja iPad (iOS 17.6 tai uudempi) sekä Mac (macOS 14 tai uudempi). Mac-sovellus tarjoaa vain Starterin; muut tilaukset ovat saatavilla iPhonelle ja iPadille.",
   "landing.how_is_this_different_from": "Miten tämä eroaa Imgurista, iCloudista tai Dropboxista?",
   "landing.imgur_is_a_public_media": "Imgur on julkinen media-alusta. iCloud ja Dropbox ovat tiedostojen synkronointi- ja jakopalveluja. imghost on suppeampi: lähetä natiivista jakovalikosta ja saat heti suoran, upotusvalmiin linkin.",
   "landing.install_imghost_from_the_app": "Asenna imghost App Storesta. Aloita 7 päivän kokeilulla, jos olet kelpoinen, ja pidä Starter, Pro tai Ultimate vain, jos se ansaitsee paikan jakovalikossasi."

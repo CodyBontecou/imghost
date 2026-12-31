@@ -111,7 +111,7 @@
   "landing.is_there_a_web_uploader": "Is there a web uploader?",
   "landing.not_as_the_main_flow": "Not as the main flow. The web dashboard is for existing accounts, gallery/history, and copying links. Uploading is designed for the iPhone Share Sheet and native clients.",
   "landing.what_platforms_are_supported": "What platforms are supported?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone and iPad (iOS 17.6 or later) and Mac (macOS 14 or later). One subscription covers all of them.",
+  "landing.iphone_ipad_and_mac_versions": "iPhone and iPad (iOS 17.6 or later) and Mac (macOS 14 or later). The Mac app offers only Starter; the other plans are available on iPhone and iPad.",
   "landing.how_is_this_different_from": "How is this different from Imgur, iCloud, or Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur is a public media platform. iCloud and Dropbox are file sync/share suites. imghost is narrower: upload from a native share sheet and get a direct embed-ready link immediately.",
   "landing.install_imghost_from_the_app": "Install imghost from the App Store. Start with the 7-day trial if you are eligible, then keep Starter, Pro, or Ultimate only if it earns a place in your share sheet."

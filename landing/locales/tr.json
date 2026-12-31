@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "Web'den yükleme var mı?",
   "landing.not_as_the_main_flow": "Ana akış olarak yok. Web panosu mevcut hesaplar, galeri/geçmiş ve bağlantı kopyalama içindir. Yükleme, iPhone Paylaşım Sayfası ve yerel istemciler için tasarlanmıştır.",
   "landing.what_platforms_are_supported": "Hangi platformlar destekleniyor?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone ve iPad (iOS 17.6 veya sonrası) ile Mac (macOS 14 veya sonrası). Tek abonelik hepsini kapsar.",
+  "landing.iphone_ipad_and_mac_versions": "iPhone ve iPad (iOS 17.6 veya sonrası) ile Mac (macOS 14 veya sonrası). Mac uygulaması yalnızca Starter sunar; diğer planlar iPhone ve iPad üzerinde kullanılabilir.",
   "landing.how_is_this_different_from": "Imgur, iCloud veya Dropbox'tan farkı ne?",
   "landing.imgur_is_a_public_media": "Imgur herkese açık bir medya platformudur. iCloud ve Dropbox dosya eşzamanlama/paylaşma paketleridir. imghost'un odağı daha dardır: yerel paylaşım sayfasından yükleyin ve gömmeye hazır doğrudan bağlantıyı hemen alın.",
   "landing.install_imghost_from_the_app": "imghost'u App Store'dan yükle. Uygunsan 7 günlük denemeyle başla; Starter, Pro veya Ultimate'ı yalnızca paylaşım menünde yer hak ediyorsa sürdür."

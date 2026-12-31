@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "Går det att ladda upp via webben?",
   "landing.not_as_the_main_flow": "Inte som huvudflöde. Webböversikten är till för befintliga konton, galleri/historik och kopiering av länkar. Uppladdning är utformad för delningsbladet på iPhone och inbyggda klienter.",
   "landing.what_platforms_are_supported": "Vilka plattformar stöds?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone och iPad (iOS 17.6 eller senare) och Mac (macOS 14 eller senare). En prenumeration täcker alla.",
+  "landing.iphone_ipad_and_mac_versions": "iPhone och iPad (iOS 17.6 eller senare) och Mac (macOS 14 eller senare). Mac-appen erbjuder bara Starter; de andra planerna finns på iPhone och iPad.",
   "landing.how_is_this_different_from": "Hur skiljer sig detta från Imgur, iCloud eller Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur är en offentlig medieplattform. iCloud och Dropbox är sviter för filsynkronisering och fildelning. imghost är mer avgränsad: ladda upp från det inbyggda delningsbladet och få direkt en länk som är redo att bäddas in.",
   "landing.install_imghost_from_the_app": "Installera imghost från App Store. Börja med 7 dagars prov om du är berättigad och behåll Starter, Pro eller Ultimate bara om det förtjänar en plats i din delningsmeny."

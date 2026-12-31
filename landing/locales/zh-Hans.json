@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "有网页上传工具吗？",
   "landing.not_as_the_main_flow": "网页上传并非主要使用方式。网页控制面板用于现有账户、图库/历史记录和复制链接。上传功能专为 iPhone 共享表单和原生客户端设计。",
   "landing.what_platforms_are_supported": "支持哪些平台？",
-  "landing.iphone_ipad_and_mac_versions": "支持 iPhone 和 iPad（iOS 17.6 或更高版本）以及 Mac（macOS 14 或更高版本）。一个订阅即可在所有设备上使用。",
+  "landing.iphone_ipad_and_mac_versions": "支持 iPhone 和 iPad（iOS 17.6 或更高版本）以及 Mac（macOS 14 或更高版本）。Mac 应用仅提供 Starter；其他套餐可在 iPhone 和 iPad 上使用。",
   "landing.how_is_this_different_from": "它与 Imgur、iCloud 或 Dropbox 有何不同？",
   "landing.imgur_is_a_public_media": "Imgur 是公开的媒体平台。iCloud 和 Dropbox 是文件同步/共享套件。imghost 的定位更专一：从原生共享表单上传，立即获得可直接嵌入的链接。",
   "landing.install_imghost_from_the_app": "从 App Store 安装 imghost。如果符合条件，先从 7 天试用开始，只有它在你的分享菜单中值得一席之地时，再继续使用 Starter、Pro 或 Ultimate。"

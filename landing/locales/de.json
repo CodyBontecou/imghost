@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "Gibt es einen Web-Uploader?",
   "landing.not_as_the_main_flow": "Nicht als Hauptweg. Das Web-Dashboard ist für bestehende Konten, Galerie/Verlauf und das Kopieren von Links da. Das Hochladen ist für das iPhone-Teilen-Menü und native Clients gedacht.",
   "landing.what_platforms_are_supported": "Welche Plattformen werden unterstützt?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone und iPad (iOS 17.6 oder neuer) sowie Mac (macOS 14 oder neuer). Ein Abo gilt für alle.",
+  "landing.iphone_ipad_and_mac_versions": "iPhone und iPad (iOS 17.6 oder neuer) sowie Mac (macOS 14 oder neuer). Die Mac-App bietet nur Starter an; die anderen Tarife gibt es auf iPhone und iPad.",
   "landing.how_is_this_different_from": "Was ist anders als bei Imgur, iCloud oder Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur ist eine öffentliche Medienplattform. iCloud und Dropbox sind Pakete zum Synchronisieren und Teilen von Dateien. imghost ist enger gefasst: über das native Teilen-Menü hochladen und sofort einen direkten, einbettbaren Link erhalten.",
   "landing.install_imghost_from_the_app": "Installiere imghost aus dem App Store. Starte mit der 7-tägigen Testphase, falls du berechtigt bist, und behalte Starter, Pro oder Ultimate nur, wenn es sich seinen Platz in deinem Teilen-Menü verdient."

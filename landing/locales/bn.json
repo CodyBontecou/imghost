@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "ওয়েব থেকে আপলোড করা যায়?",
   "landing.not_as_the_main_flow": "মূল পদ্ধতি হিসেবে নয়। ওয়েব ড্যাশবোর্ড বিদ্যমান অ্যাকাউন্ট, গ্যালারি/ইতিহাস ও লিংক কপি করার জন্য। আপলোডের ব্যবস্থাটি iPhone শেয়ার শিট ও নেটিভ ক্লায়েন্টের জন্য তৈরি।",
   "landing.what_platforms_are_supported": "কোন কোন প্ল্যাটফর্ম সমর্থিত?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone ও iPad (iOS 17.6 বা তার পরের) এবং Mac (macOS 14 বা তার পরের)। একটি সাবস্ক্রিপশনেই সবগুলো চলবে।",
+  "landing.iphone_ipad_and_mac_versions": "iPhone ও iPad (iOS 17.6 বা তার পরের) এবং Mac (macOS 14 বা তার পরের)। Mac অ্যাপে শুধু Starter পাওয়া যায়; অন্যান্য প্ল্যান iPhone ও iPad-এ পাওয়া যায়।",
   "landing.how_is_this_different_from": "Imgur, iCloud বা Dropbox থেকে এটি কীভাবে আলাদা?",
   "landing.imgur_is_a_public_media": "Imgur একটি পাবলিক মিডিয়া প্ল্যাটফর্ম। iCloud ও Dropbox হলো ফাইল সিঙ্ক/শেয়ার স্যুট। imghost-এর পরিসর সীমিত: নেটিভ শেয়ার শিট থেকে আপলোড করুন আর সঙ্গে সঙ্গে এমবেড করার উপযোগী সরাসরি লিংক পান।",
   "landing.install_imghost_from_the_app": "App Store থেকে imghost ইনস্টল করুন। যোগ্য হলে ৭ দিনের ট্রায়াল দিয়ে শুরু করুন, আর আপনার শেয়ার মেনুতে জায়গা পাওয়ার যোগ্য হলে তবেই Starter, Pro বা Ultimate রাখুন।"

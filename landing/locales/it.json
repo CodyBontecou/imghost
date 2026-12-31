@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "Si può caricare dal web?",
   "landing.not_as_the_main_flow": "Non come modalità principale. La dashboard web serve per gli account esistenti, la galleria e la cronologia e la copia dei link. Il caricamento è pensato per il foglio di condivisione di iPhone e le app native.",
   "landing.what_platforms_are_supported": "Quali piattaforme sono supportate?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone e iPad (iOS 17.6 o versioni successive) e Mac (macOS 14 o versioni successive). Un solo abbonamento vale per tutti.",
+  "landing.iphone_ipad_and_mac_versions": "iPhone e iPad (iOS 17.6 o versioni successive) e Mac (macOS 14 o versioni successive). L'app Mac offre solo Starter; gli altri piani sono disponibili su iPhone e iPad.",
   "landing.how_is_this_different_from": "In cosa è diverso da Imgur, iCloud o Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur è una piattaforma pubblica di contenuti multimediali. iCloud e Dropbox sono suite per sincronizzare e condividere file. imghost fa una cosa più mirata: carichi dal foglio di condivisione nativo e ottieni subito un link diretto pronto da incorporare.",
   "landing.install_imghost_from_the_app": "Installa imghost dall'App Store. Inizia con la prova di 7 giorni se sei idoneo, poi mantieni Starter, Pro o Ultimate solo se si merita un posto nel tuo menu Condividi."

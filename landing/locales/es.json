@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "¿Se puede subir desde la web?",
   "landing.not_as_the_main_flow": "No como vía principal. El panel web sirve para cuentas existentes, ver la galería y el historial, y copiar enlaces. La subida está pensada para la hoja para compartir del iPhone y los clientes nativos.",
   "landing.what_platforms_are_supported": "¿Qué plataformas son compatibles?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone y iPad (iOS 17.6 o posterior) y Mac (macOS 14 o posterior). Una sola suscripción los incluye todos.",
+  "landing.iphone_ipad_and_mac_versions": "iPhone y iPad (iOS 17.6 o posterior) y Mac (macOS 14 o posterior). La app de Mac solo ofrece Starter; los demás planes están disponibles en iPhone y iPad.",
   "landing.how_is_this_different_from": "¿En qué se diferencia de Imgur, iCloud o Dropbox?",
   "landing.imgur_is_a_public_media": "Imgur es una plataforma pública de contenido multimedia. iCloud y Dropbox son servicios para sincronizar y compartir archivos. imghost es más específico: subes desde la hoja para compartir nativa y obtienes al momento un enlace directo listo para insertar.",
   "landing.install_imghost_from_the_app": "Instala imghost desde la App Store. Empieza con la prueba de 7 días si eres elegible y conserva Starter, Pro o Ultimate solo si se gana un sitio en tu menú de compartir."

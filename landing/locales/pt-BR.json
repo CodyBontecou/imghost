@@ -108,7 +108,7 @@
   "landing.is_there_a_web_uploader": "Dá para enviar pela web?",
   "landing.not_as_the_main_flow": "Não como fluxo principal. O painel web serve para contas existentes, galeria/histórico e cópia de links. Os envios foram pensados para a Folha de Compartilhamento do iPhone e para os apps nativos.",
   "landing.what_platforms_are_supported": "Quais plataformas são compatíveis?",
-  "landing.iphone_ipad_and_mac_versions": "iPhone e iPad (iOS 17.6 ou posterior) e Mac (macOS 14 ou posterior). Uma única assinatura vale para todos.",
+  "landing.iphone_ipad_and_mac_versions": "iPhone e iPad (iOS 17.6 ou posterior) e Mac (macOS 14 ou posterior). O app para Mac oferece apenas o Starter; os demais planos estão disponíveis no iPhone e no iPad.",
   "landing.how_is_this_different_from": "Qual é a diferença em relação ao Imgur, iCloud ou Dropbox?",
   "landing.imgur_is_a_public_media": "O Imgur é uma plataforma pública de mídia. O iCloud e o Dropbox são suítes de sincronização e compartilhamento de arquivos. O imghost tem um foco mais restrito: envie pela folha de compartilhamento nativa e receba na hora um link direto, pronto para incorporar.",
   "landing.install_imghost_from_the_app": "Instale o imghost pela App Store. Comece com o teste de 7 dias se for elegível e mantenha Starter, Pro ou Ultimate só se merecer um lugar no seu menu de compartilhamento."
