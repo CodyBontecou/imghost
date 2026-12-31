@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>imghost — Instant image links from iPhone</title>
-    <meta name="description" content="Upload images from the iOS Share Sheet and copy direct, Markdown, HTML, BBCode, or custom links instantly. Pro includes 10GB storage, 500MB uploads, and bulk export.">
+    <meta name="description" content="Upload images from the iOS Share Sheet and copy direct, Markdown, HTML, BBCode, or custom links instantly. Paid plans include 10GB, 100GB, or 1TB storage, 500MB uploads, and ZIP export.">
     <link rel="canonical" href="https://imghost.isolated.tech/">
     <link rel="sitemap" type="application/xml" href="https://imghost.isolated.tech/sitemap.xml">
     <meta name="robots" content="index, follow">
@@ -17,7 +17,7 @@
     <meta property="og:image" content="https://imghost.isolated.tech/demo.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="imghost — Instant image links from iPhone">
-    <meta name="twitter:description" content="Upload from iPhone. Copy direct, Markdown, HTML, BBCode, or custom links. Export your library anytime on Pro.">
+    <meta name="twitter:description" content="Upload from iPhone. Copy direct, Markdown, HTML, BBCode, or custom links. Export your library anytime on any paid plan.">
     <meta name="twitter:image" content="https://imghost.isolated.tech/demo.png">
 
     <script type="application/ld+json">
@@ -42,17 +42,45 @@
           "offers": [
             {
               "@type": "Offer",
-              "name": "imghost Pro Monthly",
+              "name": "imghost Starter Monthly",
               "price": "2.99",
               "priceCurrency": "USD",
-              "description": "After a 7-day free trial. Billed through the App Store."
+              "description": "10GB storage. After a 7-day free trial for eligible customers. Billed through the App Store."
+            },
+            {
+              "@type": "Offer",
+              "name": "imghost Starter Annual",
+              "price": "24.99",
+              "priceCurrency": "USD",
+              "description": "10GB storage. After a 7-day free trial for eligible customers. Billed through the App Store."
+            },
+            {
+              "@type": "Offer",
+              "name": "imghost Pro Monthly",
+              "price": "7.99",
+              "priceCurrency": "USD",
+              "description": "100GB storage. After a 7-day free trial for eligible customers. Billed through the App Store."
             },
             {
               "@type": "Offer",
               "name": "imghost Pro Annual",
+              "price": "69.99",
+              "priceCurrency": "USD",
+              "description": "100GB storage. After a 7-day free trial for eligible customers. Billed through the App Store."
+            },
+            {
+              "@type": "Offer",
+              "name": "imghost Ultimate Monthly",
               "price": "24.99",
               "priceCurrency": "USD",
-              "description": "After a 7-day free trial. Billed through the App Store."
+              "description": "1TB storage. After a 7-day free trial for eligible customers. Billed through the App Store."
+            },
+            {
+              "@type": "Offer",
+              "name": "imghost Ultimate Annual",
+              "price": "219.99",
+              "priceCurrency": "USD",
+              "description": "1TB storage. After a 7-day free trial for eligible customers. Billed through the App Store."
             }
           ],
           "sameAs": [
@@ -63,19 +91,19 @@
         {
           "@type": "Product",
           "@id": "https://imghost.isolated.tech/#product",
-          "name": "imghost Pro",
+          "name": "imghost",
           "brand": {
             "@type": "Brand",
             "name": "isolated.tech"
           },
-          "description": "Hosted image and file links with 10GB Pro storage, 500MB uploads, direct URLs, native share extensions, and bulk export.",
+          "description": "Hosted image and file links with 10GB, 100GB, or 1TB paid storage plans, 500MB uploads, direct URLs, native share extensions, and ZIP export.",
           "image": "https://imghost.isolated.tech/demo.png",
           "offers": {
             "@type": "AggregateOffer",
             "priceCurrency": "USD",
             "lowPrice": "2.99",
-            "highPrice": "24.99",
-            "offerCount": "2"
+            "highPrice": "219.99",
+            "offerCount": "6"
           }
         }
       ]
@@ -1812,8 +1840,8 @@
                     </div>
                     <div class="features-grid">
                         <div class="feature-card"><h3 class="feature-title" data-i18n="landing.formats">Formats</h3><p class="feature-desc" data-i18n="landing.raw_url_markdown_html_bbcode">Raw URL, Markdown, HTML, BBCode, Obsidian, or custom templates.</p></div>
-                        <div class="feature-card"><h3 class="feature-title" data-i18n="landing.pro_limits">Pro Limits</h3><p class="feature-desc" data-i18n="landing.7_day_trial_then_2">7-day trial, then $2.99/month or $24.99/year in the US App Store. Pro includes 10GB storage and 500MB uploads.</p></div>
-                        <div class="feature-card"><h3 class="feature-title" data-i18n="landing.ownership">Ownership</h3><p class="feature-desc" data-i18n="landing.delete_uploads_from_the_app">Delete uploads from the app and export your library as a ZIP archive on Pro.</p></div>
+                        <div class="feature-card"><h3 class="feature-title" data-i18n="landing.pro_limits">Plans and Limits</h3><p class="feature-desc" data-i18n="landing.7_day_trial_then_2">Free for up to 10 files. Paid plans with 10GB, 100GB or 1TB from $2.99/month in the US App Store, with a 7-day trial for eligible customers. Files up to 500MB.</p></div>
+                        <div class="feature-card"><h3 class="feature-title" data-i18n="landing.ownership">Ownership</h3><p class="feature-desc" data-i18n="landing.delete_uploads_from_the_app">Delete uploads from the app and export your library as a ZIP archive on any paid plan.</p></div>
                     </div>
                 </div>
             </section>
@@ -1870,8 +1898,8 @@
                         <div class="hero-brand-mobile">Built by <a href="https://isolated.tech" target="_blank" rel="noopener">isolated.tech</a></div>
                         <div class="hero-stats" aria-label="Product limits and trust facts">
                             <div class="stat">
-                                <div class="stat-value">10GB</div>
-                                <div class="stat-label" data-i18n="landing.pro_storage">Pro Storage</div>
+                                <div class="stat-value">10GB&ndash;1TB</div>
+                                <div class="stat-label" data-i18n="landing.pro_storage">Paid Storage</div>
                             </div>
                             <div class="stat">
                                 <div class="stat-value">500MB</div>
@@ -2062,54 +2090,55 @@
                 </div>
                 <div class="pricing-grid">
                     <div class="pricing-card">
-                        <div class="pricing-tier" data-i18n="landing.trial">Trial</div>
-                        <div class="pricing-name" data-i18n="landing.7_days">7 Days</div>
-                        <div class="pricing-price">$0<span data-i18n="landing.trial_2">/trial</span></div>
-                        <p class="pricing-desc" data-i18n="landing.a_subscription_is_required_there">Keep up to 10 files for free, without a subscription. Eligible subscriptions include a trial. Apple handles the trial, purchase confirmation, renewal, cancellation, and receipts.</p>
+                        <div class="pricing-tier">10GB</div>
+                        <div class="pricing-name">Starter</div>
+                        <div class="pricing-price">$2.99<span data-i18n="landing.month">/month</span></div>
+                        <div class="pricing-price" style="font-size: 0.6em;">$24.99<span data-i18n="landing.year">/year</span></div>
+                        <p class="pricing-desc" data-i18n="landing.pro_monthly">Starter is the entry plan and the only one in the Mac app. Good for everyday screenshots and links.</p>
                         <ul class="pricing-features">
-                            <li data-i18n="landing.pro_feature_access_during_trial">Pro feature access during trial</li>
-                            <li data-i18n="landing.direct_links_and_copy_formats">Direct links and copy formats</li>
-                            <li data-i18n="landing.app_store_managed_billing">App Store-managed billing</li>
-                            <li data-i18n="landing.cancel_in_apple_id_settings">Cancel in Apple ID settings</li>
+                            <li data-i18n="landing.10gb_hosted_storage">10GB hosted storage</li>
+                            <li data-i18n="landing.500mb_max_upload_size">500MB max upload size</li>
+                            <li data-i18n="landing.bulk_zip_export">Bulk ZIP export</li>
+                            <li data-i18n="landing.pro_feature_access_during_trial">Paid plan features during trial</li>
                         </ul>
                         <div class="pricing-cta">
                             <a href="https://apps.apple.com/us/app/imghost/id6758588596" class="btn-secondary" data-i18n="landing.download_on_app_store">Download on App Store</a>
                         </div>
                     </div>
                     <div class="pricing-card featured">
-                        <div class="pricing-tier" data-i18n="landing.best_value">Best Value</div>
-                        <div class="pricing-name" data-i18n="landing.pro_annual">Pro Annual</div>
-                        <div class="pricing-price">$24.99<span data-i18n="landing.year">/year</span></div>
-                        <p class="pricing-desc" data-i18n="landing.for_people_who_keep_image">For people who keep image links around: docs, issue trackers, forums, notes, clients, and support replies.</p>
+                        <div class="pricing-tier">100GB</div>
+                        <div class="pricing-name">Pro</div>
+                        <div class="pricing-price">$7.99<span data-i18n="landing.month">/month</span></div>
+                        <div class="pricing-price" style="font-size: 0.6em;">$69.99<span data-i18n="landing.year">/year</span></div>
+                        <p class="pricing-desc" data-i18n="landing.pro_annual">For people who keep image links around: docs, issue trackers, forums, clients, and support replies. Bought in the iPhone or iPad app.</p>
                         <ul class="pricing-features">
-                            <li data-i18n="landing.10gb_hosted_storage">10GB hosted storage</li>
+                            <li data-i18n="landing.100gb_hosted_storage">100GB hosted storage</li>
                             <li data-i18n="landing.500mb_max_upload_size">500MB max upload size</li>
-                            <li data-i18n="landing.unlimited_upload_count_within_storage">Unlimited upload count within storage</li>
                             <li data-i18n="landing.bulk_zip_export">Bulk ZIP export</li>
-                            <li data-i18n="landing.custom_link_templates">Custom link templates</li>
+                            <li data-i18n="landing.pro_feature_access_during_trial">Paid plan features during trial</li>
                         </ul>
                         <div class="pricing-cta">
                             <a href="https://apps.apple.com/us/app/imghost/id6758588596" class="btn-primary" data-i18n="landing.download_on_app_store">Download on App Store</a>
                         </div>
                     </div>
                     <div class="pricing-card">
-                        <div class="pricing-tier" data-i18n="landing.flexible">Flexible</div>
-                        <div class="pricing-name" data-i18n="landing.pro_monthly">Pro Monthly</div>
-                        <div class="pricing-price">$2.99<span data-i18n="landing.month">/month</span></div>
-                        <p class="pricing-desc" data-i18n="landing.same_hosted_pro_limits_with">Same hosted Pro limits with month-to-month billing when you only need image hosting for bursts of work.</p>
+                        <div class="pricing-tier">1TB</div>
+                        <div class="pricing-name">Ultimate</div>
+                        <div class="pricing-price">$24.99<span data-i18n="landing.month">/month</span></div>
+                        <div class="pricing-price" style="font-size: 0.6em;">$219.99<span data-i18n="landing.year">/year</span></div>
+                        <p class="pricing-desc" data-i18n="landing.same_hosted_pro_limits_with">For large libraries and heavy sharing. Bought in the iPhone or iPad app.</p>
                         <ul class="pricing-features">
-                            <li data-i18n="landing.10gb_hosted_storage">10GB hosted storage</li>
+                            <li data-i18n="landing.1tb_hosted_storage">1TB hosted storage</li>
                             <li data-i18n="landing.500mb_max_upload_size">500MB max upload size</li>
-                            <li data-i18n="landing.raw_markdown_html_bbcode">Raw, Markdown, HTML, BBCode</li>
-                            <li data-i18n="landing.native_share_sheet_upload">Native Share Sheet upload</li>
-                            <li data-i18n="landing.delete_and_copy_from_history">Delete and copy from history</li>
+                            <li data-i18n="landing.bulk_zip_export">Bulk ZIP export</li>
+                            <li data-i18n="landing.pro_feature_access_during_trial">Paid plan features during trial</li>
                         </ul>
                         <div class="pricing-cta">
                             <a href="https://apps.apple.com/us/app/imghost/id6758588596" class="btn-secondary" data-i18n="landing.download_on_app_store">Download on App Store</a>
                         </div>
                     </div>
                 </div>
-                <p class="pricing-note" data-i18n="landing.prices_are_the_current_us">Prices are the current US App Store products found in the source README. Regional prices and taxes are shown by Apple before purchase. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.</p>
+                <p class="pricing-note" data-i18n="landing.prices_are_the_current_us">Free for up to 10 files without a subscription. All paid plans include 500MB files and ZIP export. Prices are the current US App Store prices. Regional prices and taxes are shown by Apple before purchase. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.</p>
             </div>
         </section>
 
@@ -2156,7 +2185,7 @@
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="landing.are_links_permanent">Are links permanent?</h3>
-                        <p data-i18n="landing.pro_uploads_are_intended_to">Pro uploads are intended to stay available until you delete them, your account is removed, or a legal/abuse issue requires removal. No small hosted service should be treated as archival storage.</p>
+                        <p data-i18n="landing.pro_uploads_are_intended_to">Hosted uploads are intended to stay available until you delete them, your account is removed, or a legal/abuse issue requires removal. No small hosted service should be treated as archival storage.</p>
                     </div>
                     <div class="faq-item">
                         <h3 data-i18n="landing.what_file_types_work">What file types work?</h3>
@@ -2186,7 +2215,7 @@
         <section class="cta-section" id="download">
             <div class="container">
                 <h2 class="cta-title">GET THE<br>LINK TOOL.</h2>
-                <p class="cta-subtitle" data-i18n="landing.install_imghost_from_the_app">Install imghost from the App Store. Start with the 7-day Pro trial, then keep monthly or annual billing only if it earns a place in your share sheet.</p>
+                <p class="cta-subtitle" data-i18n="landing.install_imghost_from_the_app">Install imghost from the App Store. Start with the 7-day trial if you are eligible, then keep Starter, Pro, or Ultimate only if it earns a place in your share sheet.</p>
                 <a href="https://apps.apple.com/us/app/imghost/id6758588596" class="btn-primary">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
