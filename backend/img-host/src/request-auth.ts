@@ -36,11 +36,10 @@ export async function resolveAuthenticatedUser(
   }
 
   const database = db ?? new Database(env.DB);
-  const jwtSecret = env.JWT_SECRET || 'default-secret-change-in-production';
 
   // First, try as JWT access token (only if token has JWT shape)
-  if (credential.split('.').length === 3) {
-    const jwtPayload = await Auth.verifyJWT(credential, jwtSecret);
+  if (env.JWT_SECRET && credential.split('.').length === 3) {
+    const jwtPayload = await Auth.verifyJWT(credential, env.JWT_SECRET);
     if (jwtPayload?.type === 'access') {
       return database.getUserById(jwtPayload.sub);
     }

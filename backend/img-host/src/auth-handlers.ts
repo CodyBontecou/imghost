@@ -21,6 +21,13 @@ interface Env {
   AWS_REGION?: string;
 }
 
+function requireJwtSecret(env: { JWT_SECRET?: string }): string {
+  if (!env.JWT_SECRET) {
+    throw new Error('JWT_SECRET is not configured');
+  }
+  return env.JWT_SECRET;
+}
+
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
@@ -162,7 +169,7 @@ export async function handleAnonymousSignIn(request: Request, env: Env): Promise
 
   const user = await db.createAnonymousUser('free');
 
-  const jwtSecret = env.JWT_SECRET || 'default-secret-change-in-production';
+  const jwtSecret = requireJwtSecret(env);
   const accessToken = await Auth.createJWT(
     {
       sub: user.id,
@@ -238,7 +245,7 @@ export async function handleLoginV2(request: Request, env: Env): Promise<Respons
     }
 
     // Create JWT tokens
-    const jwtSecret = env.JWT_SECRET || 'default-secret-change-in-production';
+    const jwtSecret = requireJwtSecret(env);
 
     const accessToken = await Auth.createJWT(
       {
@@ -268,7 +275,10 @@ export async function handleLoginV2(request: Request, env: Env): Promise<Respons
     });
   } catch (error) {
     console.error('Login error:', error);
-    return json({ error: 'Invalid request body' }, 400);
+    if (error instanceof SyntaxError) {
+      return json({ error: 'Invalid request body' }, 400);
+    }
+    return json({ error: 'Internal server error' }, 500);
   }
 }
 
@@ -300,7 +310,7 @@ export async function handleRefreshToken(request: Request, env: Env): Promise<Re
     }
 
     // Create new access token
-    const jwtSecret = env.JWT_SECRET || 'default-secret-change-in-production';
+    const jwtSecret = requireJwtSecret(env);
 
     const accessToken = await Auth.createJWT(
       {
@@ -758,7 +768,7 @@ export async function handleAppleSignIn(request: Request, env: Env): Promise<Res
     }
 
     // Create JWT tokens (same as regular login)
-    const jwtSecret = env.JWT_SECRET || 'default-secret-change-in-production';
+    const jwtSecret = requireJwtSecret(env);
 
     const accessToken = await Auth.createJWT(
       {

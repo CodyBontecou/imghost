@@ -87,3 +87,21 @@ describe('password registration withholds tokens until the email is verified', (
     for (const field of TOKEN_FIELDS) expect(okBody[field]).toBeTruthy();
   });
 });
+
+describe('login server errors and JWT secret', () => {
+  it('returns 500 with a generic message on internal errors', async () => {
+    await post('/auth/register', creds);
+    sqlite.exec('UPDATE users SET email_verified = 1');
+    delete env.JWT_SECRET;
+    const res = await post('/auth/login', creds);
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ error: 'Internal server error' });
+  });
+
+  it('still returns 400 for a malformed body', async () => {
+    const res = await worker.fetch(new Request('https://imghost.example/auth/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{',
+    }), env, {} as ExecutionContext);
+    expect(res.status).toBe(400);
+  });
+});
