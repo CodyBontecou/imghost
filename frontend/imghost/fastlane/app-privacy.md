@@ -28,7 +28,7 @@ The App Store description (`metadata/en-US/description.txt`) and the privacy pol
 | Used for tracking? | **No** | The ID is not shared with other companies or combined with third-party data for ads or ad measurement. |
 | Declare the install ID as an identifier? | **No separate Device ID entry** | Apple's Device ID means a device-level ID such as the IDFV or advertising ID. This ID is app-generated, random, resets on reinstall, and is covered by the Product Interaction entry as not linked. Adding Identifiers > Device ID (Analytics, not linked, no tracking) instead would also be accurate if the owner prefers to be conservative. |
 
-Also declare **Diagnostics** only if you treat `errorCategory`, `errorReason` and `httpStatus` (upload failure reasons) as diagnostics. They are coarse product events, so Product Interaction covers them.
+Recommendation: do not add a separate Diagnostics entry. `errorCategory`, `errorReason` and `httpStatus` (upload failure reasons) are coarse product events, not crash or performance data, so Product Interaction covers them. The owner confirms this in App Store Connect after the merge.
 
 ## Not covered by this document
 
