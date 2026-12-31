@@ -36,5 +36,8 @@
   },
   "dependencies": {
     "fflate": "^0.8.4"
+  },
+  "overrides": {
+    "ws": "8.23.4"
   }
 }
