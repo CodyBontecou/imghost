@@ -322,7 +322,7 @@ describe('an image uploaded under a non-image type', () => {
     }), t.env, { waitUntil: (p: Promise<unknown>) => pending.push(p) } as any);
     await Promise.all(pending);
     expect(response.status).toBe(451);
-    expect(net.calls.length).toBeGreaterThan(0);
+    expect((fetch as any).mock.calls.some(([url]: any[]) => String(url) === HIVE)).toBe(true);
     expect(t.env.IMAGES.put).not.toHaveBeenCalled();
   });
 });
