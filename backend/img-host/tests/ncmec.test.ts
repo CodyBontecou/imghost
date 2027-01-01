@@ -309,3 +309,20 @@ it('writes report elements in the documented order and escapes them', () => {
   expect(report).not.toContain('ipCaptureEvent');
   expect(escapeXml('a\u0000\ud800b😀"&')).toBe('ab😀&quot;&amp;');
 });
+
+describe('an image uploaded under a non-image type', () => {
+  it.each(['application/octet-stream', 'video/mp4'])('is still scanned and blocked when declared as %s', async (type) => {
+    const net = network({ csam: 0.98 });
+    const t = setup();
+    const form = new FormData();
+    form.append('image', new File([JPEG], 'photo.bin', { type }));
+    const pending: Promise<unknown>[] = [];
+    const response = await worker.fetch(new Request('https://imghost.isolated.tech/upload', {
+      method: 'POST', headers: { 'X-API-Key': 'tok', 'CF-Connecting-IP': '203.0.113.7' }, body: form,
+    }), t.env, { waitUntil: (p: Promise<unknown>) => pending.push(p) } as any);
+    await Promise.all(pending);
+    expect(response.status).toBe(451);
+    expect(net.calls.length).toBeGreaterThan(0);
+    expect(t.env.IMAGES.put).not.toHaveBeenCalled();
+  });
+});
