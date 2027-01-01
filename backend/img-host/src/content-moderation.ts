@@ -195,7 +195,7 @@ export class ContentModerator {
 
     try {
       // Read first few bytes to check magic bytes
-      const buffer = await file.slice(0, 12).arrayBuffer();
+      const buffer = await file.slice(0, 32).arrayBuffer();
       const bytes = new Uint8Array(buffer);
 
       // Check magic bytes for common image formats
@@ -252,7 +252,7 @@ export class ContentModerator {
   /**
    * Detect file type by magic bytes
    */
-  private detectFileTypeByMagicBytes(bytes: Uint8Array): string | null {
+  detectFileTypeByMagicBytes(bytes: Uint8Array): string | null {
     // JPEG: FF D8 FF
     if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
       return 'image/jpeg';
@@ -294,6 +294,24 @@ export class ContentModerator {
       bytes[11] === 0x50
     ) {
       return 'image/webp';
+    }
+
+    // TIFF: II*\0 (little endian) or MM\0* (big endian)
+    if (
+      (bytes[0] === 0x49 && bytes[1] === 0x49 && bytes[2] === 0x2a && bytes[3] === 0x00) ||
+      (bytes[0] === 0x4d && bytes[1] === 0x4d && bytes[2] === 0x00 && bytes[3] === 0x2a)
+    ) {
+      return 'image/tiff';
+    }
+
+    // BMP: 'BM', four reserved zero bytes and a known DIB header size ('BM' alone is too weak)
+    if (
+      bytes[0] === 0x42 && bytes[1] === 0x4d &&
+      bytes[6] === 0 && bytes[7] === 0 && bytes[8] === 0 && bytes[9] === 0 &&
+      [12, 40, 52, 56, 64, 108, 124].includes(bytes[14]) &&
+      bytes[15] === 0 && bytes[16] === 0 && bytes[17] === 0
+    ) {
+      return 'image/bmp';
     }
 
     // HEIC/HEIF/AVIF: ftyp box with various brand codes

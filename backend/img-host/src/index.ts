@@ -271,11 +271,12 @@ async function handleUpload(request: Request, env: Env, ctx: ExecutionContext): 
     'text/',
   ];
   
-  const normalizedType = normalizeContentType(file.type);
-  const isAllowedType = normalizedType !== null && allowedTypes.some(type => normalizedType.startsWith(type));
+  const declaredType = normalizeContentType(file.type);
+  const isAllowedType = declaredType !== null && allowedTypes.some(type => declaredType.startsWith(type));
   if (!isAllowedType) {
     return json({ error: 'Unsupported file type', code: 'unsupported_type' }, 400);
   }
+  let normalizedType: string = declaredType;
 
   // Advanced file type validation and malware scanning
   // MUST run before file.arrayBuffer() as that consumes the stream
@@ -352,11 +353,20 @@ async function handleUpload(request: Request, env: Env, ctx: ExecutionContext): 
     return json({ error: 'File rejected', code: 'blocked_content', reason: 'This content has been removed' }, 451);
   }
 
-  // Only images, and only when a CSAM Detection key is set: nothing is sent to Hive otherwise
-  if (env.HIVE_CSAM_API_KEY && file.type.startsWith('image/')) {
+  // The declared type is client-controlled, so also look at the bytes.
+  const detectedType = moderator.detectFileTypeByMagicBytes(new Uint8Array(fileBuffer, 0, Math.min(32, fileBuffer.byteLength)));
+  const detectedImage = detectedType !== null && detectedType.startsWith('image/');
+
+  // Images (declared or detected), and only when a CSAM Detection key is set: nothing is sent to Hive otherwise
+  if (env.HIVE_CSAM_API_KEY && (file.type.startsWith('image/') || detectedImage)) {
     const result = await new HiveModerationClient(env.HIVE_CSAM_API_KEY)
       .classify(fileBuffer, `upload.${getExtension(file.name)}`);
     if (result.csam) return rejectCsam(result.csamDetectedBy!);
+  }
+
+  // Image bytes under a non-image type are stored and served as the detected image type
+  if (detectedImage && !normalizedType.startsWith('image/')) {
+    normalizedType = detectedType!;
   }
 
   // Validate file size against absolute maximum (500MB paid plan limit)
